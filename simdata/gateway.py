@@ -1,5 +1,8 @@
 """The gateway as the controller sees it. Only this server may ask it; a machine may not."""
 
+import json
+from collections.abc import AsyncIterator
+
 import httpx2
 
 
@@ -46,6 +49,12 @@ class Gateway:
         if progress["failed"]:
             raise RuntimeError(f"{branch}: {progress['failed']}")
         return progress["asked"]
+
+    async def watch(self) -> AsyncIterator[dict]:
+        """Every question in the family from now on, once it has its answer."""
+        async with self._http.stream("GET", self._family + "/watch") as told:
+            async for line in told.aiter_lines():
+                yield json.loads(line)
 
     async def release(self, branch: str, step: int) -> None:
         await self._call("DELETE", f"/branches/{branch}/hold/{step}")

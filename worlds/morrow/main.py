@@ -46,6 +46,10 @@ FACTS = {
 }
 
 
+def clock(step: int) -> str:
+    return f"{(OPEN + step) // 60:02}:{(OPEN + step) % 60:02}"
+
+
 def door(path: str, body: object) -> object:
     request = urllib.request.Request(DOOR + path, json.dumps(body).encode(), {"content-type": "application/json"})
     with urllib.request.urlopen(request) as answer:
@@ -77,11 +81,13 @@ class World:
         # A notebook runs any Python, and what is true is not for a trader's eyes.
         OUT.mkdir(mode=0o700)
         self.files = {name: (OUT / name).open("w", buffering=1) for name in ("feed.jsonl", "truth.jsonl")}
+        self.since: dict[str, list[dict]] = {name: [] for name in self.files}
 
     def write(self, name: str, kind: str, **what: object) -> dict:
         line = {"time": self.time, "kind": kind, **what}
         text = json.dumps(line) + "\n"
         self.files[name].write(text)
+        self.since[name].append(line)
         self.past.update(text.encode())
         return line
 
@@ -95,7 +101,7 @@ class World:
 
     @property
     def time(self) -> str:
-        return f"{(OPEN + self.step) // 60:02}:{(OPEN + self.step) % 60:02}"
+        return clock(self.step)
 
     def trade(self, who: str, side: str, shares: int, price: int) -> None:
         for trade in self.book.place(who, side, shares, price):
@@ -170,7 +176,7 @@ class World:
             for who in PARTICIPANTS
         }
         self.step = 0
-        schedule = [{"ship": name, "due": f"09:{30 + ship['due']}"} for name, ship in self.facts["ships"].items()]
+        schedule = [{"ship": name, "due": clock(ship["due"])} for name, ship in self.facts["ships"].items()]
         self.public("schedule", ships=schedule)
         self.public("book", buy=[], sell=[], last=self.last)
         for self.step in range(1, STEPS + 1):
@@ -179,7 +185,10 @@ class World:
                 seen, self.told[who] = self.told[who], []
                 seat = {"account": self.accounts[who]} if who in TRADERS else {}
                 program.stdin.write(json.dumps({"time": self.time, **seat, "since": seen}) + "\n")
-            merge(self.facts, door("/world", {"time": self.time, "past": self.past.hexdigest()}))
+            # What was written since the last minute goes to the gateway only, for whoever watches.
+            since, self.since = self.since, {name: [] for name in self.files}
+            stands = {"time": self.time, "until": clock(STEPS), "past": self.past.hexdigest(), "since": since}
+            merge(self.facts, door("/world", stands))
             actions = {who: json.loads(program.stdout.readline()) for who, program in programs.items()}
             for who, action in actions.items():
                 self.write("truth.jsonl", "action", who=who, **action)

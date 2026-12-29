@@ -1,6 +1,8 @@
 """Grows a family: one world runs, and at every freeze it goes on once more for each change."""
 
 import asyncio
+import hashlib
+import json
 import random
 import time
 from collections.abc import Iterator
@@ -12,6 +14,7 @@ import virtax
 from .cluster import Cluster
 from .family import ROOT, Change, Family, Freeze
 from .gateway import Gateway
+from .journal import Journal
 
 FILES = ["feed.jsonl", "truth.jsonl"]
 
@@ -35,6 +38,12 @@ class History:
     @property
     def told(self) -> list[dict]:
         return [told for change in self.changes for told in change.told()]
+
+    @property
+    def sum(self) -> str:
+        """The same for two worlds with the same questions, the same answers and the same files."""
+        files = [hashlib.sha256(content).hexdigest() for content in self.files.values()]
+        return hashlib.sha256(json.dumps([self.asked, files]).encode()).hexdigest()
 
 
 @dataclass
@@ -84,11 +93,12 @@ class Times:
 
 
 class Grower:
-    def __init__(self, cluster: Cluster, gateway: Gateway, family: Family, at_once: int):
+    def __init__(self, cluster: Cluster, gateway: Gateway, family: Family, at_once: int, journal: Journal):
         self.cluster = cluster
         self.gateway = gateway
         self.family = family
         self.room = Room(at_once)
+        self.journal = journal
         self.histories: dict[str, History] = {}
         self.times = Times()
 
@@ -116,19 +126,23 @@ class Grower:
         async with asyncio.TaskGroup() as copies:
             # The copies need no room of this machine's: the point stays when the machine is gone.
             async with self.room:
+                self.journal.write("copies" if frozen else "boots", branch=history.name)
                 if frozen:
                     with self.times.of("a copy, until everyone in it waits again"):
                         machine = await self.cluster.copy(frozen.point, history.name)
                         await self.gateway.waits_at(history.name, history.changes[-1].step)
+                    self.journal.write("runs", branch=history.name)
                     frozen.copies -= 1
                     if not frozen.copies:
                         await self.cluster.forget(frozen.point)
+                        self.journal.write("forgotten", branch=history.parent, step=history.changes[-1].step)
                 else:
                     machine = await self.cluster.boot(history.name)
                 for number, freeze in enumerate(freezes, 1):
                     asked = await self.gateway.waits_at(history.name, freeze.step)
                     with self.times.of("a freeze"):
                         point = await self.cluster.freeze(machine, f"{history.name}-{freeze.step}")
+                    self.journal.write("frozen", branch=history.name, step=freeze.step, seconds=self.times.taken["a freeze"][-1])
                     await self.gateway.release(history.name, freeze.step)
                     now = Frozen(point, len(freeze.changes))
                     past = history.asked + [one for one in asked if one["step"] < freeze.step]
@@ -144,6 +158,7 @@ class Grower:
         again = History(f"again-{history.name}", changes=history.changes)
         await self.gateway.branch(again.name, again.told, replay=True)
         async with self.room:
+            self.journal.write("boots", branch=again.name)
             with self.times.of("a history from the beginning"):
                 await self._end(await self.cluster.boot(again.name), again)
         return again
@@ -152,3 +167,4 @@ class Grower:
         history.asked = history.asked + await self.gateway.ends(history.name)
         history.files = {name: await self.cluster.read(machine, f"/world/out/{name}") for name in FILES}
         await self.cluster.remove(machine)
+        self.journal.ends(history.name, history.sum, history.files)

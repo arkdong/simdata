@@ -10,6 +10,7 @@ import statistics
 import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from .cluster import Cluster
 from .family import Family
 from .gateway import Gateway
 from .grow import Grower
+from .journal import Journal
 from .proofs import prove
 from .world import World
 
@@ -60,23 +62,28 @@ async def grow(args: argparse.Namespace) -> None:
     else:
         upstream = {"url": CLAUDE, "key": os.environ["ANTHROPIC_API_KEY"]}
 
-    async with opened(family.name, world, upstream, record) as (cluster, gateway):
-        grower = Grower(cluster, gateway, family, args.at_once)
-        await grower.grow()
-        made_of = {"world": world.sha256, "image": world.image, "virtax": version("virtax")}
-        for history in export.write(args.out, grower, made_of)["histories"]:
-            print(f"{history['sha256']['feed.jsonl'][:12]}  {history['name']}")
-        print(f"{len(grower.histories)} worlds have run to their end. Now they are run from their beginning.", flush=True)
-        again = await grower.replay(args.reruns)
+    with Journal(args.out) as journal:
+        freezes = [{"step": freeze.step, "changes": [change.described() for change in freeze.changes]} for freeze in family.freezes]
+        began = datetime.now(UTC).isoformat(timespec="seconds")
+        journal.write("family", name=family.name, began=began, freezes=freezes, machines=args.at_once, reruns=args.reruns)
+        async with opened(family.name, world, upstream, record) as (cluster, gateway), journal.following(gateway):
+            grower = Grower(cluster, gateway, family, args.at_once, journal)
+            await grower.grow()
+            made_of = {"world": world.sha256, "image": world.image, "virtax": version("virtax")}
+            for history in export.write(args.out, grower, made_of)["histories"]:
+                print(f"{history['sha256']['feed.jsonl'][:12]}  {history['name']}")
+            print(f"{len(grower.histories)} worlds have run to their end. Now they are run from their beginning.", flush=True)
+            again = await grower.replay(args.reruns)
 
-    proofs = prove(grower.histories, again)
-    report = {
-        "proofs": {what: f"{sum(held)} of {len(held)}" for what, held in proofs.items()},
-        "answers": grower.answers(),
-        "seconds": {what: {"median": statistics.median(taken), "all": taken} for what, taken in grower.times.taken.items()},
-        "at once": args.at_once,
-    }
-    (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+        proofs = prove(grower.histories, again)
+        report = {
+            "proofs": {what: f"{sum(held)} of {len(held)}" for what, held in proofs.items()},
+            "answers": grower.answers(),
+            "seconds": {what: {"median": statistics.median(taken), "all": taken} for what, taken in grower.times.taken.items()},
+            "at once": args.at_once,
+        }
+        (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+        journal.write("report", **report)
     for what, held in report["proofs"].items():
         print(f"{held:>8}  {what}")
     print("{given:>8}  answers were given to participants, and a model was asked for {asked for}".format(**report["answers"]))

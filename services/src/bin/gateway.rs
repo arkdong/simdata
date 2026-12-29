@@ -16,6 +16,7 @@ use std::net::SocketAddr;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use axum::body::Body;
 use axum::extract::{ConnectInfo, DefaultBodyLimit, Path, Request, State};
 use axum::http::StatusCode;
 use axum::middleware::{self, Next};
@@ -26,7 +27,8 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use simdata_services::{Answer, Call, WORLD};
 use tokio::net::TcpListener;
-use tokio::sync::{OnceCell, watch};
+use tokio::sync::{OnceCell, broadcast, watch};
+use tokio_stream::wrappers::BroadcastStream;
 use tonic::Code;
 use tonic::transport::{Channel, Endpoint};
 use virtax_cluster_proto::{Placed, WhoIsRequest, hosted_client::HostedClient};
@@ -133,6 +135,7 @@ impl Progress {
 }
 
 struct Branch {
+    name: String,
     changes: Vec<Change>,
     replay: bool,
     progress: watch::Sender<Progress>,
@@ -143,6 +146,8 @@ struct Family {
     /// The model's answers, each under its question's key.
     record: Mutex<HashMap<String, Arc<OnceCell<Answer>>>>,
     branches: Mutex<HashMap<String, Arc<Branch>>>,
+    /// Every question once it has its answer, for whoever watches.
+    news: broadcast::Sender<String>,
 }
 
 #[derive(Clone)]
@@ -239,6 +244,19 @@ impl Family {
         });
         Ok(answer.await?.clone())
     }
+
+    fn tell(&self, branch: &Branch, asked: &Asked) {
+        #[derive(Serialize)]
+        struct News<'a> {
+            branch: &'a str,
+            #[serde(flatten)]
+            asked: &'a Asked,
+        }
+        if self.news.receiver_count() > 0 {
+            let news = serde_json::to_string(&News { branch: &branch.name, asked }).unwrap();
+            let _ = self.news.send(news + "\n");
+        }
+    }
 }
 
 /// A question from a world.
@@ -283,6 +301,7 @@ async fn ask(
         return std::future::pending().await;
     };
     asked.answer = Some(answer.clone());
+    family.tell(&branch, &asked);
     branch.progress.send_modify(|progress| {
         progress.asked.insert(place, asked);
     });
@@ -319,6 +338,7 @@ async fn put_family(State(gateway): State<Gateway>, Path(name): Path<String>, Js
         upstream: new.upstream,
         record: Mutex::new(record.collect()),
         branches: Mutex::default(),
+        news: broadcast::Sender::new(4096),
     };
     gateway.families.lock().unwrap().insert(name, Arc::new(family));
 }
@@ -333,7 +353,7 @@ async fn put_branch(
     Json(plan): Json<Plan>,
 ) -> Result<(), Refused> {
     let progress = Progress { held: plan.hold, ..Progress::default() };
-    let branch = Branch { changes: plan.changes, replay: plan.replay, progress: watch::Sender::new(progress) };
+    let branch = Branch { name: name.clone(), changes: plan.changes, replay: plan.replay, progress: watch::Sender::new(progress) };
     gateway.family(&family)?.branches.lock().unwrap().insert(name, Arc::new(branch));
     Ok(())
 }
@@ -371,6 +391,12 @@ async fn release(
     Ok(())
 }
 
+/// All that is asked and answered in the family from now on, a line each.
+async fn watch_family(State(gateway): State<Gateway>, Path(family): Path<String>) -> Result<Body, Refused> {
+    let news = gateway.family(&family)?.news.subscribe();
+    Ok(Body::from_stream(BroadcastStream::new(news)))
+}
+
 /// Families are for the controller on the server. No machine may read or change one.
 async fn no_machine(
     State(gateway): State<Gateway>,
@@ -398,6 +424,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     };
     let families = Router::new()
         .route("/families/{family}", put(put_family).delete(delete_family))
+        .route("/families/{family}/watch", get(watch_family))
         .route("/families/{family}/branches/{branch}", put(put_branch))
         .route("/families/{family}/branches/{branch}/waits/{step}", get(waits_at))
         .route("/families/{family}/branches/{branch}/ends", get(ends))
