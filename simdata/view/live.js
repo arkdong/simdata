@@ -394,7 +394,6 @@ function mark() {
 
 function detail(box, family, branch, step) {
   const opened = new Set([...box.querySelectorAll("details[open]")].map((one) => one.closest("section").dataset.name));
-  const minute = branch.minute(step);
   const lived = branch.state === "over" || step < branch.step || (branch.state === "alive" && step <= branch.now);
   const prices = el("div", { class: "small" });
   const to = (step) => () => choose(branch, step);
@@ -415,9 +414,9 @@ function detail(box, family, branch, step) {
       page.chosen.step == null ? el("span", {}, "newest minute") : el("button", { type: "button", class: "text", onclick: to(null) }, "Go to the newest"),
     ),
     copies(branch, step),
-    ...(lived && minute
+    ...(lived && all.length
       ? all.map((part) => el("section", { "data-name": part.name }, el("h4", {}, part.name), shown(part)))
-      : [el("p", { class: "empty" }, "Nothing has happened here yet.")]),
+      : [el("p", { class: "empty" }, lived ? "Nobody has an answer yet." : "Nothing has happened here yet.")]),
   ].filter(Boolean));
   for (const section of box.querySelectorAll("section")) {
     if (opened.has(section.dataset.name)) section.querySelector("details")?.setAttribute("open", "");
