@@ -12,7 +12,7 @@ state=${SIMDATA_STATE:-$HOME/.simdata}
 target=x86_64-unknown-linux-musl
 crane_version=v0.20.6
 crane_sum=c1d593d01551f2c9a3df5ca0a0be4385a839bd9b86d4a76e18d7b17d16559127
-registry=localhost:5000
+registry=localhost:5077 # not 5000: some hosters publish what listens on a usual port
 mkdir -p "$state/bin" "$state/registry" "$state/image/bin"
 
 if [ -z "${PROGRAMS:-}" ]; then
@@ -36,7 +36,8 @@ ExecStart=$state/bin/crane registry serve --address $registry --disk $state/regi
 [Install]
 WantedBy=multi-user.target
 UNIT
-    sudo systemctl enable --quiet --now simdata-registry
+    sudo systemctl enable --quiet simdata-registry
+    sudo systemctl restart simdata-registry
     until curl -fs "http://$registry/v2/" > /dev/null; do sleep 0.2; done
 fi
 
