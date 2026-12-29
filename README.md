@@ -45,6 +45,19 @@ SimData takes the wait out of the program's hands:
 
 A world can reach nothing but the gateway. Its machines have no way out, and the gateway does not let a machine read or change a family.
 
+## Look at it
+
+The small family is in this repository, with all that happened while it grew. To look at it you need no server and no package, only Python:
+
+```sh
+git clone https://github.com/arkdong/simdata && cd simdata
+python3 -m simdata.view families                    # then open http://127.0.0.1:8321
+```
+
+The first page lets the family grow once more, at any speed: the tree with every minute that is lived and every answer that arrives, which machine is running what, and how the checks come out. Pick a history and a minute to read its news, its trades and order book, and what each participant decided and why, down to the cells of a trader's notebook.
+
+The second page replays two histories side by side, minute by minute. What is the same in both is shown once, and what differs stands in two columns. It can be switched between what the market could see and the answer key.
+
 ## Run it
 
 You need a Linux server that Virtax runs on: x86-64, `/dev/kvm`, a kernel of 6.17 or later (Ubuntu 26.04 has one), sshd, and `sudo` without a password. The services are built with Rust 1.100 and `musl-tools`.
@@ -71,17 +84,13 @@ simdata grow families/small.toml --out runs/again --record runs/small
 diff runs/small/manifest.json runs/again/manifest.json
 ```
 
-### Watch it
+### Watch it grow
 
 ```sh
 simdata view runs                # in a second terminal, then open http://127.0.0.1:8321
 ```
 
-The first page follows the newest family in `runs` while it grows. It shows the tree with every minute that is lived and every answer that arrives, which machine is running what, and how the checks come out. Pick a history and a minute to read its news, its trades and order book, and what each participant decided and why, down to the cells of a trader's notebook. A family that is done can grow once more on the page, at any speed.
-
-The second page replays two histories side by side, minute by minute. What is the same in both is shown once, and what differs stands in two columns. It can be switched between what the market could see and the answer key.
-
-Both only read the files below, so they never get in the way of a run. They have no sign-in, so they are served to the machine itself only. If that is a server, `ssh -L 8321:127.0.0.1:8321 <server>` brings them to your computer.
+It is the same page, and it follows the newest family in `runs`. It only reads the files below, so it never gets in the way of a run. It has no sign-in, so it is served to the machine itself only: `ssh -L 8321:127.0.0.1:8321 <server>` brings it to your computer.
 
 ## What comes out
 
