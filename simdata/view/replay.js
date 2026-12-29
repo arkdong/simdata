@@ -207,7 +207,7 @@ function harbour(key) {
       if (feed.some((line) => line.kind === "tracking" && line.ship === ship)) return ["berth", "at berth"];
       if (family.step(due) > step) return ["sea", `due ${due}`];
       if (!key) return ["lost", "no record"];
-      return is?.docks ? ["hidden", "in, unseen"] : ["never", "absent"];
+      return is?.docks ? ["hidden", "unseen"] : ["never", "absent"];
     });
     const count = (state) => at.filter(([is]) => is === state).length;
     const words = key && count("hidden") ? `${count("berth") + count("hidden")} ships at berth, ${count("berth")} of them on the feed` : `${count("berth")} ships at berth`;
