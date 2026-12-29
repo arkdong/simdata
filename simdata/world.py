@@ -20,13 +20,16 @@ class World:
     """In bytes."""
     files: bytes
     """All that is put into its machine, as one tar."""
+    sha256: str
+    """Of what is in the directory. Its world.toml names every package with its version."""
 
     @classmethod
     def read(cls, directory: Path, image: str | None = None) -> "World":
         said = tomllib.loads((directory / "world.toml").read_text())
         packages = said.get("packages", [])
         files = pack(directory, *([installed(said["python"], packages)] if packages else []))
-        return cls(directory, image or said["image"], said["cpus"], said["memory_mib"] << 20, files)
+        own = hashlib.sha256(pack(directory)).hexdigest()
+        return cls(directory, image or said["image"], said["cpus"], said["memory_mib"] << 20, files, own)
 
 
 def installed(python: str, packages: list[str]) -> Path:
@@ -46,6 +49,7 @@ def pack(*directories: Path) -> bytes:
     def plain(entry: tarfile.TarInfo) -> tarfile.TarInfo | None:
         entry.mtime = entry.uid = entry.gid = 0
         entry.uname = entry.gname = ""
+        entry.mode = 0o755 if entry.isdir() or entry.mode & 0o100 else 0o644
         return None if "__pycache__" in entry.name else entry
 
     packed = io.BytesIO()

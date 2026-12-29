@@ -2,10 +2,13 @@
 
 import hashlib
 import json
+import lzma
 from pathlib import Path
 
 from .grow import Grower, History
 from .proofs import reached
+
+ANSWERS = "answers.jsonl.xz"
 
 
 def files(history: History) -> dict[str, bytes]:
@@ -44,11 +47,12 @@ def write(out: Path, grower: Grower, made_of: dict) -> dict:
         (out / history.name).mkdir(parents=True)
         for name, content in files(history).items():
             (out / history.name / name).write_bytes(content)
+    answers = {json.dumps(asked) for history in kept for asked in history.asked if asked["from"] == "model"}
+    (out / ANSWERS).write_bytes(lzma.compress("\n".join(sorted(answers)).encode()))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 
 
 def record(family: Path) -> list[dict]:
-    """Everything that was asked and answered in an exported family, once."""
-    lines = {line for calls in family.glob("*/calls.jsonl") for line in calls.read_text().splitlines()}
-    return [json.loads(line) for line in sorted(lines)]
+    """Everything that a model was asked in an exported family, with its answers."""
+    return [json.loads(line) for line in lzma.decompress((family / ANSWERS).read_bytes()).splitlines()]

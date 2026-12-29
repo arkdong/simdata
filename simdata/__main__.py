@@ -2,7 +2,6 @@
 
 import argparse
 import asyncio
-import hashlib
 import json
 import os
 import secrets
@@ -64,7 +63,7 @@ async def grow(args: argparse.Namespace) -> None:
     async with opened(family.name, world, upstream, record) as (cluster, gateway):
         grower = Grower(cluster, gateway, family, args.at_once)
         await grower.grow()
-        made_of = {"world": hashlib.sha256(world.files).hexdigest(), "image": world.image, "virtax": version("virtax")}
+        made_of = {"world": world.sha256, "image": world.image, "virtax": version("virtax")}
         for history in export.write(args.out, grower, made_of)["histories"]:
             print(f"{history['sha256']['feed.jsonl'][:12]}  {history['name']}")
         print(f"{len(grower.histories)} worlds have run to their end. Now they are run from their beginning.", flush=True)
