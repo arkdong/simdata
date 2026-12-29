@@ -28,8 +28,15 @@ if [ ! -x "$state/bin/crane" ]; then
     tar -xzf "$state/crane.tar.gz" -C "$state/bin" crane
 fi
 if ! curl -fs "http://$registry/v2/" > /dev/null; then
-    sudo systemd-run --quiet --collect --unit simdata-registry --uid "$(id -u)" \
-        "$state/bin/crane" registry serve --address "$registry" --disk "$state/registry"
+    sudo tee /etc/systemd/system/simdata-registry.service > /dev/null <<UNIT
+[Service]
+User=$(id -un)
+ExecStart=$state/bin/crane registry serve --address $registry --disk $state/registry
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+    sudo systemctl enable --quiet --now simdata-registry
     until curl -fs "http://$registry/v2/" > /dev/null; do sleep 0.2; done
 fi
 

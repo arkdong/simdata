@@ -1,0 +1,90 @@
+# SimData
+
+One running market is frozen while everyone in it is waiting for an answer, and goes on many times, each time told something else.
+
+SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, the dispatcher decides otherwise. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
+
+The histories of a family can be compared line by line, because nothing else differs between them. That is not assumed. It is checked for every family, on every run:
+
+| | What has to hold |
+| --- | --- |
+| **Unchanged copy** | At every freeze one copy is told nothing new. It must go on exactly like the machine it was copied from: every question, every answer, every byte it writes. |
+| **The other way** | Every history is made a second time without a copy, from the world's beginning. It must come out the same, byte for byte. |
+| **No difference without a cause** | Nobody is shown, or answered, anything else than in the parent history before the change was made. |
+
+## The problem
+
+A program that waits for a model is hard to copy. Its question is on its way, its connection is open, and what it knows is only in its memory. A machine started from a Virtax point is a new machine with a new address, so every connection it inherited is dead, and the answer that all the copies wait for would have been the same one anyway.
+
+SimData puts the wait where it can be handled:
+
+```
+ a world's machine                                  the server
+┌──────────────────────────────────────┐           ┌───────────────────────────────────┐
+│ dispatcher ─┐                        │           │ gateway (host service, 10.64.0.10)│
+│ wire ───────┤  POST /v1/messages     │  POST     │  · WhoIs: which machine asks?     │
+│ trader-1 ───┼───────► guest service ─┼─ /ask ───►│  · its labels: which branch?      │──► the model
+│ trader-2 ───┤        127.0.0.1:4141  │           │  · its change, or the record      │
+│ trader-3 ───┘             ▲          │           │  · held until the freeze is over  │
+│ engine ── POST /world ────┘          │           └───────────────────────────────────┘
+└──────────────────────────────────────┘                            ▲
+          ▲  capture, copy disks, start from the point              │ hold, release, wait
+          └───────────────────────── simdata grow ──────────────────┘
+```
+
+- **The guest service** ([`guest.rs`](services/src/bin/guest.rs)) is the one door out of a world. Programs use it as the model's API, with their name as the API key, and need no change: the participants here use the official `anthropic` package. It gives every question a place (minute, who, how many-eth) and asks the gateway until there is an answer. After a start from a point, Virtax calls its `after-start-from-point` hook, and it asks again for everyone who waits. The programs never see that they are in another machine.
+- **The gateway** ([`gateway.rs`](services/src/bin/gateway.rs)) is a host service. It asks the worker who is calling (`WhoIs`), reads the branch from the machine's labels, and answers with the branch's change, with what is on record for this very question, or with a new answer of the model's, which then goes on record. Two branches that ask the same thing at the same place always get the same answer.
+- **Freezing** is exact: the gateway holds the answers of one minute until everybody has asked and every answer is there. Then nothing in the world can move, the controller captures the point, and lets go.
+- **The controller** ([`grow.py`](simdata/grow.py)) grows the tree. Copies are frozen and copied in turn, also after the machine that they came from is gone.
+
+A world can reach nothing but the gateway. Its machines have no way out, and the gateway does not let a machine read or change a family.
+
+## Run it
+
+You need a Linux server that Virtax runs on: x86-64, `/dev/kvm`, a kernel of 6.17 or later (Ubuntu 26.04 has one), sshd, and `sudo` without a password. The services are built with Rust 1.100 and `musl-tools`.
+
+```sh
+git clone https://github.com/arkdong/simdata && cd simdata
+python3 -m venv .venv && . .venv/bin/activate && pip install -e .
+
+server/up "$(server/image)"      # builds the two services, installs stock Virtax 0.1.26 with them
+. ~/.simdata/env
+
+simdata check                    # a waiting program is frozen and copied, and a copy is copied again
+simdata grow families/small.toml --out runs/small --stand-in
+```
+
+`--stand-in` has a few rules with real chance play the participants, so it needs no API key. Without it the participants are Claude (`claude-opus-5-6`), and `ANTHROPIC_API_KEY` has to be set on the server. The key stays in the gateway and is never in a world.
+
+A grown family can be grown again from its own record, without a model, and gives the same files:
+
+```sh
+simdata grow families/small.toml --out runs/again --record runs/small
+diff runs/small/manifest.json runs/again/manifest.json
+```
+
+## What comes out
+
+```
+runs/small/
+  manifest.json                    the tree: each history's parent, its change, whom it reached and when, checksums
+  report.json                      what held, and how long everything took
+  slow-port.register/
+    feed.jsonl                     what was public: ship tracking, stories, trades, the book
+    truth.jsonl                    the answer key: which ships docked, and what everyone decided and why
+    calls.jsonl                    every question that was asked in this world, and its answer
+```
+
+A family is a small file. [`families/small.toml`](families/small.toml) tells one story of Morrow Ports: ten ships are due and the tracking feed shows three. Either the port is slow or the feed has lost seven records, and nobody in the market can tell which. Three kinds of change are possible, all by the same means: something in the world is otherwise, a participant decides otherwise, or a model is asked once more.
+
+Your own world is a directory with a `main.py` and a `world.toml`. It says when a minute begins and who asks in it (`POST /step`), asks once a minute what changes (`POST /world`), and says when it is over (`POST /end`). [`worlds/toy`](worlds/toy/main.py) does all of it in 40 lines.
+
+## What it does not say
+
+A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance.
+
+## New in this repository
+
+All of the code was written during the Virtax holiday hackathon, from 29 December 2026 on. The story of the missing ships is older.
+
+Apache-2.0

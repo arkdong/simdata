@@ -26,7 +26,6 @@ from pathlib import Path
 from . import messages
 
 ROOT = "as-it-was"
-CHECK = "unchanged"
 
 
 @dataclass(frozen=True)
@@ -38,6 +37,11 @@ class Change:
     world: dict = field(default_factory=dict)
     answers: dict = field(default_factory=dict)
     fresh: dict = field(default_factory=dict)
+
+    @property
+    def nothing(self) -> bool:
+        """What goes on without a change has to end up exactly like the machine it was copied from."""
+        return not (self.world or self.answers or self.fresh)
 
     def told(self) -> list[dict]:
         """The change as the gateway takes it."""
@@ -69,7 +73,6 @@ class Family:
         freezes = []
         for freeze in said["freeze"]:
             step = freeze["step"]
-            # An unchanged copy at every freeze: it has to end up exactly like the machine it was copied from.
-            changes = [Change(CHECK, step), *[Change(name, step, **what) for name, what in freeze["branches"].items()]]
-            freezes.append(Freeze(step, changes))
+            changes = [Change(name, step, **what) for name, what in freeze["branches"].items()]
+            freezes.append(Freeze(step, [Change(f"unchanged-at-{step}", step), *changes]))
         return cls(said["name"], path.parent / said["world"], sorted(freezes, key=lambda freeze: freeze.step))

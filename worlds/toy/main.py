@@ -7,6 +7,7 @@ and what it was told.
 import json
 import os
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 DOOR = "http://127.0.0.1:4141"
 
@@ -25,8 +26,11 @@ def ask(text: str) -> str:
 
 number = os.urandom(8).hex()
 told = []
-for step in range(1, 5):
-    post("/step", {"step": step, "asks": ["toy"]})
-    post("/world", {"told": len(told)})
-    told.append(ask(json.dumps({"number": number, "told": told})))
+with ThreadPoolExecutor() as threads:
+    for step in range(1, 5):
+        post("/step", {"step": step, "asks": ["toy"]})
+        # The world is frozen when all in it wait, so nobody may wait for another's answer.
+        world = threads.submit(post, "/world", {"told": len(told)})
+        told.append(ask(json.dumps({"number": number, "told": told})))
+        world.result()
 post("/end", None)

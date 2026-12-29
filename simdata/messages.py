@@ -7,13 +7,13 @@ def plain(body: object) -> dict:
     return {"status": 200, "content_type": "application/json", "body": json.dumps(body)}
 
 
-def answer(text: str) -> dict:
+def answer(text: str, model: str = "simdata") -> dict:
     """What a model that says TEXT answers, in the form of the Messages API."""
     message = {
         "id": "msg_simdata",
         "type": "message",
         "role": "assistant",
-        "model": "simdata",
+        "model": model,
         "content": [{"type": "text", "text": text}],
         "stop_reason": "end_turn",
         "stop_sequence": None,

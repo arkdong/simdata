@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 import virtax
 
 from .cluster import Cluster
-from .family import CHECK, ROOT, Change, Family, Freeze
+from .family import ROOT, Change, Family, Freeze
 from .gateway import Gateway
 
 FILES = ["feed.jsonl", "truth.jsonl"]
@@ -22,7 +22,7 @@ class History:
     name: str
     parent: str | None = None
     point: str | None = None
-    """The point that it was copied from its parent at."""
+    """The point at which it was copied from its parent."""
     changes: list[Change] = field(default_factory=list)
     """All that made it, its parent's changes first."""
     asked: list[dict] = field(default_factory=list)
@@ -48,54 +48,59 @@ class Times:
 
 
 class Grower:
-    def __init__(self, cluster: Cluster, gateway: Gateway, family: Family, files: bytes):
+    def __init__(self, cluster: Cluster, gateway: Gateway, family: Family, at_once: int):
         self.cluster = cluster
         self.gateway = gateway
         self.family = family
-        self.files = files
+        self.room = asyncio.Semaphore(at_once)
         self.histories: dict[str, History] = {}
         self.times = Times()
 
     async def grow(self) -> None:
-        """Runs the first world, and all that come of it."""
-        root = History(ROOT)
-        await self.gateway.branch(root.name, hold=[freeze.step for freeze in self.family.freezes])
-        machine = await self.cluster.boot(root.name, self.files)
-        await self._follow(machine, root, self.family.freezes)
+        """Runs the world as it was, and all that come of it."""
+        with self.times.of("the family by copying"):
+            await self._live(History(ROOT), self.family.freezes)
 
-    async def replay(self, history: History) -> History:
-        """The same history made the other way: a new world that runs from its beginning, and is told the same."""
-        again = History(f"replay-{history.name}", changes=history.changes)
-        with self.times.of("replay"):
-            await self.gateway.branch(again.name, again.told, replay=True)
-            machine = await self.cluster.boot(again.name, self.files)
-            await self._end(machine, again)
-        return again
+    async def replay(self) -> list[History]:
+        """Makes every history again the other way: from the world's beginning, and told the same."""
+        with self.times.of("the family from the beginning"):
+            return await asyncio.gather(*[self._again(history) for history in self.histories.values()])
 
-    async def _follow(self, machine: virtax.Placed, history: History, freezes: list[Freeze]) -> None:
+    async def _live(self, history: History, freezes: list[Freeze], point: virtax.Point | None = None) -> None:
+        """One world in a machine of its own until it is over, and all that come of it."""
+        await self.gateway.branch(history.name, history.told, hold=[freeze.step for freeze in freezes])
         async with asyncio.TaskGroup() as copies:
-            for number, freeze in enumerate(freezes, 1):
-                asked = await self.gateway.waits_at(history.name, freeze.step)
-                with self.times.of("freeze"):
-                    point = await self.cluster.freeze(machine, f"{history.name}-{freeze.step}")
-                await self.gateway.release(history.name, freeze.step)
-                past = history.asked + [one for one in asked if one["step"] < freeze.step]
-                for change in freeze.changes:
-                    name = change.name if history.name == ROOT else f"{history.name}.{change.name}"
-                    copy = History(name, history.name, point.id, [*history.changes, change], past)
-                    # The unchanged copy is there to be compared, and is not frozen again.
-                    copies.create_task(self._copy(point, copy, freeze.step, [] if change.name == CHECK else freezes[number:]))
-            await self._end(machine, history)
+            # The copies need no room of this machine's: the point stays when the machine is gone.
+            async with self.room:
+                if point:
+                    with self.times.of("a copy, until everyone in it waits again"):
+                        machine = await self.cluster.copy(point, history.name)
+                        await self.gateway.waits_at(history.name, history.changes[-1].step)
+                else:
+                    machine = await self.cluster.boot(history.name)
+                for number, freeze in enumerate(freezes, 1):
+                    asked = await self.gateway.waits_at(history.name, freeze.step)
+                    with self.times.of("a freeze"):
+                        frozen = await self.cluster.freeze(machine, f"{history.name}-{freeze.step}")
+                    await self.gateway.release(history.name, freeze.step)
+                    past = history.asked + [one for one in asked if one["step"] < freeze.step]
+                    for change in freeze.changes:
+                        name = change.name if history.name == ROOT else f"{history.name}.{change.name}"
+                        copy = History(name, history.name, frozen.id, [*history.changes, change], past)
+                        # An unchanged copy is there to be compared, and is not frozen again.
+                        copies.create_task(self._live(copy, [] if change.nothing else freezes[number:], frozen))
+                await self._end(machine, history)
+        self.histories[history.name] = history
 
-    async def _copy(self, point: virtax.Point, history: History, step: int, freezes: list[Freeze]) -> None:
-        await self.gateway.branch(history.name, history.changes[-1].told(), hold=[freeze.step for freeze in freezes])
-        with self.times.of("copy"):
-            machine = await self.cluster.copy(point, history.name)
-            await self.gateway.waits_at(history.name, step)
-        await self._follow(machine, history, freezes)
+    async def _again(self, history: History) -> History:
+        again = History(f"again-{history.name}", changes=history.changes)
+        await self.gateway.branch(again.name, again.told, replay=True)
+        async with self.room:
+            with self.times.of("a history from the beginning"):
+                await self._end(await self.cluster.boot(again.name), again)
+        return again
 
     async def _end(self, machine: virtax.Placed, history: History) -> None:
         history.asked = history.asked + await self.gateway.ends(history.name)
         history.files = {name: await self.cluster.read(machine, f"/world/out/{name}") for name in FILES}
         await self.cluster.remove(machine)
-        self.histories[history.name] = history

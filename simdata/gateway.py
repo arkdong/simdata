@@ -26,9 +26,12 @@ class Gateway:
         await self._call("DELETE", "")
         await self._http.aclose()
 
-    async def branch(self, name: str, changes: list[dict] = (), hold: list[int] = ()) -> None:
-        """Says what a branch is told instead of what its parent was told, and the steps it is held at."""
-        await self._call("PUT", f"/branches/{name}", {"changes": list(changes), "hold": list(hold)})
+    async def branch(self, name: str, changes: list[dict] = (), hold: list[int] = (), replay: bool = False) -> None:
+        """Says what a branch is told instead of what its parent was told, and the steps it is held at.
+
+        A replay is told only what is on record. It fails when it asks anything else.
+        """
+        await self._call("PUT", f"/branches/{name}", {"changes": list(changes), "hold": list(hold), "replay": replay})
 
     async def waits_at(self, branch: str, step: int) -> list[dict]:
         """Returns once everyone in the branch waits at the step, with all that the branch has asked."""

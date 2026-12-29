@@ -1,8 +1,5 @@
 """What has to hold before the histories of a family can be compared with each other."""
 
-from collections.abc import Iterable
-
-from .family import CHECK
 from .grow import History
 
 
@@ -38,14 +35,14 @@ def caused(history: History, parent: History) -> bool:
     return otherwise <= told and all(step > change.step for step in reached(history, parent).values())
 
 
-def prove(histories: dict[str, History], replays: Iterable[History]) -> dict[str, list[bool]]:
+def prove(histories: dict[str, History], again: list[History]) -> dict[str, list[bool]]:
     copies = [history for history in histories.values() if history.parent]
     return {
         "an unchanged copy goes on exactly like the machine it was copied from": [
-            same(copy, histories[copy.parent]) for copy in copies if copy.changes[-1].name == CHECK
+            same(copy, histories[copy.parent]) for copy in copies if copy.changes[-1].nothing
         ],
         "a history made by copying equals the same history run from its beginning": [
-            same(again, histories[again.name.removeprefix("replay-")]) for again in replays
+            same(one, histories[one.name.removeprefix("again-")]) for one in again
         ],
         "nothing differs before a change, or without one": [caused(copy, histories[copy.parent]) for copy in copies],
     }

@@ -8,13 +8,10 @@ must still know the number, and must have been told what its own branch says.
 
 import json
 import time
-from pathlib import Path
 
 from . import messages
-from .cluster import Cluster, pack
+from .cluster import Cluster
 from .gateway import Gateway
-
-TOY = Path(__file__).parent.parent / "worlds" / "toy"
 
 
 async def check(cluster: Cluster, gateway: Gateway) -> None:
@@ -37,7 +34,7 @@ async def check(cluster: Cluster, gateway: Gateway) -> None:
 
     first = [told(step, "first") for step in range(1, 5)]
     await gateway.branch("first", first, hold=[1, 4])
-    machine = await cluster.boot("first", pack(TOY), memory=512 << 20)
+    machine = await cluster.boot("first")
     done("a toy program runs in a machine")
     number = (await knows("first", 1))["number"]
     done("it asks a model something, and waits")
