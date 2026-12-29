@@ -5,6 +5,7 @@ The pages need nothing from it but the files: any web server will do that has th
 """
 
 import json
+import time
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,15 +24,15 @@ POLICY = "default-src 'self'; img-src data:; style-src 'self' 'unsafe-inline' ht
 
 
 def families(directory: Path) -> list[dict]:
-    """What there is to look at, the newest first."""
+    """What there is to look at, the newest first, and for how many seconds nothing was written to it."""
     found = []
     for here in [directory, *directory.glob("*")]:
         files = [here / name for name in ("events.jsonl", "manifest.json") if (here / name).is_file()]
         if files:
             path = "" if here == directory else here.name
             changed = max(file.stat().st_mtime for file in files)
-            found.append({"path": path, "changed": changed, "has": [file.name for file in files]})
-    return sorted(found, key=lambda family: -family["changed"])
+            found.append({"path": path, "silent": time.time() - changed, "has": [file.name for file in files]})
+    return sorted(found, key=lambda family: family["silent"])
 
 
 class Answer(BaseHTTPRequestHandler):

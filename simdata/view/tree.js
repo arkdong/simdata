@@ -262,7 +262,8 @@ class Tree {
       ? "not reached yet"
       : `${this.family.time(step)}: ${dollars(price)}` + (place !== branch ? `, before it left ${place.name}` : branch.parent ? `, ${apart ? signed(apart) + " to" : "same as"} ${branch.parent.name}` : "");
     this.hint.replaceChildren(el("b", {}, branch.name), what);
-    this.hint.style.top = `${row.top + row.height + 6}px`;
+    const below = row.top < this.height / 2;
+    this.hint.style.top = `${below ? row.top + row.height + 6 : row.top - this.hint.offsetHeight - 6}px`;
     this.hint.style.left = `${Math.max(8, Math.min(x + 14, this.svg.clientWidth - this.hint.offsetWidth - 8))}px`;
   }
 

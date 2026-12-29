@@ -54,7 +54,7 @@ class Family {
     this.name = name;
     this.branches = new Map();
     this.freezes = []; // the steps at which worlds are frozen
-    this.opens = 0; // the time of step 0, in minutes after midnight
+    this.opens = undefined; // the time of step 0, in minutes after midnight
     this.until = 1; // the last step
     this.people = []; // who takes part, in the order in which the world names them
   }
@@ -84,6 +84,7 @@ class Family {
      changes, but not the unchanged copies of earlier ones. */
   plan(freezes) {
     this.freezes = freezes.map((freeze) => freeze.step);
+    this.until = Math.max(1, ...this.freezes) + 6; // a guess, until the world says it
     this.add("as-it-was", null, null);
     for (const { changes } of freezes) {
       for (const parent of this.histories) {
@@ -98,10 +99,10 @@ class Family {
   static of(manifest) {
     const family = new Family(manifest.family);
     const described = new Map(manifest.histories.map((history) => [history.name, history]));
-    const add = ({ name, parent, change = null, reached, sha256 }) => {
+    const add = ({ name, parent, change = null, reached }) => {
       if (family.branches.has(name)) return family.branches.get(name);
       const branch = family.add(name, parent ? add(described.get(parent)) : null, change);
-      return Object.assign(branch, { reached, sha256, state: "over" });
+      return Object.assign(branch, { reached, state: "over" });
     };
     // The first world has to come first, wherever it stands.
     add(manifest.histories.find((history) => !history.parent));
@@ -115,6 +116,7 @@ class Family {
   }
 
   time(step) {
+    if (this.opens === undefined) return String(step);
     const at = this.opens + step;
     return `${String(Math.floor(at / 60)).padStart(2, "0")}:${String(at % 60).padStart(2, "0")}`;
   }
@@ -160,7 +162,7 @@ function el(tag, attributes = {}, ...inside) {
   const drawn = ["svg", "g", "path", "rect", "circle", "line", "text", "tspan", "title", "use"].includes(tag);
   const node = drawn ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) {
-    if (name.startsWith("on")) node.addEventListener(name.slice(2), value);
+    if (name.startsWith("on")) value && node.addEventListener(name.slice(2), value);
     else if (value !== undefined && value !== false) node.setAttribute(name, value === true ? "" : value);
   }
   node.append(...inside.flat(Infinity).filter((one) => one !== undefined && one !== null && one !== false));
@@ -211,7 +213,6 @@ const WORDS = {
   schedule: ({ ships }) => `${ships.length} ships are due from ${ships[0].due} to ${ships.at(-1).due}`,
   tracking: ({ ship, status }) => `${ship} is ${status}, says the tracking feed`,
   register: ({ at_berth }) => `The port says that ${at_berth} ships are at berth`,
-  trade: ({ shares, price }) => `${shares} at ${dollars(price)}`,
   close: ({ last }) => `The market closes at ${dollars(last)}`,
   due: ({ ship, docks, recorded }) =>
     !docks ? `${ship} does not come` : recorded ? `${ship} docks` : `${ship} docks, and the feed loses her`,

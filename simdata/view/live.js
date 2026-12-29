@@ -115,11 +115,16 @@ class Machines {
     this.svg = box.appendChild(el("svg", { class: "lanes", role: "img", "aria-label": "Which world ran in which machine, and when" }));
     this.go = go;
     this.svg.addEventListener("pointerdown", (event) => {
-      if (event.target.world) pick(event.target.world.branch ?? event.target.world);
+      this.world = event.target.world;
       this.svg.setPointerCapture(event.pointerId);
       this.move(event);
     });
-    this.svg.addEventListener("pointermove", (event) => event.buttons && this.move(event));
+    this.svg.addEventListener("pointermove", (event) => {
+      if (!event.buttons || !event.movementX) return;
+      this.world = undefined; // it is not a click on a world, but the moment being moved
+      this.move(event);
+    });
+    this.svg.addEventListener("pointerup", () => this.world && pick(this.world.branch ?? this.world));
   }
 
   move({ clientX }) {
@@ -210,22 +215,29 @@ function go(clock) {
 
 /* Takes the events up to the moment on the page. After a jump nothing moves: it is just there. */
 function take(jump) {
-  const before = page.taken;
-  while (page.taken < page.events.length && page.events[page.taken].at <= page.clock) page.growth.take(page.events[page.taken++]);
-  if (page.taken === before && !jump) return;
+  const events = [];
+  while (page.taken < page.events.length && page.events[page.taken].at <= page.clock) events.push(page.events[page.taken++]);
+  if (!events.length && !jump) return;
+  for (const event of events) page.growth.take(event);
   const { family } = page.growth;
   if (!family) return;
   if (tree.family?.name !== family.name || tree.family.until !== family.until) lay();
   tree.family = family;
   for (const branch of family.branches.values()) {
-    if (jump) branch.reach = aim(branch);
+    if (!jump) break;
+    branch.reach = aim(branch);
     branch.stale = true;
   }
-  page.lanes = true;
+  // The line of a copy shows how far it is from its parent, so it changes with both.
+  for (const branch of events.map(({ branch }) => family.branches.get(branch)).filter(Boolean)) {
+    for (const one of [branch, ...branch.copies]) one.stale = true;
+  }
+  page.lanes ||= jump || events.some(({ kind }) => kind !== "told" && kind !== "minute");
   say();
 }
 
-const aim = ({ state, step, now, }) => (state === "over" ? page.growth.family.until + 1 : state === "alive" ? now : Math.max(1, step));
+/* Up to where the line of a branch goes. */
+const aim = ({ state, step, now }) => (state === "over" ? page.growth.family.until + 1 : state === "alive" ? now : Math.max(1, step));
 
 function lay() {
   const { family } = page.growth;
@@ -270,7 +282,7 @@ function move(passed) {
   };
   const moved = new Set();
   for (const branch of family.branches.values()) {
-    if (nearer(branch, aim(branch)) || branch.stale || moved.has(branch.parent)) {
+    if (nearer(branch, aim(branch)) || branch.stale || (moved.has(branch.parent) && !tree.thin)) {
       tree.draw(branch, branch.reach);
       moved.add(branch);
       branch.stale = false;
@@ -299,7 +311,8 @@ function move(passed) {
     page.lanes = false;
   }
   machines.show(page.clock, over() ? last().at : Math.max(30, page.clock * 1.02));
-  $("clock").textContent = over() ? `${clockTime(page.clock)} of ${clockTime(last().at)}` : clockTime(page.clock);
+  const silent = over() ? 0 : page.clock - last().at;
+  $("clock").textContent = clockTime(page.clock) + (over() ? ` of ${clockTime(last().at)}` : silent > 60 ? `, and no news for ${clockTime(silent)}` : "");
 }
 
 /* Whether a world waits for its machine to be frozen: nobody in it gets an answer before that. */
@@ -324,7 +337,7 @@ function say() {
     : report
       ? `${all} grew from one running market`
       : done < histories.length
-        ? `${done} of ${all} are done`
+        ? `${done} of ${all} ${done === 1 ? "is" : "are"} done`
         : reruns.length
           ? `All ${all} are done, and run again to check them`
           : `All ${all} are done`;
@@ -337,7 +350,7 @@ function say() {
   const figures = [
     [took(growth.freezing), "to freeze a machine"],
     [took(growth.copying), "to copy it"],
-    [`${count(growth.asked)} of ${count(growth.given)}`, "answers asked of the model"],
+    [growth.given ? `${count(growth.asked)} of ${count(growth.given)}` : "–", "answers asked of the model"],
     [held(unchanged), "unchanged copies the same", unchanged.includes(false)],
     [held(reruns, growth.planned ?? family.branches.size), "the same from the beginning", reruns.includes(false)],
     [report?.proofs["nothing differs before a change, or without one"] ?? "–", "differ only by the change"],
@@ -353,7 +366,7 @@ function say() {
 function follow(family) {
   const now = family.branches.get(page.chosen.name);
   if (now?.state === "alive") return;
-  const lanes = page.growth.lanes.map((lane) => lane.at(-1)).filter(({ world }) => world.state === "alive" && !world.branch);
+  const lanes = page.growth.lanes.map((lane) => lane.at(-1)).filter(({ world }) => world.state === "alive" && tree.row.has(world.name));
   const newest = lanes.sort((a, b) => b.from - a.from)[0]?.world;
   page.chosen = { name: (newest ?? now ?? family.root).name, step: null, follow: true };
 }
@@ -377,7 +390,7 @@ function mark() {
   const pair = branch.parent && !branch.unchanged ? { one: branch.name, two: branch.parent.name } : {};
   $("replay").href = `replay.html?${new URLSearchParams({ family: page.path, ...pair })}`;
   $("replay").textContent = pair.one ? `Replay ${branch.short} beside ${branch.parent.short}` : "Open the replay";
-  const what = JSON.stringify([page.growth.began, branch.name, step, branch.state, branch.now, branch.parent?.now, branch.minute(step), branch.again?.state, branch.sum]);
+  const what = JSON.stringify([page.growth.began, branch.name, step, branch.state, branch.now, branch.parent?.now, branch.minute(step), branch.again?.state, branch.held, branch.points?.size]);
   if (what === page.shown) return;
   page.shown = what;
   detail($("detail"), family, branch, step);
@@ -391,9 +404,10 @@ function detail(box, family, branch, step) {
   const to = (step) => () => choose(branch, step);
   const all = parts(family, branch, step);
 
-  box.replaceChildren(
+  box.replaceChildren(...[
     el("div", { class: "trail" }, branch.line.map((one) => el("button", { type: "button", "aria-current": one === branch, onclick: () => choose(one, null) }, one.short))),
     el("h2", {}, standing(family, branch)),
+    el("p", { class: "why" }, making(branch)),
     el("div", { class: "change" }, branch.change && el("h3", {}, `Changed at ${family.time(branch.step)}`), changeInWords(family, branch.change).map((words) => el("p", {}, words))),
     prices,
     el(
@@ -404,10 +418,11 @@ function detail(box, family, branch, step) {
       el("button", { type: "button", "aria-label": "The next minute", disabled: step >= family.until, onclick: to(step + 1) }, "›"),
       page.chosen.step == null ? el("span", {}, "newest minute") : el("button", { type: "button", class: "text", onclick: to(null) }, "Go to the newest"),
     ),
+    copies(branch, step),
     ...(lived && minute
       ? all.map((part) => el("section", { "data-name": part.name }, el("h4", {}, part.name), shown(part)))
       : [el("p", { class: "empty" }, "Nothing has happened here yet.")]),
-  );
+  ].filter(Boolean));
   for (const section of box.querySelectorAll("section")) {
     if (opened.has(section.dataset.name)) section.querySelector("details")?.setAttribute("open", "");
   }
@@ -428,6 +443,27 @@ function standing(family, branch) {
   if (!parent || branch.apart(family.until) === undefined) return close;
   const apart = branch.apart(family.until);
   return `${close}, ${apart ? `${dollars(Math.abs(apart))} ${apart > 0 ? "above" : "below"}` : "the same as"} ${parent.name}`;
+}
+
+/* How a world came to be, and what it was held against. */
+function making({ parent, unchanged, run, again, held }) {
+  if (!run?.ready) return "";
+  const lived = run.to ? `, and its machine ran for ${seconds(run.to - run.ready)} more` : "";
+  const words = [`${parent ? "Copied" : "Started"} in ${seconds(run.ready - run.from)}${lived}.`];
+  if (held === false) words.push("It is not the same as it has to be.");
+  else if (held && unchanged) words.push(`Every question, answer and byte is the same as in ${parent.name}.`);
+  if (held && again?.sum) words.push(`Run once more from the beginning, in ${seconds(again.run.to - again.run.from)}, it came out the same.`);
+  return words.join(" ");
+}
+
+/* If the world is frozen in this minute: how long it took, and what became of its copies. */
+function copies(branch, step) {
+  const all = branch.copies.filter((copy) => copy.step === step);
+  const point = branch.points?.get(step);
+  if (!all.length) return null;
+  return el("div", { class: "copies" },
+    el("p", {}, point ? `Frozen in ${seconds(point.seconds)} while everybody waited, and copied as` : "Will be frozen here, and copied as"),
+    all.map((copy) => el("button", { type: "button", onclick: () => choose(copy, null) }, copy.short)));
 }
 
 function controls() {
@@ -456,7 +492,8 @@ async function open() {
   const here = all.find(({ path }) => path === asked) ?? all[0];
   $("families").replaceChildren(...all.map(({ path }) => el("option", { value: path, selected: path === here.path }, path || "this one")));
   $("families").parentElement.hidden = all.length < 2;
-  Object.assign(page, { events: [], taken: 0, growth: new Growth(), clock: 0, live: true, playing: false, whole: undefined, lead: undefined, path: here.path });
+  Object.assign(page, { events: [], taken: 0, growth: new Growth(), clock: 0, live: true, playing: false, whole: undefined, lead: undefined });
+  Object.assign(page, { path: here.path, silent: here.silent ?? 0 });
   page.chosen = { follow: true };
   read(new Tail((here.path && here.path + "/") + "events.jsonl"), here.path);
 }
@@ -469,7 +506,8 @@ async function read(tail, path) {
   page.events.push(...events);
   if (events.length) {
     // The run's clock is at least as far as its newest event. The page stays a little behind, so that nothing comes in jerks.
-    page.lead = Math.max(page.lead ?? -Infinity, last().at - 0.6 - performance.now() / 1000);
+    const behind = first ? -page.silent : 0.6;
+    page.lead = Math.max(page.lead ?? -Infinity, last().at - behind - performance.now() / 1000);
     if (first || over()) controls();
     if (first) {
       page.clock = last().at;

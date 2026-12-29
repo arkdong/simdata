@@ -175,6 +175,7 @@ function show() {
     }),
   );
   for (const one of $("board").querySelectorAll("details")) one.open = opened.has(one.closest("[data-name]").dataset.name);
+  for (const one of $("board").querySelectorAll(".both .why")) one.tabIndex = 0; // a click unfolds it
 }
 
 /* A history's name, and what was changed on its way since the two were one. */

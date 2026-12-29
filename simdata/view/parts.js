@@ -21,7 +21,7 @@ class Prices {
   point(step) {
     const lines = this.lines.filter(({ branch, as }) => as !== "other" && branch.price(step) !== undefined).reverse();
     this.hint.hidden = !lines.length;
-    this.hint.replaceChildren(el("b", {}, this.family.time(step)), lines.map(({ branch }) => el("div", {}, `${dollars(branch.price(step))} ${branch.name}`)));
+    this.hint.replaceChildren(el("b", {}, this.family.time(step)), ...lines.map(({ branch }) => el("div", {}, `${dollars(branch.price(step))} ${branch.name}`)));
     this.hint.style.top = `${this.top}px`;
     const x = this.x(step + 1) + 10;
     this.hint.style.left = `${x + this.hint.offsetWidth < this.width ? x : this.x(step) - 10 - this.hint.offsetWidth}px`;
@@ -134,6 +134,7 @@ function parts(family, branch, step) {
       action: truth.find((line) => line.kind === "action" && line.who === who),
       fills: truth.filter((line) => line.kind === "fill" && line.who === who),
       told: told.filter((one) => one.who === who),
+      published: feed.some(({ kind, headline }) => kind === "story" && truth.some((line) => line.who === who && line.headline === headline)),
       made: made?.answers?.[who] ? "answer replaced" : made?.fresh?.[who] ? "asked once more" : "",
     })),
   ].filter((part) => part.action || part.told || part.lines.length);
@@ -141,16 +142,16 @@ function parts(family, branch, step) {
 
 function shown(part) {
   if (part.lines) return part.name === "Market" ? market(part.lines) : part.lines.map(news);
-  const { action, told, fills, made } = part;
+  const { action, told, fills, made, published } = part;
   const source = { model: "asked now", record: "on record", change: "answer replaced" }[told[0]?.source];
   const tag = made || source;
   const cells = action?.notebook ?? told.flatMap(({ said }) => said.filter((block) => block.type === "tool_use").map(({ input }) => ({ code: input.code })));
-  const { did, why } = action ? deed(action) : promised(told);
+  const { did, why } = published ? { did: "reports the story above" } : action ? deed(action) : promised(told);
   return [
     el("p", { class: "did" }, did, tag && el("span", { class: made ? "tag made" : "tag" }, tag)),
     why && el("p", { class: "why" }, why),
     ...fills.map((fill) => el("p", { class: "fill" }, inWords(fill))),
-    cells.length > 0 && notebook(cells),
+    cells.length > 0 && notebook(cells, !action),
   ].filter(Boolean);
 }
 
@@ -171,10 +172,11 @@ function news(line) {
   return el("p", {}, inWords(line));
 }
 
-function notebook(cells) {
+/* The cells that a trader ran in a minute. They stand open as long as it is at work. */
+function notebook(cells, open) {
   return el(
     "details",
-    {},
+    { open },
     el("summary", {}, cells.length === 1 ? "Notebook, one cell" : `Notebook, ${cells.length} cells`),
     cells.map(({ code, shown }) => [el("pre", { class: "code" }, code.trim()), shown && el("pre", {}, shown.trim())]),
   );
@@ -184,6 +186,8 @@ function notebook(cells) {
 function market(lines) {
   const trades = lines.filter(({ kind }) => kind === "trade");
   const book = lines.findLast(({ kind }) => kind === "book");
+  const at = new Map();
+  for (const { price, shares } of trades) at.set(price, (at.get(price) ?? 0) + shares);
   const most = Math.max(1, ...[...(book?.buy ?? []), ...(book?.sell ?? [])].map(([, shares]) => shares));
   const depth = Math.max(book?.buy.length ?? 0, book?.sell.length ?? 0);
   const side = (level, name) => [
@@ -191,7 +195,7 @@ function market(lines) {
     el("td", { class: "offer" }, level && dollars(level[0])),
   ];
   return [
-    el("p", {}, book && el("b", {}, `Last ${dollars(book.last)}. `), trades.length ? `Traded ${trades.map(inWords).join(", ")}` : "Nobody traded"),
+    el("p", {}, book && el("b", {}, `Last ${dollars(book.last)}. `), at.size ? `Traded ${[...at].map(([price, shares]) => `${shares} at ${dollars(price)}`).join(", ")}` : "Nobody traded"),
     depth > 0 &&
       el(
         "table",
