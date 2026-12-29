@@ -24,7 +24,7 @@ The histories of a family can be compared line by line, because nothing else dif
 
 A program that waits for a model is hard to copy.
 
-**What it knows is only in its memory.** Each trader has a Python notebook ([`notebook.py`](worlds/morrow/notebook.py)), and can trade only by running cells in it. In the first minute Claude writes its model of the share there, as a function, and while the morning goes on it changes that function, wraps it in another one, or writes it anew. Three notebooks have become 20 different programs by the end of the family above. Whether one could be saved to a file depends on what Claude has put into it: Python's `pickle` fails on all of them. `cloudpickle` does not, but it fails on one of the stand-in's, which keeps a generator. A copy of the machine does not have to know what is in it. It has the notebooks, the exchange and all the other programs as they were, at the same moment.
+**What it knows is only in its memory.** Each trader has a Python notebook ([`notebook.py`](worlds/morrow/notebook.py)), and can trade only by running cells in it. In the first minute Claude writes its model of the share there, as a function, and while the morning goes on it changes that function, wraps it in another one, or writes it anew. Three notebooks have become 20 different programs by the end of the family above, and 180 by the end of the large one. Whether one could be saved to a file depends on what Claude has put into it: Python's `pickle` fails on all of them. `cloudpickle` does not, but it fails on one of the stand-in's, which keeps a generator. A copy of the machine does not have to know what is in it. It has the notebooks, the exchange and all the other programs as they were, at the same moment.
 
 **Its question is on its way over an open connection.** A machine started from a Virtax point has a new address, so that connection is dead: the program sees an error, or waits for nothing. If it asks again, the model gives every copy another answer, and nobody can tell afterwards what the change did and what was chance.
 
@@ -59,18 +59,55 @@ A copy needs none of it. It has its past as it was, whether or not anyone could 
 
 ## Look at it
 
-The small family is in this repository, with all that happened while it grew. To look at it you need no server and no package, only Python:
+Two families are in this repository, with all that happened while they grew: the small one above, and a large one with 192 histories. To look at them you need no server and no package, only Python:
 
 ```sh
 git clone https://github.com/arkdong/simdata && cd simdata
 python3 -m simdata.view families                    # then open http://127.0.0.1:8321
 ```
 
-The first page lets the family grow once more, at any speed: the tree with every minute that is lived and every answer that arrives, which machine is running what, and how the checks come out. Pick a history and a minute to read its news, its trades and order book, and what each participant decided and why, down to the cells of a trader's notebook.
+The first page lets a family grow once more, at any speed: the tree with every minute that is lived and every answer that arrives, which machine is running what, and how the checks come out. Pick a history and a minute to read its news, its trades and order book, and what each participant decided and why, down to the cells of a trader's notebook.
 
 ![The live page after 1:55: a tree in which 5 of 12 histories are done and four are being lived, the four machines that run them, and beside it one history at 09:41, whose reporter has just corrected its story](families/live.png)
 
 The second page replays two histories side by side, minute by minute. What is the same in both is shown once, and what differs stands in two columns. It can be switched between what the market could see and the answer key.
+
+### What 192 histories say
+
+The small family tells a story. The large one ([`families/large.toml`](families/large.toml)) is for counting. It is frozen at six minutes, and each of its changes is made in every combination with the changes of the other freezes. So every history with a change has a twin that differs from it in this change only. [`compare.py`](families/compare.py) puts the twins side by side:
+
+```
+$ python3 families/compare.py families/large
+How much higher a history closes with a change than without, in cents
+pairs  average  lowest  highest
+   64    -23.2    -120      +37  lost-records
+   64    -41.2    -120      +35  slow-port
+   96    -38.1    -100       +0  divert
+   48    +10.4     -17      +88  register-0940
+   48     +6.4     -15      +86  register-0942
+   48     +3.8     -15      +56  register-0944
+   96     +0.0     -68      +40  another-story
+   96     +4.8     -38      +68  other-replies
+   96     -0.3     -41      +48  no-maker
+```
+
+Two of these changes only ask somebody once more for the same thing: the reporter (`another-story`) and the traders (`other-replies`). They show what chance does. It moves the last price by 0 and 5 cents on average, and by up to 68 in a single pair. So one pair says little. It takes many, and nothing else may differ in them.
+
+And the same change does something else in another past. At 09:40 the port says how many ships it has at berth:
+
+```
+$ python3 families/compare.py families/large register-0940
+How much higher a history closes with register-0940 than without, in cents, by what had been changed before
+pairs  average  lowest  highest
+    8     -1.8     -17      +17  nothing
+    8     -2.9     -12       +3  divert
+    8    +51.8     +29      +88  lost-records
+    8     +1.2     -16      +15  slow-port
+    8    +12.5     -15      +47  lost-records and divert
+    8     +1.2     -16      +15  slow-port and divert
+```
+
+Where only the records were lost, this brings the price back by 52 cents. Where the port says what everybody knew or feared, it does nothing.
 
 ## Run it
 
@@ -90,9 +127,9 @@ diff families/small/manifest.json runs/small/manifest.json
 
 This grows the family in the picture again, from Claude's answers in [`families/small`](families/small). It takes three minutes, needs no API key, and gives the same histories, byte for byte.
 
-A new family needs somebody to play it. With `--stand-in` in the place of `--record` that is a few rules with real chance, and still no key is needed. With neither it is Claude (`claude-haiku-5-5`), and `ANTHROPIC_API_KEY` has to be set on the server. The small family costs about 10 cents then. The key stays in the gateway and is never in a world. Every family can be grown again from its own record.
+A new family needs somebody to play it. With `--stand-in` in the place of `--record` that is a few rules with real chance, and still no key is needed. With neither it is Claude (`claude-haiku-5-5`), and `ANTHROPIC_API_KEY` has to be set on the server. The small family costs about 10 cents then, and the large one about 80. The key stays in the gateway and is never in a world. Every family can be grown again from its own record.
 
-The large family has 192 histories and takes about ten minutes: `simdata grow families/large.toml --out runs/large --stand-in --reruns 32`.
+The large family takes about ten minutes, if only 32 of its worlds are run from the beginning too: `simdata grow families/large.toml --out runs/large --record families/large --reruns 32`.
 
 ### Watch it grow
 
@@ -113,7 +150,7 @@ runs/small/
   slow-port.register/
     feed.jsonl                     what was public: ship tracking, stories, trades, the book
     truth.jsonl                    the answer key: which ships docked, what everyone decided and why, and the traders' cells
-    calls.jsonl                    every question that was asked in this world, and its answer
+    calls.jsonl                    every question that was asked in this world, and its answer (left out of families/)
 ```
 
 A family is a small file. [`families/small.toml`](families/small.toml) tells one story of Morrow Ports: ten ships are due and the tracking feed shows three. Either the port is slow or the feed has lost seven records, and nobody in the market can tell which. Three kinds of change are possible, all by the same means: something in the world is otherwise, a participant decides otherwise, or a model is asked once more.
@@ -148,7 +185,7 @@ A point takes about 300 MiB of the server's storage until its last copy has star
 
 ## What it does not say
 
-A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: with the stand-in, which knows only a few rules, the 192 histories of the large family have 96 different feeds. And a model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance. In the family above the reporter was asked again three times. It wrote its story in other words once, and twice it had nothing to report again.
+A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: the 192 histories of the large family have 154 different feeds, and only the answer keys tell the others apart. And a model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance.
 
 ## New in this repository
 
