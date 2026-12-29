@@ -107,7 +107,10 @@ def main() -> None:
     for command in (checking, growing):
         command.add_argument("--image", help="boot from another image than the world names")
     args = parser.parse_args()
-    asyncio.run(args.run(args))
+    try:
+        asyncio.run(args.run(args))
+    except (asyncio.CancelledError, KeyboardInterrupt):
+        sys.exit("Stopped. Nothing of it is left on the cluster.")
 
 
 if __name__ == "__main__":
