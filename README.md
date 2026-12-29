@@ -164,6 +164,8 @@ All of this ran on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.s
 | One world from its beginning (median) | 28.8 s | 28.5 s |
 | All worlds from their beginnings | 116 s | 45 min |
 
+The small family has only four freezes, and one or two of them take 0.7 to 0.8 s here. So its median is between 0.15 and 0.47 s from run to run, and the large family's is the one to go by.
+
 All but one of the 28.8 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither. The fourteen minutes after that take less than a second when every answer is on record.
 
 While Claude was playing, the small family took 156 seconds, and about 120 of them were the time that Claude took to answer. The large one took 14 minutes, and about nine of them were Claude's.
