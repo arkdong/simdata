@@ -13,7 +13,7 @@ The histories of a family can be compared line by line, because nothing else dif
 | | What has to hold |
 | --- | --- |
 | **Unchanged copy** | At every freeze one copy is told nothing new. It must go on exactly like the machine it was copied from: every question, every answer, every byte it writes. |
-| **The other way** | Every history is made a second time without a copy, from the world's beginning. It must come out the same, byte for byte. |
+| **The other way** | Every history is made a second time without a copy, from the world's beginning. In a large family that can be some of them, drawn by chance. It must come out the same, byte for byte. |
 | **No difference without a cause** | Nobody is shown, or answered, anything else than in the parent history before the change was made. |
 
 ## The problem
@@ -39,7 +39,7 @@ SimData takes the wait out of the program's hands:
 - **The guest service** ([`guest.rs`](services/src/bin/guest.rs)) is the one door out of a world. Programs use it as the model's API, with their name as the API key, and need no change: the participants here use the official `anthropic` package. It gives every question a place (the minute, who asks, and which of their questions it is) and asks the gateway until there is an answer. After a start from a point, Virtax calls its `after-start-from-point` hook, and it asks again for everyone who waits. The programs never see that they are in another machine.
 - **The gateway** ([`gateway.rs`](services/src/bin/gateway.rs)) is a host service. It asks the worker who is calling (`WhoIs`), reads the branch from the machine's labels, and answers with the branch's change, with what is on record for this very question, or with a new answer of the model's, which then goes on record. Two branches that ask the same thing at the same place always get the same answer.
 - **The moment** is exact. The gateway holds every answer of one minute until everybody has asked and all the answers are there. Nothing in the world can move then. The controller captures a point, and the gateway lets go.
-- **The controller** ([`grow.py`](simdata/grow.py)) grows the tree. Copies are frozen and copied in turn, also after the machine that they came from is gone.
+- **The controller** ([`grow.py`](simdata/grow.py)) grows the tree. Copies are frozen and copied in turn, also after the machine that they came from is gone. The youngest points are used up first, and a point is removed once its last copy runs.
 
 A world can reach nothing but the gateway. Its machines have no way out, and the gateway does not let a machine read or change a family.
 
@@ -57,6 +57,8 @@ server/up "$(server/image)"      # builds the two services, installs stock Virta
 simdata check                    # a waiting program is frozen and copied, and a copy is copied again
 simdata grow families/small.toml --out runs/small --stand-in
 ```
+
+The large family has 192 histories and takes about ten minutes: `simdata grow families/large.toml --out runs/large --stand-in --reruns 32`.
 
 `--stand-in` has a few rules with real chance play the participants, so it needs no API key. Without it the participants are Claude (`claude-opus-5-6`), and `ANTHROPIC_API_KEY` has to be set on the server. The key stays in the gateway and is never in a world.
 
@@ -85,23 +87,27 @@ Your own world is a directory with a `main.py` and a `world.toml`. It says when 
 
 ## Measured
 
-The small family on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26, the stand-in as participants, and at most four machines at a time. `simdata grow` measures the same on every run and writes it to `report.json`.
+Two families on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26, the stand-in as participants, and at most four machines at a time. The small one is frozen at two moments and has 12 histories. The large one ([`families/large.toml`](families/large.toml)) is frozen at six and has 192: its copies are frozen and copied again, up to six deep. `simdata grow` measures this on every run and writes it to `report.json`.
 
-| What held | |
-| --- | --- |
-| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 |
-| A history made by copying equalled the same history run from its beginning | 16 of 16 |
-| Nothing differed before a change, or without one | 15 of 15 |
+| What held | small | large |
+| --- | --- | --- |
+| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 | 178 of 178 |
+| A history made by copying equalled the same history run from its beginning | 16 of 16 | 32 of 32, drawn by chance |
+| Nothing differed before a change, or without one | 15 of 15 | 369 of 369 |
 
-| How long it took | seconds |
-| --- | --- |
-| A freeze, until its point can be copied | 0.15 (median of 4) |
-| A copy, until all six programs in it wait for an answer again | 0.40 (median of 15) |
-| One world from its beginning | 28.5 (median of 16) |
-| All 16 worlds by copying | 29.5 |
-| All 16 worlds from their beginnings | 117.1 |
+| How long it took | small | large |
+| --- | --- | --- |
+| A freeze, until its point can be copied (median) | 0.15 s | 0.21 s |
+| A copy, until all six programs in it wait for an answer again (median) | 0.40 s | 0.64 s |
+| One world from its beginning (median) | 28.5 s | 32.8 s |
+| All worlds by copying, the unchanged copies too | 29.5 s for 16 | 5.6 min for 370 |
+| All worlds from their beginnings | 117 s | 52 min, calculated from 32 of them |
 
 About 19 of the 28.5 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither, and it does not live through the shared minutes again.
+
+It does not pay for them again either. The participants of the large family were given 10,022 answers, and a model was asked for 2,250 of them. The others were on record, because another branch had asked the same thing at the same place.
+
+A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: of the large family's 178 points there were never more than 19 at once, in 6 GiB. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
 
 ## What it does not say
 
