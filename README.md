@@ -2,7 +2,7 @@
 
 One running market is frozen while everyone in it is waiting for an answer, and goes on many times, each time told something else.
 
-SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, the dispatcher decides otherwise. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
+SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, or reports something else. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
 
 The histories of a family can be compared line by line, because nothing else differs between them. That is not assumed. It is checked for every family, on every run:
 
@@ -78,6 +78,26 @@ runs/small/
 A family is a small file. [`families/small.toml`](families/small.toml) tells one story of Morrow Ports: ten ships are due and the tracking feed shows three. Either the port is slow or the feed has lost seven records, and nobody in the market can tell which. Three kinds of change are possible, all by the same means: something in the world is otherwise, a participant decides otherwise, or a model is asked once more.
 
 Your own world is a directory with a `main.py` and a `world.toml`. It says when a minute begins and who asks in it (`POST /step`), asks once a minute what changes (`POST /world`), and says when it is over (`POST /end`). [`worlds/toy`](worlds/toy/main.py) does all of it in 40 lines.
+
+## Measured
+
+The small family on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26, the stand-in as participants, and at most four machines at a time. `simdata grow` measures the same on every run and writes it to `report.json`.
+
+| What held | |
+| --- | --- |
+| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 |
+| A history made by copying equalled the same history run from its beginning | 16 of 16 |
+| Nothing differed before a change, or without one | 15 of 15 |
+
+| How long it took | seconds |
+| --- | --- |
+| A freeze, until its point can be copied | 0.43 (median of 4) |
+| A copy, until all six programs in it wait for an answer again | 0.41 (median of 15) |
+| One world from its beginning | 28.4 (median of 16) |
+| All 16 worlds by copying | 33.2 |
+| All 16 worlds from their beginnings | 119.2 |
+
+A copy does not start the participants again and does not live through the shared minutes again. With a model that takes seconds to answer, a world from its beginning takes longer still.
 
 ## What it does not say
 

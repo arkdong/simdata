@@ -38,7 +38,7 @@ world.register = 10
 [freeze.branches.another-story]
 fresh.wire = 1
 
-# The dispatcher sends the last ship away.
-[freeze.branches.divert.answers.dispatcher]
-divert = ["Juniper"]
-why = "Too many ships are unaccounted for."
+# The wire reports that all ten are in, whether they are or not.
+[freeze.branches.good-news.answers.wire]
+headline = "Harbour master: all ten ships are at berth in Morrow"
+text = "The port expects no more ships this morning."
