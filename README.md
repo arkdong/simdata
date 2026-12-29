@@ -4,9 +4,11 @@ One running market is frozen while everyone in it is waiting for an answer, and 
 
 SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, or reports something else. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
 
-![The share's price in the twelve histories of the small family](families/small.svg)
+![The share's price in the twelve histories of the small family, with Claude as the participants](families/small.svg)
 
-In the first plot seven ships never dock, or they dock and the tracking feed loses them. The price goes the same way, because nobody in the market can tell which. Only the answer key can.
+Claude plays the traders, the wire's reporter and the port's dispatcher here. In the first plot seven ships never dock, or they dock and the tracking feed loses them. The price goes the same way, because nobody in the market can tell which. Only the answer key can. At the bottom these two are frozen again, and in `register` the port says how many ships it has at berth. The same change does opposite things: ten ships, and the price rises; three, and it falls, and the dispatcher sends the other seven away.
+
+In `good-news` the reporter's answer is replaced by one that says all ten ships are in. Claude finds that story in its memory as its own, and takes it back a minute later: "CORRECTION: No harbour master statement seen; seven Morrow ships remain unconfirmed".
 
 The histories of a family can be compared line by line, because nothing else differs between them. That is not assumed. It is checked for every family, on every run:
 
@@ -60,7 +62,7 @@ simdata grow families/small.toml --out runs/small --stand-in
 
 The large family has 192 histories and takes about ten minutes: `simdata grow families/large.toml --out runs/large --stand-in --reruns 32`.
 
-`--stand-in` has a few rules with real chance play the participants, so it needs no API key. Without it the participants are Claude (`claude-opus-5-6`), and `ANTHROPIC_API_KEY` has to be set on the server. The key stays in the gateway and is never in a world.
+`--stand-in` has a few rules with real chance play the participants, so it needs no API key. Without it the participants are Claude (`claude-opus-5-6`), and `ANTHROPIC_API_KEY` has to be set on the server. The small family costs about $2 then. The key stays in the gateway and is never in a world.
 
 A grown family can be grown again from its own record, without a model, and gives the same files:
 
@@ -87,25 +89,27 @@ Your own world is a directory with a `main.py` and a `world.toml`. It says when 
 
 ## Measured
 
-Two families on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26, the stand-in as participants, and at most four machines at a time. The small one is frozen at two moments and has 12 histories. The large one ([`families/large.toml`](families/large.toml)) is frozen at six and has 192: its copies are frozen and copied again, up to six deep. `simdata grow` measures this on every run and writes it to `report.json`.
+All of this ran on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26 and at most four machines at a time. The small family is frozen at two moments and has 12 histories. It was grown with the stand-in, and with Claude. The large one ([`families/large.toml`](families/large.toml)) is frozen at six and has 192: its copies are frozen and copied again, up to six deep. It was grown with the stand-in. `simdata grow` measures this on every run and writes it to `report.json`.
 
-| What held | small | large |
-| --- | --- | --- |
-| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 | 178 of 178 |
-| A history made by copying equalled the same history run from its beginning | 16 of 16 | 32 of 32, drawn by chance |
-| Nothing differed before a change, or without one | 15 of 15 | 369 of 369 |
+| What held | small | small, with Claude | large |
+| --- | --- | --- | --- |
+| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 | 4 of 4 | 178 of 178 |
+| A history made by copying equalled the same history run from its beginning | 16 of 16 | 16 of 16 | 32 of 32, drawn by chance |
+| Nothing differed before a change, or without one | 15 of 15 | 15 of 15 | 369 of 369 |
 
-| How long it took | small | large |
-| --- | --- | --- |
-| A freeze, until its point can be copied (median) | 0.15 s | 0.21 s |
-| A copy, until all six programs in it wait for an answer again (median) | 0.40 s | 0.64 s |
-| One world from its beginning (median) | 28.5 s | 32.8 s |
-| All worlds by copying, the unchanged copies too | 29.5 s for 16 | 5.6 min for 370 |
-| All worlds from their beginnings | 117 s | 52 min, calculated from 32 of them |
+| How long it took | small | small, with Claude | large |
+| --- | --- | --- | --- |
+| A freeze, until its point can be copied (median) | 0.15 s | 0.15 s | 0.21 s |
+| A copy, until all six programs in it wait for an answer again (median) | 0.40 s | 0.28 s | 0.64 s |
+| All worlds by copying, the unchanged copies too | 29.5 s for 16 | 131 s for 16 | 5.6 min for 370 |
+| One world from its beginning, answered from the record (median) | 28.5 s | 29.1 s | 32.8 s |
+| All worlds from their beginnings, answered from the record | 117 s | 119 s | 52 min, calculated from 32 of them |
 
 About 19 of the 28.5 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither, and it does not live through the shared minutes again.
 
-It does not pay for them again either. The participants of the large family were given 10,022 answers, and a model was asked for 2,250 of them. The others were on record, because another branch had asked the same thing at the same place.
+Of the 131 seconds with Claude, about 100 are the time that Claude took to answer. Grown again from its record, that family took 30 seconds and came out the same.
+
+A copy does not pay for the shared minutes again either. Claude's family was given 782 answers, and Claude was asked for 332 of them. In the large family it was 2,250 of 10,022. The others were on record, because another branch had asked the same thing at the same place.
 
 A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: of the large family's 178 points there were never more than 19 at once, in 6 GiB. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
 
