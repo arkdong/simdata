@@ -74,26 +74,13 @@ The second page replays two histories side by side, minute by minute. What is th
 
 ### What 192 histories say
 
-The small family tells a story. The large one ([`families/large.toml`](families/large.toml)) is for counting. It is frozen at six minutes, and each of its changes is made in every combination with the changes of the other freezes. So every history with a change has a twin that differs from it in this change only. [`compare.py`](families/compare.py) puts the twins side by side:
+The small family tells a story. The large one ([`families/large.toml`](families/large.toml)) is for counting. It is frozen at six minutes, and each of its changes is made in every combination with the changes of the other freezes. So every history with a change has a twin that differs from it in this change only. Each dot is such a pair:
 
-```
-$ python3 families/compare.py families/large
-How much higher a history closes with a change than without, in cents
-pairs  average  lowest  highest
-   64    -23.2    -120      +37  lost-records
-   64    -41.2    -120      +35  slow-port
-   96    -38.1    -100       +0  divert
-   48    +10.4     -17      +88  register-0940
-   48     +6.4     -15      +86  register-0942
-   48     +3.8     -15      +56  register-0944
-   96     +0.0     -68      +40  another-story
-   96     +4.8     -38      +68  other-replies
-   96     -0.3     -41      +48  no-maker
-```
+![Nine rows, one for each change, with a dot for every pair of histories: how much higher or lower the one with the change closes. Seven ships that never come cost 41 cents on average. Asking a model once more moves the price by 0 and 5 cents on average, and nine in ten of those pairs lie between 16 cents below and 30 above.](families/large.svg)
 
-Two of these changes only ask somebody once more for the same thing: the reporter (`another-story`) and the traders (`other-replies`). They show what chance does. It moves the last price by 0 and 5 cents on average, and by up to 68 in a single pair. So one pair says little. It takes many, and nothing else may differ in them.
+In the two rows at the bottom a model is only asked once more for the same thing. They show what chance does: little on average, and up to 68 cents in a single pair. So one pair says little. It takes many, and nothing else may differ in them.
 
-And the same change does something else in another past. At 09:40 the port says how many ships it has at berth:
+And the same change does something else in another past. When the port says how many ships it has at berth, the price rises by more than chance explains in 18 of 144 pairs. In all 18 the feed had lost ships that were in. [`compare.py`](families/compare.py) has the figures:
 
 ```
 $ python3 families/compare.py families/large register-0940
@@ -106,8 +93,6 @@ pairs  average  lowest  highest
     8    +12.5     -15      +47  lost-records and divert
     8     +1.2     -16      +15  slow-port and divert
 ```
-
-Where only the records were lost, this brings the price back by 52 cents. Where the port says what everybody knew or feared, it does nothing.
 
 ## Run it
 

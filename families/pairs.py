@@ -5,10 +5,11 @@
 compare.py says the same pairs in figures.
 """
 
-import json
 import sys
 from pathlib import Path
 from statistics import mean, quantiles
+
+from compare import pairs
 
 CHANGES = {
     "lost-records": "the feed loses seven ships",
@@ -31,20 +32,6 @@ LEAST, MOST = -125, 100  # cents
 DOT = 2.2
 # Where a dot may stand: at its place, or a little beside it if others are there already.
 FREE = sorted(((x / 2, y / 2) for x in range(-6, 7) for y in range(-60, 61)), key=lambda free: 2 * abs(free[0]) + abs(free[1]))
-
-
-def pairs(family: Path) -> dict[str, list[tuple[int, tuple[str, ...]]]]:
-    """For every change, how much higher each history with it closes than its twin without it, and what had been changed before."""
-    last = {}
-    for history in json.loads((family / "manifest.json").read_text())["histories"]:
-        changes = tuple(history["name"].split(".")) if "parent" in history else ()
-        last[changes] = json.loads((family / history["name"] / "feed.jsonl").read_text().splitlines()[-1])["last"]
-    found: dict[str, list[tuple[int, tuple[str, ...]]]] = {}
-    for changes, price in last.items():
-        for at, change in enumerate(changes):
-            before, after = changes[:at], changes[at + 1 :]
-            found.setdefault(change, []).append((price - last[before + after], before))
-    return found
 
 
 def across(cents: float) -> float:
