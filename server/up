@@ -10,7 +10,7 @@ set -euo pipefail
 image=${1:?server/up SERVICES_IMAGE}
 version=${VIRTAX_VERSION:-0.1.26}
 state=${SIMDATA_STATE:-$HOME/.simdata}
-base=https://storage.googleapis.com/virtax-releases
+base=${VIRTAX_RELEASES:-https://storage.googleapis.com/virtax-releases}
 
 mkdir -p "$state/bin" && cd "$state"
 
@@ -59,7 +59,7 @@ command = ["/bin/gateway"]
 name = "simdata"
 image = "$image"
 command = ["/bin/guest"]
-hooks = ["before-capture", "after-start-from-point"]
+hooks = ["after-start-from-point"]
 
 [[control]]
 name = "ctl-0"

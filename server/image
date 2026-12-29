@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Packs SimData's gateway and guest service into one image, and serves it on this server.
+#
+#   server/up "$(server/image)"
+#
+# Builds the two programs first, which needs Rust 1.100 and musl-tools. PROGRAMS=DIRECTORY takes
+# built ones instead. Prints the image's name.
+set -euo pipefail
+
+here=$(cd "$(dirname "$0")/.." && pwd)
+state=${SIMDATA_STATE:-$HOME/.simdata}
+target=x86_64-unknown-linux-musl
+crane_version=v0.20.6
+crane_sum=c1d593d01551f2c9a3df5ca0a0be4385a839bd9b86d4a76e18d7b17d16559127
+registry=localhost:5000
+mkdir -p "$state/bin" "$state/registry" "$state/image/bin"
+
+if [ -z "${PROGRAMS:-}" ]; then
+    rustup target add "$target" >&2
+    cargo build --release --target "$target" --manifest-path "$here/services/Cargo.toml" >&2
+    PROGRAMS=$here/services/target/$target/release
+fi
+
+if [ ! -x "$state/bin/crane" ]; then
+    curl -fsSL --retry 3 -o "$state/crane.tar.gz" \
+        "https://github.com/google/go-containerregistry/releases/download/$crane_version/go-containerregistry_Linux_x86_64.tar.gz"
+    echo "$crane_sum  $state/crane.tar.gz" | sha256sum -c >&2
+    tar -xzf "$state/crane.tar.gz" -C "$state/bin" crane
+fi
+if ! curl -fs "http://$registry/v2/" > /dev/null; then
+    sudo systemd-run --quiet --collect --unit simdata-registry --uid "$(id -u)" \
+        "$state/bin/crane" registry serve --address "$registry" --disk "$state/registry"
+    until curl -fs "http://$registry/v2/" > /dev/null; do sleep 0.2; done
+fi
+
+install -m 755 "$PROGRAMS/gateway" "$PROGRAMS/guest" "$state/image/bin/"
+tar -C "$state/image" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf "$state/image.tar" bin
+image=$registry/simdata/services:$(sha256sum "$state/image.tar" | cut -c1-12)
+"$state/bin/crane" append --oci-empty-base --platform linux/amd64 -f "$state/image.tar" -t "$image" > /dev/null 2> "$state/image.log" \
+    || { cat "$state/image.log" >&2; exit 1; }
+echo "$image"

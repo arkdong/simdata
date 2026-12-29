@@ -1,0 +1,15 @@
+[project]
+name = "simdata"
+version = "0.1.0"
+description = "Grows a family of market histories from one running world, on Virtax"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["httpx2>=2", "virtax==0.1.26"]
+
+[project.scripts]
+simdata = "simdata.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

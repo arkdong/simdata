@@ -1,0 +1,28 @@
+[package]
+name = "simdata-services"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "SimData's gateway (a Virtax host service) and its guest service"
+publish = false
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+prost = "0.14"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = "0.14"
+tonic-prost = "0.14"
+virtax-cluster-proto = "0.1.26"
+
+[build-dependencies]
+protox = "0.10"
+tonic-prost-build = "0.14"
+
+[profile.release]
+strip = true
+lto = "thin"
