@@ -45,6 +45,31 @@ class Frozen:
     copies: int
 
 
+class Room:
+    """Room for so many machines at a time. Who came last goes in first.
+
+    So the youngest points are used up first, and no more of them are ever there than each machine
+    can have made: a point fills some of the server's storage until its last copy has started.
+    """
+
+    def __init__(self, machines: int):
+        self.free = machines
+        self.waiting: list[asyncio.Future] = []
+
+    async def __aenter__(self) -> None:
+        if self.free:
+            self.free -= 1
+        else:
+            self.waiting.append(turn := asyncio.get_running_loop().create_future())
+            await turn
+
+    async def __aexit__(self, *_: object) -> None:
+        while self.waiting:
+            if not (turn := self.waiting.pop()).done():
+                return turn.set_result(None)
+        self.free += 1
+
+
 class Times:
     """How long things took, in seconds."""
 
@@ -63,7 +88,7 @@ class Grower:
         self.cluster = cluster
         self.gateway = gateway
         self.family = family
-        self.room = asyncio.Semaphore(at_once)
+        self.room = Room(at_once)
         self.histories: dict[str, History] = {}
         self.times = Times()
 
