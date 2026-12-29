@@ -180,7 +180,10 @@ class Machines {
 
 const clockTime = (at) => `${Math.floor(at / 60)}:${String(Math.floor(at % 60)).padStart(2, "0")}`;
 const count = (number) => number.toLocaleString("en");
-const median = (all) => all.toSorted((a, b) => a - b)[Math.floor(all.length / 2)];
+const median = (all) => {
+  const [sorted, half] = [all.toSorted((a, b) => a - b), (all.length - 1) / 2];
+  return (sorted[Math.floor(half)] + sorted[Math.ceil(half)]) / 2;
+};
 const $ = (id) => document.getElementById(id);
 
 const page = {
