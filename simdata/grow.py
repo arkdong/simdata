@@ -1,6 +1,7 @@
 """Grows a family: one world runs, and at every freeze it goes on once more for each change."""
 
 import asyncio
+import random
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -27,11 +28,21 @@ class History:
     """All that made it, its parent's changes first."""
     asked: list[dict] = field(default_factory=list)
     """Everything that was asked in it, with what was answered."""
+    past: int = 0
+    """How much of that was asked before it was copied."""
     files: dict[str, bytes] = field(default_factory=dict)
 
     @property
     def told(self) -> list[dict]:
         return [told for change in self.changes for told in change.told()]
+
+
+@dataclass
+class Frozen:
+    """A point, and how many copies of it are still to be started."""
+
+    point: virtax.Point
+    copies: int
 
 
 class Times:
@@ -61,34 +72,46 @@ class Grower:
         with self.times.of("the family by copying"):
             await self._live(History(ROOT), self.family.freezes)
 
-    async def replay(self) -> list[History]:
-        """Makes every history again the other way: from the world's beginning, and told the same."""
-        with self.times.of("the family from the beginning"):
-            return await asyncio.gather(*[self._again(history) for history in self.histories.values()])
+    async def replay(self, some: int | None = None) -> list[History]:
+        """Makes every history, or SOME by chance, again the other way: from the world's beginning, and told the same."""
+        histories = list(self.histories.values())
+        chosen = histories if some is None else random.sample(histories, some)
+        with self.times.of(f"{len(chosen)} worlds from the beginning"):
+            return await asyncio.gather(*[self._again(history) for history in chosen])
 
-    async def _live(self, history: History, freezes: list[Freeze], point: virtax.Point | None = None) -> None:
+    def answers(self) -> dict[str, int]:
+        """How many answers the participants were given while the family grew, and how many of them a model had to give."""
+        given = [asked for one in self.histories.values() for asked in one.asked[one.past :] if asked["from"] == "model"]
+        different = {tuple(asked[part] for part in ("step", "who", "n", "draw", "question")) for asked in given}
+        return {"given": len(given), "asked for": len(different)}
+
+    async def _live(self, history: History, freezes: list[Freeze], frozen: Frozen | None = None) -> None:
         """One world in a machine of its own until it is over, and all that come of it."""
         await self.gateway.branch(history.name, history.told, hold=[freeze.step for freeze in freezes])
         async with asyncio.TaskGroup() as copies:
             # The copies need no room of this machine's: the point stays when the machine is gone.
             async with self.room:
-                if point:
+                if frozen:
                     with self.times.of("a copy, until everyone in it waits again"):
-                        machine = await self.cluster.copy(point, history.name)
+                        machine = await self.cluster.copy(frozen.point, history.name)
                         await self.gateway.waits_at(history.name, history.changes[-1].step)
+                    frozen.copies -= 1
+                    if not frozen.copies:
+                        await self.cluster.forget(frozen.point)
                 else:
                     machine = await self.cluster.boot(history.name)
                 for number, freeze in enumerate(freezes, 1):
                     asked = await self.gateway.waits_at(history.name, freeze.step)
                     with self.times.of("a freeze"):
-                        frozen = await self.cluster.freeze(machine, f"{history.name}-{freeze.step}")
+                        point = await self.cluster.freeze(machine, f"{history.name}-{freeze.step}")
                     await self.gateway.release(history.name, freeze.step)
+                    now = Frozen(point, len(freeze.changes))
                     past = history.asked + [one for one in asked if one["step"] < freeze.step]
                     for change in freeze.changes:
                         name = change.name if history.name == ROOT else f"{history.name}.{change.name}"
-                        copy = History(name, history.name, frozen.id, [*history.changes, change], past)
+                        copy = History(name, history.name, point.id, [*history.changes, change], past, len(past))
                         # An unchanged copy is there to be compared, and is not frozen again.
-                        copies.create_task(self._live(copy, [] if change.nothing else freezes[number:], frozen))
+                        copies.create_task(self._live(copy, [] if change.nothing else freezes[number:], now))
                 await self._end(machine, history)
         self.histories[history.name] = history
 

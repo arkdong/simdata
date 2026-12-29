@@ -41,6 +41,8 @@ FACTS = {
     },
     # The step at which the port publishes how many ships are at berth, if it does.
     "register": None,
+    # Whether the market maker quotes.
+    "maker": True,
 }
 
 
@@ -108,6 +110,8 @@ class World:
     def quote(self) -> None:
         """The market maker, a program without a model, quotes around what it was last paid."""
         self.book.cancel("maker")
+        if not self.facts["maker"]:
+            return
         self.mid += round((self.last - self.mid) * 0.6)
         lean = round(self.accounts["maker"]["shares"] / 40)
         for level in range(3):

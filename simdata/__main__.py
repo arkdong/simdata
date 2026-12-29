@@ -67,18 +67,20 @@ async def grow(args: argparse.Namespace) -> None:
         made_of = {"world": hashlib.sha256(world.files).hexdigest(), "image": world.image, "virtax": version("virtax")}
         for history in export.write(args.out, grower, made_of)["histories"]:
             print(f"{history['sha256']['feed.jsonl'][:12]}  {history['name']}")
-        print(f"{len(grower.histories)} worlds have run to their end. Now each is run from its beginning.", flush=True)
-        again = await grower.replay()
+        print(f"{len(grower.histories)} worlds have run to their end. Now they are run from their beginning.", flush=True)
+        again = await grower.replay(args.reruns)
 
     proofs = prove(grower.histories, again)
     report = {
         "proofs": {what: f"{sum(held)} of {len(held)}" for what, held in proofs.items()},
+        "answers": grower.answers(),
         "seconds": {what: {"median": statistics.median(taken), "all": taken} for what, taken in grower.times.taken.items()},
         "at once": args.at_once,
     }
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     for what, held in report["proofs"].items():
         print(f"{held:>8}  {what}")
+    print("{given:>8}  answers were given to participants, and a model was asked for {asked for}".format(**report["answers"]))
     for what, taken in report["seconds"].items():
         print(f"{taken['median']:8.3f} s  {what}" + (f", median of {len(taken['all'])}" if len(taken["all"]) > 1 else ""))
     if not all(all(held) for held in proofs.values()):
@@ -97,6 +99,7 @@ def main() -> None:
     growing.add_argument("family", type=Path, help="the family's TOML file")
     growing.add_argument("--out", type=Path, required=True, help="a new directory for the histories")
     growing.add_argument("--at-once", type=int, default=os.cpu_count(), help="how many machines run at the same time")
+    growing.add_argument("--reruns", type=int, help="run only so many of the worlds again from their beginning, drawn by chance")
     answers = growing.add_mutually_exclusive_group()
     answers.add_argument("--stand-in", action="store_true", help="ask the world's stand-in instead of Claude")
     answers.add_argument("--record", type=Path, help="ask no model: answer from the family in this directory")

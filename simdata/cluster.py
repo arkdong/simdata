@@ -70,6 +70,10 @@ class Cluster:
         start = virtax.FromPoint(point=point.id, disk=await self._disk(boot))
         return (await self.client.machine.create(start, wait=True, **self._described(branch))).machine
 
+    async def forget(self, point: virtax.Point) -> None:
+        """Removes the point. Copies of it that run keep what they share with it."""
+        await self.client.point.remove(point.id)
+
     async def read(self, machine: virtax.Placed, path: str) -> bytes:
         """A file that the world has written."""
         async with await self.client.fs.read(machine.id, path) as pieces:

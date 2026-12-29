@@ -1,0 +1,65 @@
+# The small family's story with six freezes: 192 histories.
+name = "morrow-large"
+world = "../worlds/morrow"
+
+# 09:32, a minute before the first ships are due. Seven ships never come, or the tracking feed loses them.
+[[freeze]]
+step = 2
+
+[freeze.branches.slow-port.world.ships]
+Dunmore = { docks = false }
+Eider = { docks = false }
+Fennel = { docks = false }
+Garnet = { docks = false }
+Halden = { docks = false }
+Isolde = { docks = false }
+Juniper = { docks = false }
+
+[freeze.branches.lost-records.world.ships]
+Dunmore = { recorded = false }
+Eider = { recorded = false }
+Fennel = { recorded = false }
+Garnet = { recorded = false }
+Halden = { recorded = false }
+Isolde = { recorded = false }
+Juniper = { recorded = false }
+
+# 09:35. The dispatcher sends away all that are still at sea.
+[[freeze]]
+step = 5
+
+[freeze.branches.divert.answers.dispatcher]
+divert = ["Fennel", "Garnet", "Halden", "Isolde", "Juniper"]
+why = "The berths are needed for other work."
+
+# 09:39. The port says how many ships it has at berth: next minute, later, or never.
+[[freeze]]
+step = 9
+
+[freeze.branches]
+register-0940.world.register = 10
+register-0942.world.register = 12
+register-0944.world.register = 14
+
+# 09:40. The wire's reporter is asked for the story once more.
+[[freeze]]
+step = 10
+
+[freeze.branches.another-story]
+fresh.wire = 1
+
+# 09:41. The traders are asked once more what they make of it.
+[[freeze]]
+step = 11
+
+[freeze.branches.other-replies.fresh]
+trader-1 = 1
+trader-2 = 1
+trader-3 = 1
+
+# 09:43. The market maker stops quoting.
+[[freeze]]
+step = 13
+
+[freeze.branches.no-maker]
+world.maker = false

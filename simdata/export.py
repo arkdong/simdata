@@ -49,5 +49,6 @@ def write(out: Path, grower: Grower, made_of: dict) -> dict:
 
 
 def record(family: Path) -> list[dict]:
-    """Everything that was asked and answered in an exported family."""
-    return [json.loads(line) for calls in sorted(family.glob("*/calls.jsonl")) for line in calls.read_text().splitlines()]
+    """Everything that was asked and answered in an exported family, once."""
+    lines = {line for calls in family.glob("*/calls.jsonl") for line in calls.read_text().splitlines()}
+    return [json.loads(line) for line in sorted(lines)]
