@@ -37,10 +37,6 @@ class Growth {
     return this.family?.histories ?? [];
   }
 
-  get kept() {
-    return [...this.family.branches.values()].flatMap(({ points = new Map() }) => [...points.values()]).filter(({ gone }) => !gone).length;
-  }
-
   /* Holds every world that is done against the one that it has to be the same as. */
   compare() {
     const same = (one, other) => (one.sum && other.sum ? one.sum === other.sum : undefined);
@@ -145,7 +141,7 @@ class Machines {
       const y = index * (tall + gap);
       const { world, from, ready, to, freezes = [] } = run;
       const kind = world.branch ? "again" : world.parent ? "copy" : "first";
-      const until = (end) => (end ?? this.end ?? from) - from;
+      const until = (end) => Math.max(0, (end ?? this.end ?? from) - from);
       const starts = el("rect", { class: `starts ${kind}`, x: from, y, height: tall, width: until(ready) });
       const lives = ready !== undefined && el("rect", { class: `lives ${kind}`, x: ready, y, height: tall, width: Math.max(0, until(to) - (ready - from)) });
       for (const bar of [starts, lives]) {
@@ -223,10 +219,8 @@ function take(jump) {
   if (!family) return;
   if (tree.family?.name !== family.name || tree.family.until !== family.until) lay();
   tree.family = family;
-  for (const branch of family.branches.values()) {
-    if (!jump) break;
-    branch.reach = aim(branch);
-    branch.stale = true;
+  if (jump) {
+    for (const branch of family.branches.values()) Object.assign(branch, { reach: aim(branch), stale: true });
   }
   // The line of a copy shows how far it is from its parent, so it changes with both.
   for (const branch of events.map(({ branch }) => family.branches.get(branch)).filter(Boolean)) {
@@ -484,16 +478,22 @@ $("play").addEventListener("click", () => {
   controls();
 });
 
+/* The families that were written down while they grew, the newest first. */
+async function families() {
+  const all = await (await fetch("families.json", { cache: "no-store" })).json();
+  return all.filter(({ has }) => has.includes("events.jsonl"));
+}
+
 /* Which family is on the page: the one that the address names, or the newest. */
 async function open() {
-  const all = (await (await fetch("families.json", { cache: "no-store" })).json()).filter(({ has }) => has.includes("events.jsonl"));
+  const all = await families();
   if (!all.length) return setTimeout(open, 1000);
   const asked = decodeURIComponent(location.hash.slice(1));
   const here = all.find(({ path }) => path === asked) ?? all[0];
   $("families").replaceChildren(...all.map(({ path }) => el("option", { value: path, selected: path === here.path }, path || "this one")));
   $("families").parentElement.hidden = all.length < 2;
   Object.assign(page, { events: [], taken: 0, growth: new Growth(), clock: 0, live: true, playing: false, whole: undefined, lead: undefined });
-  Object.assign(page, { path: here.path, silent: here.silent ?? 0 });
+  Object.assign(page, { path: here.path, silent: here.silent });
   page.chosen = { follow: true };
   read(new Tail((here.path && here.path + "/") + "events.jsonl"), here.path);
 }
@@ -506,7 +506,7 @@ async function read(tail, path) {
   page.events.push(...events);
   if (events.length) {
     // The run's clock is at least as far as its newest event. The page stays a little behind, so that nothing comes in jerks.
-    const behind = first ? -page.silent : 0.6;
+    const behind = first ? -(page.silent ?? 0) : 0.6;
     page.lead = Math.max(page.lead ?? -Infinity, last().at - behind - performance.now() / 1000);
     if (first || over()) controls();
     if (first) {
@@ -520,6 +520,15 @@ async function read(tail, path) {
     }
   }
   if (!over()) setTimeout(() => read(tail, path), 400);
+  else if (page.silent !== undefined) next(path); // no time is given where nothing grows
+}
+
+/* A family that begins to grow takes the place of one that is done, unless somebody is busy with that one. */
+async function next(path) {
+  if (path !== page.path) return;
+  const [newest] = await families().catch(() => [{ path }]);
+  if (newest.path !== path && page.chosen.follow && !page.playing && !location.hash) open();
+  else setTimeout(() => next(path), 2000);
 }
 
 $("families").addEventListener("change", ({ target }) => (location.hash = encodeURIComponent(target.value)));
