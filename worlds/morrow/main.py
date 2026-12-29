@@ -29,6 +29,7 @@ MOST_HELD = 600
 
 TRADERS = ["trader-1", "trader-2", "trader-3"]
 PARTICIPANTS = ["dispatcher", "wire", *TRADERS]
+NO_ORDER = {"side": "none", "shares": 0, "price": 0}
 
 # What is true, whether anyone knows it or not. A family's changes are made here.
 FACTS = {
@@ -74,7 +75,8 @@ class World:
         self.last = FIRST_PRICE
         self.berthed: list[str] = []
         self.diverted: list[str] = []
-        self.sent: list[tuple[str, dict]] = []
+        # What every trader has sent, and the exchange has not got yet.
+        self.sent = dict.fromkeys(TRADERS, NO_ORDER)
         self.accounts = {who: {"cash": 0, "shares": 0} for who in [*TRADERS, "maker", "public"]}
         self.told: dict[str, list[dict]] = {who: [] for who in PARTICIPANTS}
         self.past = hashlib.sha256()
@@ -128,7 +130,8 @@ class World:
 
     def minute(self, step: int, actions: dict[str, dict]) -> None:
         """What happens in one minute, always in the same order."""
-        orders, self.sent = self.sent, [(who, actions[who]) for who in TRADERS]
+        orders = self.sent
+        self.sent = {who: {what: actions[who].get(what, none) for what, none in NO_ORDER.items()} for who in TRADERS}
         for name in actions["dispatcher"].get("divert", []):
             ship = self.facts["ships"].get(name)
             if ship and name not in self.diverted:
@@ -154,11 +157,11 @@ class World:
             side = self.dice.choice(["buy", "sell"])
             self.trade("public", side, self.dice.randint(1, 5) * 10, self.last + (200 if side == "buy" else -200))
             self.book.cancel("public")
-        for who, order in orders:
+        for who, order in orders.items():
             self.book.cancel(who)
             holds = self.accounts[who]["shares"]
-            room = {"buy": MOST_HELD - holds, "sell": MOST_HELD + holds}.get(order.get("side"), 0)
-            if (shares := min(order.get("shares", 0), MOST_SENT, room)) > 0:
+            room = {"buy": MOST_HELD - holds, "sell": MOST_HELD + holds}.get(order["side"], 0)
+            if (shares := min(order["shares"], MOST_SENT, room)) > 0:
                 self.trade(who, order["side"], shares, order["price"])
         self.public("book", buy=self.book.depth("buy"), sell=self.book.depth("sell"), last=self.last)
 
@@ -183,7 +186,7 @@ class World:
             door("/step", {"step": self.step, "asks": PARTICIPANTS})
             for who, program in programs.items():
                 seen, self.told[who] = self.told[who], []
-                seat = {"account": self.accounts[who]} if who in TRADERS else {}
+                seat = {"account": self.accounts[who], "sent": self.sent[who]} if who in TRADERS else {}
                 program.stdin.write(json.dumps({"time": self.time, **seat, "since": seen}) + "\n")
             # What was written since the last minute goes to the gateway only, for whoever watches.
             since, self.since = self.since, {name: [] for name in self.files}
