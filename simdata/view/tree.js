@@ -36,7 +36,7 @@ class Tree {
     const [least, most] = this.thin ? [2.6, 7] : [22, 48];
     const unit = Math.min(most, Math.max(least, (height - TOP - 6) / rows.reduce((sum, branch) => sum + share(branch), 0)));
     this.roomy = width > 640;
-    this.left = this.roomy ? 92 : 86;
+    this.left = this.roomy ? 92 : 96;
     this.right = width - (this.roomy ? (this.thin ? 20 : 132) : this.thin ? 8 : 52);
     this.cell = (this.right - this.left) / family.until;
     this.unit = unit;
