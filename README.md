@@ -68,6 +68,8 @@ python3 -m simdata.view families                    # then open http://127.0.0.1
 
 The first page lets the family grow once more, at any speed: the tree with every minute that is lived and every answer that arrives, which machine is running what, and how the checks come out. Pick a history and a minute to read its news, its trades and order book, and what each participant decided and why, down to the cells of a trader's notebook.
 
+![The live page after 1:55: a tree in which 5 of 12 histories are done and four are being lived, the four machines that run them, and beside it one history at 09:41, whose reporter has just corrected its story](families/live.png)
+
 The second page replays two histories side by side, minute by minute. What is the same in both is shown once, and what differs stands in two columns. It can be switched between what the market could see and the answer key.
 
 ## Run it
