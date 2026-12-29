@@ -4,6 +4,10 @@ One running market is frozen while everyone in it is waiting for an answer, and 
 
 SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, or reports something else. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
 
+![The share's price in the twelve histories of the small family](families/small.svg)
+
+In the first plot seven ships never dock, or they dock and the tracking feed loses them. The price goes the same way, because nobody in the market can tell which. Only the answer key can.
+
 The histories of a family can be compared line by line, because nothing else differs between them. That is not assumed. It is checked for every family, on every run:
 
 | | What has to hold |
@@ -91,13 +95,13 @@ The small family on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.
 
 | How long it took | seconds |
 | --- | --- |
-| A freeze, until its point can be copied | 0.43 (median of 4) |
-| A copy, until all six programs in it wait for an answer again | 0.41 (median of 15) |
-| One world from its beginning | 28.4 (median of 16) |
-| All 16 worlds by copying | 33.2 |
-| All 16 worlds from their beginnings | 119.2 |
+| A freeze, until its point can be copied | 0.15 (median of 4) |
+| A copy, until all six programs in it wait for an answer again | 0.40 (median of 15) |
+| One world from its beginning | 28.5 (median of 16) |
+| All 16 worlds by copying | 29.5 |
+| All 16 worlds from their beginnings | 117.1 |
 
-A copy does not start the participants again and does not live through the shared minutes again.
+About 19 of the 28.5 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither, and it does not live through the shared minutes again.
 
 ## What it does not say
 

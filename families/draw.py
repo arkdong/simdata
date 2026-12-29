@@ -39,7 +39,7 @@ def draw(family: Path) -> str:
     def up(price: int) -> float:
         return HIGH * (high - price) / (high - low)
 
-    def line(book: list[tuple[str, int]], since: int, hue: str) -> str:
+    def line(book: tuple[tuple[str, int], ...], since: int, hue: str) -> str:
         points = " ".join(f"{across(step):.1f},{up(price):.1f}" for step, (_, price) in enumerate(book) if step >= since)
         return f'<polyline points="{points}" fill="none" stroke="{hue}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
 
@@ -49,8 +49,13 @@ def draw(family: Path) -> str:
     plots = []
     for number, ((step, parent), copies) in enumerate(sorted(freezes.items(), key=lambda freeze: (freeze[0][0], freeze[0][1]))):
         plot = [text(0, -36, f"{parent}, frozen at {times[step]}", 'class="name"')]
+        # Copies whose price went the same way share a line.
+        ways = {tuple(books[parent]): ["went on"]}
+        for one in copies:
+            ways.setdefault(tuple(books[one["name"]]), []).append(one["change"]["name"])
         x = 0.0
-        for name, hue in [("went on", QUIET), *[(one["change"]["name"], hues[one["change"]["name"]]) for one in copies]]:
+        for names in ways.values():
+            hue, name = hues.get(names[0], QUIET), " = ".join(names)
             plot.append(f'<line x1="{x:.1f}" x2="{x + 14:.1f}" y1="-18" y2="-18" stroke="{hue}" stroke-width="3"/>')
             plot.append(text(x + 19, -14, name))
             x += 34 + 6.3 * len(name)
@@ -61,8 +66,7 @@ def draw(family: Path) -> str:
             plot.append(text(across(tick), HIGH + 18, times[tick], 'text-anchor="middle"'))
         # What was already decided when the machine was frozen is the same in all of them.
         fork = step - 1
-        plot.append(line(books[parent], 0, QUIET))
-        plot += [line(books[one["name"]], fork, hues[one["change"]["name"]]) for one in copies]
+        plot += [line(book, 0 if names[0] == "went on" else fork, hues.get(names[0], QUIET)) for book, names in ways.items()]
         there = f'cx="{across(fork):.1f}" cy="{up(books[parent][fork][1]):.1f}"'
         plot.append(f'<circle {there} r="4.5" fill="{INK}" stroke="#ffffff" stroke-width="2"/>')
         column, row = number % 2, number // 2
