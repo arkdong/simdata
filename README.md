@@ -74,7 +74,11 @@ The second page replays two histories side by side, minute by minute. What is th
 
 ### What 192 histories say
 
-The small family tells a story. The large one ([`families/large.toml`](families/large.toml)) is for counting. It is frozen at six minutes, and each of its changes is made in every combination with the changes of the other freezes. So every history with a change has a twin that differs from it in this change only. Each dot is such a pair:
+The small family tells a story. The large one ([`families/large.toml`](families/large.toml)) is for counting. It is frozen at six minutes, and each of its changes is made in every combination with the changes of the other freezes:
+
+![The live page when all 192 histories are done. Time runs to the right. Each band is as tall as the histories that are still one, and splits where the machine is frozen and copied. It is blue where the price is above the parent's, and orange where it is below](families/large.png)
+
+So every history with a change has a twin that differs from it in this change only. Each dot is such a pair:
 
 ![Nine rows, one for each change, with a dot for every pair of histories: how much higher or lower the one with the change closes. Seven ships that never come cost 41 cents on average. Asking a model once more moves the price by 0 and 5 cents on average, and nine in ten of those pairs lie between 16 cents below and 30 above.](families/large.svg)
 
