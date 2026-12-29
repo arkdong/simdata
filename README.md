@@ -14,9 +14,9 @@ The histories of a family can be compared line by line, because nothing else dif
 
 ## The problem
 
-A program that waits for a model is hard to copy. Its question is on its way, its connection is open, and what it knows is only in its memory. A machine started from a Virtax point is a new machine with a new address, so every connection it inherited is dead, and the answer that all the copies wait for would have been the same one anyway.
+A program that waits for a model is hard to copy. Its question is on its way over an open connection, and what it knows is only in its memory. A machine started from a Virtax point has a new address, so that connection is dead: the program sees an error, or waits for nothing. If it asks again, the model gives every copy another answer, and nobody can tell afterwards what the change did and what was chance.
 
-SimData puts the wait where it can be handled:
+SimData takes the wait out of the program's hands:
 
 ```
  a world's machine                                  the server
@@ -32,9 +32,9 @@ SimData puts the wait where it can be handled:
           └───────────────────────── simdata grow ──────────────────┘
 ```
 
-- **The guest service** ([`guest.rs`](services/src/bin/guest.rs)) is the one door out of a world. Programs use it as the model's API, with their name as the API key, and need no change: the participants here use the official `anthropic` package. It gives every question a place (minute, who, how many-eth) and asks the gateway until there is an answer. After a start from a point, Virtax calls its `after-start-from-point` hook, and it asks again for everyone who waits. The programs never see that they are in another machine.
+- **The guest service** ([`guest.rs`](services/src/bin/guest.rs)) is the one door out of a world. Programs use it as the model's API, with their name as the API key, and need no change: the participants here use the official `anthropic` package. It gives every question a place (the minute, who asks, and which of their questions it is) and asks the gateway until there is an answer. After a start from a point, Virtax calls its `after-start-from-point` hook, and it asks again for everyone who waits. The programs never see that they are in another machine.
 - **The gateway** ([`gateway.rs`](services/src/bin/gateway.rs)) is a host service. It asks the worker who is calling (`WhoIs`), reads the branch from the machine's labels, and answers with the branch's change, with what is on record for this very question, or with a new answer of the model's, which then goes on record. Two branches that ask the same thing at the same place always get the same answer.
-- **Freezing** is exact: the gateway holds the answers of one minute until everybody has asked and every answer is there. Then nothing in the world can move, the controller captures the point, and lets go.
+- **The moment** is exact. The gateway holds every answer of one minute until everybody has asked and all the answers are there. Nothing in the world can move then. The controller captures a point, and the gateway lets go.
 - **The controller** ([`grow.py`](simdata/grow.py)) grows the tree. Copies are frozen and copied in turn, also after the machine that they came from is gone.
 
 A world can reach nothing but the gateway. Its machines have no way out, and the gateway does not let a machine read or change a family.

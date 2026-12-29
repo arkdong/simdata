@@ -1,0 +1,21 @@
+name: family
+# Installs stock Virtax on one of GitHub's runners, and grows the small family there.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grow:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends musl-tools
+      - run: python3 -m venv .venv && .venv/bin/pip install -q -e .
+      - run: server/up "$(server/image)"
+      - run: . ~/.simdata/env && .venv/bin/simdata check
+      - run: . ~/.simdata/env && .venv/bin/simdata grow families/small.toml --out runs/small --stand-in
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small
+          path: runs/small
