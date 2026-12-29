@@ -1,0 +1,278 @@
+"use strict";
+/* The picture of a family: a row for every world, and a column for every minute of its market. A copy leaves its
+   parent's row at the minute in which the parent was frozen. Its line shows how far its price is from its parent's
+   since then: flat as long as nothing differs. Hundreds of histories get thin rows of colour instead of lines. */
+
+const TOP = 34;
+const MOST_ROWS = 60;
+
+class Tree {
+  constructor(box, pick) {
+    this.pick = pick;
+    this.svg = el("svg", { tabindex: 0, role: "group" });
+    this.hint = el("div", { class: "hint", hidden: true });
+    box.append(this.svg, this.hint);
+    this.svg.addEventListener("pointermove", (event) => this.point(event));
+    this.svg.addEventListener("pointerleave", () => this.point(null));
+    this.svg.addEventListener("click", (event) => {
+      const there = this.under(event);
+      if (there) pick(there.branch, there.step);
+    });
+    this.svg.addEventListener("keydown", (event) => this.key(event));
+  }
+
+  /* Draws the rows of a family anew: when it is another one, or the window has another size. */
+  lay(family, width, height) {
+    Object.assign(this, { family, width });
+    const all = family.rows;
+    this.thin = all.length > MOST_ROWS;
+    const rows = this.thin ? all.filter((branch) => !branch.unchanged) : all;
+    const share = (branch) => (branch.unchanged ? 0.62 : 1);
+    const [least, most] = this.thin ? [2.6, 7] : [22, 48];
+    const unit = Math.min(most, Math.max(least, (height - TOP - 6) / rows.reduce((sum, branch) => sum + share(branch), 0)));
+    this.roomy = width > 640;
+    this.left = this.roomy ? 92 : 86;
+    this.right = width - (this.roomy ? (this.thin ? 20 : 132) : this.thin ? 8 : 52);
+    this.cell = (this.right - this.left) / family.until;
+    this.unit = unit;
+    this.most = 0;
+
+    let y = TOP;
+    this.rows = rows.map((branch) => {
+      const row = { name: branch.name, top: y, height: unit * share(branch), y: y + (unit * share(branch)) / 2 };
+      y += row.height;
+      return row;
+    });
+    this.row = new Map(this.rows.map((row) => [row.name, row]));
+    this.height = y + 6;
+
+    const { svg } = this;
+    svg.replaceChildren();
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", this.height);
+    svg.setAttribute("viewBox", `0 0 ${width} ${this.height}`);
+    svg.classList.toggle("thin", this.thin);
+    const names = ["ground", "chosen", "ways", "joints", "marks", "points", "heads", "words", "over"];
+    this.layer = Object.fromEntries(names.map((name) => [name, svg.appendChild(el("g", { class: name }))]));
+    this.ground(width);
+    for (const branch of rows) this.place(branch);
+  }
+
+  x(step) {
+    return this.left + (Math.max(1, step) - 1) * this.cell;
+  }
+
+  /* Where the line of a branch is when a minute begins, as far as that is known. */
+  y(branch, step) {
+    while (step > branch.step && branch.apart(step - 1) === undefined) step--;
+    return this.row.get(branch.name).y - this.off(branch.apart(step - 1) ?? 0);
+  }
+
+  /* How far a line leaves its row, and in which direction. By the square root, so that a cent can be seen too. */
+  off(apart) {
+    return Math.sign(apart) * Math.sqrt(Math.abs(apart) / Math.max(20, this.most)) * (this.unit / 2 - 2.5);
+  }
+
+  /* The water gets deeper with every freeze. Above it stands the scale of the chart's border. */
+  ground(width) {
+    const { freezes, until } = this.family;
+    const steps = [1, ...freezes, until + 1];
+    for (const [index, step] of steps.slice(0, -1).entries()) {
+      const from = index ? this.x(step) : 0;
+      const to = index === freezes.length ? width : this.x(steps[index + 1]);
+      const deep = Math.round(100 * (1 - index / Math.max(1, freezes.length)));
+      this.layer.ground.append(
+        el("rect", { class: "water", x: from, y: 0, width: to - from, height: this.height, style: `--shallow: ${deep}%` }),
+      );
+    }
+    const every = [1, 2, 5, 10, 15, 30].find((every) => every * this.cell >= 42) ?? 60;
+    for (let step = 1; step <= until; step++) {
+      const x = this.x(step);
+      this.layer.ground.append(el("rect", { class: step % 2 ? "scale odd" : "scale", x, y: TOP - 10, width: this.cell, height: 5 }));
+      if (freezes.includes(step)) {
+        this.layer.ground.append(el("path", { class: "freeze", d: `M${x - 5} ${TOP - 12}h10l-5 8z` }));
+      }
+      const frozen = freezes.includes(step);
+      const crowded = freezes.some((other) => other !== step && Math.abs(other - step) * this.cell < 42);
+      if (frozen || (step % every === 1 % every && !crowded)) {
+        this.layer.ground.append(el("text", { class: frozen ? "tick frozen" : "tick", x, y: TOP - 16 }, this.family.time(step)));
+      }
+    }
+    if (this.roomy && !this.thin) {
+      this.layer.ground.append(
+        el("text", { class: "tick end", x: this.right + 50, y: TOP - 16 }, "close"),
+        el("text", { class: "tick end", x: this.right + 104, y: TOP - 16 }, "apart"),
+      );
+    }
+  }
+
+  place(branch) {
+    const row = this.row.get(branch.name);
+    const { layer } = this;
+    const add = (into, tag, attributes) => layer[into].appendChild(el(tag, attributes));
+    row.way = add("ways", "path", { class: "way" });
+    row.joint = add("joints", "path", { class: "joint" });
+    if (this.thin) {
+      row.cells = add("marks", "g", {});
+    } else {
+      row.up = add("marks", "path", { class: "above" });
+      row.down = add("marks", "path", { class: "below" });
+      row.line = add("marks", "path", { class: branch.parent ? "life" : "life trunk" });
+      row.ahead = add("marks", "path", { class: "life ahead" });
+      row.close = add("words", "text", { class: "close", x: this.right + 50, y: row.y + 4.5 });
+      row.apart = add("words", "text", { class: "apart", x: this.right + (this.roomy ? 104 : 48), y: row.y + 4.5 });
+      row.check = add("words", "path", { class: "check", d: `M${this.right + 113} ${row.y}l3.5 4l7 -8` });
+    }
+    // A name has the room that no row of its own copies needs, since they all start later.
+    const under = this.rows.filter(({ name }) => this.family.branches.get(name).line.includes(branch));
+    if (under.reduce((sum, { height }) => sum + height, 0) >= 13) {
+      const x = branch.parent ? this.x(branch.step) - 9 : this.left - 10;
+      const y = this.thin ? row.top + 11 : row.y + 4.5;
+      row.word = layer.words.appendChild(el("text", { class: branch.unchanged ? "name faint" : "name", x, y }, branch.short));
+    }
+    row.points = this.family.freezes
+      .filter((step) => step > branch.step && !branch.unchanged)
+      .map((step) => ({ step, dot: add("points", "circle", { r: this.thin ? 2.2 : 5 }) }));
+  }
+
+  /* Brings the row of a branch up to a moment of its market, which can lie within a minute. */
+  draw(branch, reach) {
+    const row = this.row.get(branch.name);
+    if (!row) return;
+    const start = Math.max(1, branch.step);
+    const points = [[start, 0]];
+    for (let step = start; step < reach; step++) {
+      const apart = branch.apart(step);
+      if (apart === undefined) break;
+      if (Math.abs(apart) > this.most) {
+        this.most = Math.abs(apart);
+        this.grown = true; // every row has to be drawn once more, in the new scale
+      }
+      const part = Math.min(1, reach - step);
+      points.push([step + part, points.at(-1)[1] + (apart - points.at(-1)[1]) * part]);
+    }
+
+    const from = branch.parent ? this.y(branch.parent, branch.step) : row.y;
+    row.way.setAttribute("d", `M${this.x(start)} ${from}V${row.y}H${this.right}`);
+    row.joint.setAttribute("d", branch.parent && branch.state !== "planned" ? `M${this.x(start)} ${from}V${row.y}` : "");
+    row.joint.classList.toggle("copying", branch.state === "starting");
+
+    if (this.thin) this.colour(row, points);
+    else this.line(branch, row, points, reach);
+
+    for (const { step, dot } of row.points) {
+      const point = branch.points?.get(step);
+      dot.setAttribute("cx", this.x(step));
+      dot.setAttribute("cy", reach >= step ? this.y(branch, step) : row.y);
+      dot.setAttribute("class", !point && branch.state !== "over" ? "point" : point && !point.gone ? "point kept" : "point gone");
+    }
+  }
+
+  line(branch, row, points, reach) {
+    const at = ([step, apart]) => `${this.x(step).toFixed(1)} ${(row.y - this.off(apart)).toFixed(1)}`;
+    const whole = points.flatMap((point, index) => {
+      const next = points[index + 1];
+      if (!next || point[1] * next[1] >= 0) return [point];
+      return [point, [point[0] + ((next[0] - point[0]) * point[1]) / (point[1] - next[1]), 0]];
+    });
+    const side = (cut) => `M${at([points[0][0], 0])}L${whole.map(([step, apart]) => at([step, cut(apart, 0)])).join("L")}L${at([points.at(-1)[0], 0])}Z`;
+    const lived = branch.state !== "planned" && branch.state !== "starting";
+    row.up.setAttribute("d", lived ? side(Math.max) : "");
+    row.down.setAttribute("d", lived ? side(Math.min) : "");
+    row.line.setAttribute("d", lived ? `M${points.map(at).join("L")}` : "");
+    // A copy can live faster than its parent. Then there is nothing yet to hold it against.
+    row.ahead.setAttribute("d", lived && points.at(-1)[0] < reach ? `M${at(points.at(-1))}H${this.x(reach)}` : "");
+
+    const over = branch.state === "over" && points.at(-1)[0] > this.family.until;
+    const apart = branch.apart(this.family.until);
+    row.close.textContent = over && this.roomy ? dollars(branch.price(this.family.until)) : "";
+    row.apart.textContent = !over || !branch.parent || apart === undefined ? "" : apart ? signed(apart) : "same";
+    row.word?.classList.toggle("planned", branch.state === "planned");
+    row.check.setAttribute("class", branch.held === undefined ? "check" : branch.held ? "check held" : "check broken");
+  }
+
+  colour(row, points) {
+    row.cells.replaceChildren(
+      ...points.slice(1).map(([step, apart], index) => {
+        const from = points[index][0];
+        const strong = Math.round(100 * Math.sqrt(Math.abs(apart) / Math.max(20, this.most)));
+        const [x, width] = [this.x(from), (step - from) * this.cell];
+        return el("rect", {
+          class: apart > 0 ? "above" : apart < 0 ? "below" : "level",
+          x, width, y: row.top + 0.5, height: row.height - 1, style: `--strong: ${strong}%`,
+        });
+      }),
+    );
+  }
+
+  /* Those that live now. Each participant is a dot, filled once it has its answer. */
+  heads(alive) {
+    this.layer.heads.replaceChildren(...alive.flatMap(({ branch, reach, answered, held, again }) => {
+      const there = again ? branch.line.findLast((one) => one.step <= reach) : branch;
+      const place = this.row.has(there.name) ? there : there.parent;
+      const [x, y] = [this.x(reach), this.y(place, Math.floor(reach))];
+      if (again) return [el("circle", { class: "again", cx: x, cy: y, r: this.thin ? 3 : 5 })];
+      if (this.thin) return [el("circle", { class: "head", cx: x, cy: y, r: 3 })];
+      const apart = Math.min(9, (this.cell - 6) / answered.length);
+      return [
+        held && el("circle", { class: "held", cx: x, cy: y, r: 9 }),
+        el("circle", { class: "head", cx: x, cy: y, r: 4 }),
+        ...answered.map((has, index) => el("circle", { class: has ? "answer has" : "answer", cx: x + 10 + index * apart, cy: y, r: Math.min(3, apart / 2.6) })),
+      ].filter(Boolean);
+    }));
+  }
+
+  /* The way of a history from the market's opening, through the machines that it was frozen in. */
+  way(branch) {
+    let path = `M${this.x(1)} ${this.row.get(this.family.root.name).y}`;
+    for (const one of branch.line.slice(1)) path += `H${this.x(one.step)}V${this.row.get(one.name)?.y ?? this.row.get(one.parent.name).y}`;
+    return path + `H${this.right}`;
+  }
+
+  select(chosen) {
+    this.chosen = chosen;
+    this.layer.chosen.replaceChildren(...chosen.filter(({ branch }) => this.row.has(branch.name)).flatMap(({ branch, step, as = "" }) => {
+      const row = this.row.get(branch.line.findLast((one) => one.step <= (step ?? Infinity) && this.row.has(one.name)).name);
+      return [
+        el("path", { class: `route ${as}`, d: this.way(branch) }),
+        step !== undefined && el("rect", { class: `minute ${as}`, x: this.x(step), y: row.top, width: this.cell, height: Math.max(10, row.height) }),
+      ].filter(Boolean);
+    }));
+  }
+
+  under({ clientX, clientY }) {
+    const box = this.svg.getBoundingClientRect();
+    const [x, y] = [clientX - box.left, clientY - box.top];
+    const row = this.rows?.find((row) => y >= row.top && y < row.top + row.height);
+    if (!row) return null;
+    const step = Math.min(this.family.until, Math.max(1, Math.floor((x - this.left) / this.cell) + 1));
+    return { branch: this.family.branches.get(row.name), step, x, y, row };
+  }
+
+  point(event) {
+    const there = event && this.under(event);
+    this.hint.hidden = !there;
+    this.layer?.over.replaceChildren();
+    if (!there) return;
+    const { branch, step, row, x } = there;
+    const [price, apart] = [branch.price(step), branch.apart(step)];
+    const place = step < branch.step ? branch.line.findLast((one) => one.step <= step) : branch;
+    this.layer.over.append(el("rect", { class: "row", x: 0, width: this.svg.clientWidth, y: row.top, height: row.height }));
+    const what = price === undefined
+      ? "not reached yet"
+      : `${this.family.time(step)}: ${dollars(price)}` + (place !== branch ? `, before it left ${place.name}` : branch.parent ? `, ${apart ? signed(apart) + " to" : "same as"} ${branch.parent.name}` : "");
+    this.hint.replaceChildren(el("b", {}, branch.name), what);
+    this.hint.style.top = `${row.top + row.height + 6}px`;
+    this.hint.style.left = `${Math.max(8, Math.min(x + 14, this.svg.clientWidth - this.hint.offsetWidth - 8))}px`;
+  }
+
+  key(event) {
+    const now = this.chosen?.[0];
+    const move = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key];
+    if (!now || !move) return;
+    event.preventDefault();
+    const index = this.rows.findIndex(({ name }) => name === now.branch.name) + move[0];
+    const step = Math.min(this.family.until, Math.max(1, (now.step ?? this.family.until) + move[1]));
+    if (this.rows[index]) this.pick(this.family.branches.get(this.rows[index].name), step);
+  }
+}

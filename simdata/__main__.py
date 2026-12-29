@@ -16,7 +16,7 @@ from pathlib import Path
 
 import virtax
 
-from . import export, standin
+from . import export, standin, view
 from .check import check
 from .cluster import Cluster
 from .family import Family
@@ -112,7 +112,15 @@ def main() -> None:
 
     for command in (checking, growing):
         command.add_argument("--image", help="boot from another image than the world names")
+
+    viewing = commands.add_parser("view", help="watch a family grow in a browser, or look at one that is done")
+    viewing.set_defaults(run=None)
+    viewing.add_argument("directory", type=Path, nargs="?", default=Path("runs"), help="where the families are")
+    viewing.add_argument("--host", default="127.0.0.1", help="from where the pages can be opened")
+    viewing.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
+    if not args.run:
+        return view.serve(args.directory, args.host, args.port)
     try:
         asyncio.run(args.run(args))
     except (asyncio.CancelledError, KeyboardInterrupt):

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SimData replay</title>
+<meta name="claude:search" content="Replays two market histories of one SimData family side by side, minute by minute: their prices, the ships in the harbour, the news, the trades and what each AI participant decided and why. What is the same in both is shown once, and what differs stands in two columns. Below it are the whole family as a tree, the checks that held and how long everything took. Looks like a nautical chart.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M6 4v8h9' stroke='%23b1106f' stroke-width='2.5' fill='none'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="view.css">
+</head>
+<body class="replay">
+<header>
+  <h1 id="finding">Two histories of one market</h1>
+  <nav>
+    <label class="pick" hidden>Family <select id="families"></select></label>
+    <a class="button" id="live" href="index.html" hidden>See how it grew</a>
+  </nav>
+  <div class="sides">
+    <label class="pick one"><i></i><select id="one" aria-label="The first history"></select></label>
+    <button id="swap" type="button" aria-label="Swap the two histories">⇄</button>
+    <label class="pick two"><i></i><select id="two" aria-label="The second history"></select></label>
+    <p id="about">Reading the family</p>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <div id="prices"></div>
+    <div id="apart"></div>
+    <div id="harbour"></div>
+  </section>
+  <section id="board"></section>
+</main>
+<div class="transport bar">
+  <button id="back" type="button" aria-label="The minute before">‹</button>
+  <button id="play" type="button">Play</button>
+  <button id="next" type="button" aria-label="The next minute">›</button>
+  <output id="clock"></output>
+  <label class="pick">Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+  <label class="pick switch"><input type="checkbox" id="key" checked> With the answer key</label>
+</div>
+<section class="results">
+  <h2 id="all">The whole family</h2>
+  <p class="lead">A line leaves its row when its price leaves its parent's. A click puts a history on the
+    <button type="button" class="side one" aria-pressed="false"><i></i> first</button>
+    <button type="button" class="side two" aria-pressed="true"><i></i> second</button> side.</p>
+  <div id="tree"></div>
+  <div class="scroll"><table id="table"></table></div>
+  <div id="report"></div>
+</section>
+<script src="family.js"></script>
+<script src="tree.js"></script>
+<script src="parts.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>
