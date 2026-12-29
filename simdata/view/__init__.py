@@ -20,7 +20,7 @@ PAGES = {
     if path.suffix in (".html", ".js", ".css")
 }
 # All that a page may read of a family.
-FILES = ["events.jsonl", "manifest.json", "report.json", "feed.jsonl", "truth.jsonl"]
+FILES = ["events.jsonl", "manifest.json", "report.json", "feed.jsonl", "truth.jsonl", "families.json"]
 KINDS = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".jsonl": "application/jsonl"}
 # What a model says ends up on these pages, as text. Should that ever fail, it still cannot do anything.
 POLICY = "default-src 'self'; img-src data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
@@ -47,7 +47,8 @@ class Answer(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = unquote(urlsplit(self.path).path).lstrip("/") or "index.html"
-        if path == "families.json":
+        # A directory where nothing grows can say itself what there is, and what comes first.
+        if path == "families.json" and not (self.directory / path).is_file():
             return self.give(200, ".json", json.dumps(families(self.directory)).encode())
         file = PAGES.get(path) or self.directory / path
         if path not in PAGES and (file.name not in FILES or not file.resolve().is_relative_to(self.directory)) or not file.is_file():
