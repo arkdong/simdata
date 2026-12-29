@@ -209,7 +209,7 @@ pre.code { background: color-mix(in oklab, var(--shoal) 45%, var(--sea)); }
 .two { --side: var(--below); }
 .sides { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .sides p { margin: 0 0 0 auto; }
-.sides select { max-width: 72vw; }
+.sides select { max-width: min(72vw, 340px); }
 .pick i, .quay i, .side i { width: 14px; height: 14px; background: var(--side); display: inline-block; flex: none; }
 .replay main { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); border-bottom: 1.5px solid var(--ink); }
 .stage { padding: 12px 20px 16px; background: linear-gradient(to bottom, color-mix(in oklab, var(--shoal) 45%, var(--sea)), var(--sea) 340px); }

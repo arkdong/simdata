@@ -21,9 +21,14 @@ class Tree {
     this.svg.addEventListener("keydown", (event) => this.key(event));
   }
 
+  /* Whether the picture is laid out for this family. Its world says only after a while how long the market is open. */
+  fits({ name, opens, until }) {
+    return this.laid === [name, opens, until].join();
+  }
+
   /* Draws the rows of a family anew: when it is another one, or the window has another size. */
   lay(family, width, height) {
-    Object.assign(this, { family, width });
+    Object.assign(this, { family, width, laid: [family.name, family.opens, family.until].join() });
     const all = family.rows;
     this.thin = all.length > MOST_ROWS;
     const rows = this.thin ? all.filter((branch) => !branch.unchanged) : all;
@@ -123,9 +128,12 @@ class Tree {
       row.apart = add("words", "text", { class: "apart", x: this.right + (this.roomy ? 104 : 48), y: row.y + 4.5 });
       row.check = add("words", "path", { class: "check", d: `M${this.right + 113} ${row.y}l3.5 4l7 -8` });
     }
-    // A name has the room that no row of its own copies needs, since they all start later.
+    // A name has the room that no row of its own copies needs, since they all start later. In front of it are only
+    // the lines of the freeze before.
     const under = this.rows.filter(({ name }) => this.family.branches.get(name).line.includes(branch));
-    if (under.reduce((sum, { height }) => sum + height, 0) >= 13) {
+    const before = this.family.freezes.findLast((step) => step < branch.step);
+    const fits = !this.thin || !before || this.x(branch.step) - this.x(before) > branch.short.length * 7 + 14;
+    if (fits && under.reduce((sum, { height }) => sum + height, 0) >= 13) {
       const x = branch.parent ? this.x(branch.step) - 9 : this.left - 10;
       const y = this.thin ? row.top + 11 : row.y + 4.5;
       row.word = layer.words.appendChild(el("text", { class: branch.unchanged ? "name faint" : "name", x, y }, branch.short));

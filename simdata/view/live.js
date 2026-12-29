@@ -217,7 +217,9 @@ function take(jump) {
   for (const event of events) page.growth.take(event);
   const { family } = page.growth;
   if (!family) return;
-  if (tree.family?.name !== family.name || tree.family.until !== family.until) lay();
+  // Of a family that is done, the hours of its market are known from the beginning.
+  if (page.whole) [family.opens, family.until] = [page.whole.family.opens, page.whole.family.until];
+  if (!tree.fits(family)) lay();
   tree.family = family;
   if (jump) {
     for (const branch of family.branches.values()) Object.assign(branch, { reach: aim(branch), stale: true });
@@ -429,7 +431,7 @@ function detail(box, family, branch, step) {
 
 function standing(family, branch) {
   const { state, now, parent, again } = branch;
-  if (state === "planned") return `Waits to be copied from ${parent?.name ?? "nothing"}`;
+  if (state === "planned") return parent ? `Waits to be copied from ${parent.name}` : "Waits for its machine";
   if (state === "starting") return parent ? `Is being copied from ${parent.name}` : "Its machine is starting";
   if (state === "alive") return `${isHeld(family, branch) ? "Stands still" : "Lives"} at ${family.time(now)}`;
   const close = `Closed at ${dollars(branch.price(family.until))}`;
