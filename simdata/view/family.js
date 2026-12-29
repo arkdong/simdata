@@ -213,7 +213,7 @@ const WORDS = {
   schedule: ({ ships }) => `${ships.length} ships are due from ${ships[0].due} to ${ships.at(-1).due}`,
   tracking: ({ ship, status }) => `${ship} is ${status}, says the tracking feed`,
   register: ({ at_berth }) => `The port says that ${at_berth} ships are at berth`,
-  close: ({ last }) => `The market closes at ${dollars(last)}`,
+  close: ({ last, at_berth }) => `The market closes at ${dollars(last)}, with ${at_berth} ships at berth`,
   due: ({ ship, docks, recorded }) =>
     !docks ? `${ship} does not come` : recorded ? `${ship} docks` : `${ship} docks, and the feed loses her`,
   diverted: ({ ship }) => `${ship} is sent to another port`,
