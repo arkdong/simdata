@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Installs stock Virtax on this one server, with SimData's gateway and guest service in it.
+#
+#   server/up SERVICES_IMAGE
+#
+# SERVICES_IMAGE is what server/image printed. Run again with another image to replace the services.
+# Needs Ubuntu 26.04 (or a kernel of 6.17 or later), /dev/kvm, sshd, and sudo without a password.
+set -euo pipefail
+
+image=${1:?server/up SERVICES_IMAGE}
+version=${VIRTAX_VERSION:-0.1.26}
+state=${SIMDATA_STATE:-$HOME/.simdata}
+base=https://storage.googleapis.com/virtax-releases
+
+mkdir -p "$state/bin" && cd "$state"
+
+if [ "$(cat version 2>/dev/null || true)" != "$version" ]; then
+    for file in virtax-install-linux-x86_64 vx-linux-x86_64.tar.gz SHA256SUMS; do
+        curl -fsSLO --retry 3 "$base/releases/$version/$file"
+    done
+    grep -E ' (virtax-install-linux-x86_64|vx-linux-x86_64\.tar\.gz)$' SHA256SUMS | sha256sum -c
+    install -m 755 virtax-install-linux-x86_64 bin/virtax-install
+    tar -xzf vx-linux-x86_64.tar.gz -C bin
+    echo "$version" > version
+fi
+
+# virtax-install reaches every node over ssh, this very server too.
+[ -f ~/.ssh/id_ed25519 ] || { mkdir -p -m 700 ~/.ssh; ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519; }
+grep -qsFf ~/.ssh/id_ed25519.pub ~/.ssh/authorized_keys || cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+route=$(ip -4 route get 1.1.1.1)
+card=$(sed -n 's/.* dev \([^ ]*\).*/\1/p' <<< "$route")
+address=$(sed -n 's/.* src \([^ ]*\).*/\1/p' <<< "$route")
+ssh-keygen -F "$address" > /dev/null 2>&1 || ssh-keyscan -H "$address" >> ~/.ssh/known_hosts 2> /dev/null
+
+cat > cluster.toml <<TOML
+[release]
+url = "$base"
+version = "$version"
+
+[cluster]
+ssh = "$(id -un)@$address"
+at = "$address"
+name_servers = ["1.1.1.1", "8.8.8.8"]
+
+[cluster.worker]
+outside = "$card"
+overcommit = 4.0
+put_away = { file = "/var/lib/virtax/put-away", size = "${PUT_AWAY:-4GiB}" }
+
+[[cluster.host_services]]
+name = "gateway"
+at = "10.64.0.10"
+image = "$image"
+command = ["/bin/gateway"]
+
+[[cluster.guest_services]]
+name = "simdata"
+image = "$image"
+command = ["/bin/guest"]
+hooks = ["before-capture", "after-start-from-point"]
+
+[[control]]
+name = "ctl-0"
+
+[[worker]]
+name = "worker-0"
+
+[worker.storage.pools.local]
+file = "/var/lib/virtax/pool.img"
+size = "${POOL:-16GiB}"
+TOML
+
+bin/virtax-install up cluster.toml
+
+cat > env <<ENV
+export PATH="$state/bin:\$PATH"
+export VIRTAX_API="$address"
+export VIRTAX_API_KEY="$(cat .virtax-state/api-key)"
+ENV
+chmod 600 env
+echo "Virtax $version runs here. Now: . $state/env"
