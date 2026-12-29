@@ -74,14 +74,14 @@ diff runs/small/manifest.json runs/again/manifest.json
 ### Watch it
 
 ```sh
-simdata view runs                # in a second terminal, then open http://127.0.0.1:8000
+simdata view runs                # in a second terminal, then open http://127.0.0.1:8321
 ```
 
 The first page follows the newest family in `runs` while it grows. It shows the tree with every minute that is lived and every answer that arrives, which machine is running what, and how the checks come out. Pick a history and a minute to read its news, its trades and order book, and what each participant decided and why, down to the cells of a trader's notebook. A family that is done can grow once more on the page, at any speed.
 
 The second page replays two histories side by side, minute by minute. What is the same in both is shown once, and what differs stands in two columns. It can be switched between what the market could see and the answer key.
 
-Both only read the files below, so they never get in the way of a run. If the server is somewhere else, `ssh -L 8000:127.0.0.1:8000 <server>` brings them to your computer.
+Both only read the files below, so they never get in the way of a run. They have no sign-in, so they are served to the machine itself only. If that is a server, `ssh -L 8321:127.0.0.1:8321 <server>` brings them to your computer.
 
 ## What comes out
 
