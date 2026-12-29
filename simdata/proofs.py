@@ -7,11 +7,6 @@ def place(asked: dict) -> tuple:
     return asked["step"], asked["who"], asked["n"]
 
 
-def same(one: History, other: History) -> bool:
-    """Every question, every answer and every byte that the two worlds wrote are the same."""
-    return one.asked == other.asked and one.files == other.files
-
-
 def reached(history: History, parent: History) -> dict[str, int]:
     """The step from which each participant is shown something else than it was in the parent."""
     questions = {place(asked): asked["question"] for asked in parent.asked}
@@ -39,14 +34,12 @@ def caused(history: History, parent: History) -> bool:
     return all(fine(asked) for asked in history.asked)
 
 
-def prove(histories: dict[str, History], again: list[History]) -> dict[str, list[bool]]:
+def prove(histories: dict[str, History], again: list[bool]) -> dict[str, list[bool]]:
     copies = [history for history in histories.values() if history.parent]
     return {
         "an unchanged copy goes on exactly like the machine it was copied from": [
-            same(copy, histories[copy.parent]) for copy in copies if copy.changes[-1].nothing
+            copy.same(histories[copy.parent]) for copy in copies if copy.changes[-1].nothing
         ],
-        "a history made by copying equals the same history run from its beginning": [
-            same(one, histories[one.name.removeprefix("again-")]) for one in again
-        ],
+        "a history made by copying equals the same history run from its beginning": again,
         "nothing differs before a change, or without one": [caused(copy, histories[copy.parent]) for copy in copies],
     }

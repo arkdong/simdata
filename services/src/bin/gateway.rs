@@ -358,6 +358,11 @@ async fn put_branch(
     Ok(())
 }
 
+async fn delete_branch(State(gateway): State<Gateway>, Path((family, name)): Path<(String, String)>) -> Result<(), Refused> {
+    gateway.family(&family)?.branches.lock().unwrap().remove(&name);
+    Ok(())
+}
+
 /// Answers once the branch is over or, when a step is named, once everyone in it waits.
 async fn wait(branch: &Branch, step: Option<u32>) -> Result<Response, Refused> {
     let mut progress = branch.progress.subscribe();
@@ -425,7 +430,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let families = Router::new()
         .route("/families/{family}", put(put_family).delete(delete_family))
         .route("/families/{family}/watch", get(watch_family))
-        .route("/families/{family}/branches/{branch}", put(put_branch))
+        .route("/families/{family}/branches/{branch}", put(put_branch).delete(delete_branch))
         .route("/families/{family}/branches/{branch}/waits/{step}", get(waits_at))
         .route("/families/{family}/branches/{branch}/ends", get(ends))
         .route("/families/{family}/branches/{branch}/hold/{step}", delete(release))

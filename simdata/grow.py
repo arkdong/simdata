@@ -39,6 +39,10 @@ class History:
     def told(self) -> list[dict]:
         return [told for change in self.changes for told in change.told()]
 
+    def same(self, other: "History") -> bool:
+        """Every question, every answer and every byte that the two worlds wrote are the same."""
+        return self.asked == other.asked and self.files == other.files
+
     @property
     def sum(self) -> str:
         """The same for two worlds with the same questions, the same answers and the same files."""
@@ -107,8 +111,11 @@ class Grower:
         with self.times.of("the family by copying"):
             await self._live(History(ROOT), self.family.freezes)
 
-    async def replay(self, some: int | None = None) -> list[History]:
-        """Makes every history, or SOME by chance, again the other way: from the world's beginning, and told the same."""
+    async def replay(self, some: int | None = None) -> list[bool]:
+        """Makes every history, or SOME by chance, again the other way: from the world's beginning, and told the same.
+
+        Whether it comes out the same is found out at once, so that no more is kept of a family's reruns.
+        """
         histories = list(self.histories.values())
         chosen = histories if some is None else random.sample(histories, some)
         with self.times.of(f"{len(chosen)} worlds from the beginning"):
@@ -154,17 +161,18 @@ class Grower:
                 await self._end(machine, history)
         self.histories[history.name] = history
 
-    async def _again(self, history: History) -> History:
+    async def _again(self, history: History) -> bool:
         again = History(f"again-{history.name}", changes=history.changes)
-        await self.gateway.branch(again.name, again.told, replay=True)
         async with self.room:
+            await self.gateway.branch(again.name, again.told, replay=True)
             self.journal.write("boots", branch=again.name)
             with self.times.of("a history from the beginning"):
                 await self._end(await self.cluster.boot(again.name), again)
-        return again
+        return again.same(history)
 
     async def _end(self, machine: virtax.Placed, history: History) -> None:
         history.asked = history.asked + await self.gateway.ends(history.name)
         history.files = {name: await self.cluster.read(machine, f"/world/out/{name}") for name in FILES}
         await self.cluster.remove(machine)
+        await self.gateway.forget(history.name)
         self.journal.ends(history.name, history.sum, history.files)

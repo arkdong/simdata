@@ -61,5 +61,9 @@ class Gateway:
             async for line in told.aiter_lines():
                 yield json.loads(line)
 
+    async def forget(self, branch: str) -> None:
+        """Lets go of all that was asked in the branch. Its machine must be gone."""
+        await self._call("DELETE", f"/branches/{branch}")
+
     async def release(self, branch: str, step: int) -> None:
         await self._call("DELETE", f"/branches/{branch}/hold/{step}")

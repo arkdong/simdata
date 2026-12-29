@@ -159,10 +159,10 @@ All of this ran on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.s
 | How long it took | small | large |
 | --- | --- | --- |
 | A freeze, until its point can be copied (median) | 0.17 s | 0.17 s |
-| A copy, until all six programs in it wait for an answer again (median) | 0.42 s | 0.48 s |
-| All worlds by copying, the unchanged copies too | 34 s for 16 | 5.1 min for 370 |
-| One world from its beginning (median) | 28.8 s | 28.5 s |
-| All worlds from their beginnings | 116 s | 45 min |
+| A copy, until all six programs in it wait for an answer again (median) | 0.42 s | 0.47 s |
+| All worlds by copying, the unchanged copies too | 34 s for 16 | 5 min for 370 |
+| One world from its beginning (median) | 28.8 s | 27.9 s |
+| All worlds from their beginnings | 116 s | 43 min |
 
 The small family has only four freezes, and one or two of them take 0.7 to 0.8 s here. So its median is between 0.15 and 0.47 s from run to run, and the large family's is the one to go by.
 
@@ -174,7 +174,7 @@ A copy does not pay for the shared minutes again either. In the small family the
 
 A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: a look every five seconds found at most 17 of the large family's 178 points at once, and at most 5.3 GiB in the pool. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
 
-One thing does not go on for ever yet. The gateway and the controller keep in memory what every world was asked, until the family is done: 3.7 MiB for each world that is run again. That was no trouble with 370 of them. Several thousand would not fit on this machine.
+What was asked in a rerun is let go as soon as the rerun has been compared. So all 370 take no more memory than the first hundred: the gateway stayed under 20 MiB, and the controller at 0.7 GiB.
 
 ## What it does not say
 
