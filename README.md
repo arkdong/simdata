@@ -97,7 +97,7 @@ The small family on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.
 | All 16 worlds by copying | 33.2 |
 | All 16 worlds from their beginnings | 119.2 |
 
-A copy does not start the participants again and does not live through the shared minutes again. With a model that takes seconds to answer, a world from its beginning takes longer still.
+A copy does not start the participants again and does not live through the shared minutes again.
 
 ## What it does not say
 
