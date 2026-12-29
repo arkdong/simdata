@@ -2,13 +2,15 @@
 
 One running market is frozen while everyone in it is waiting for an answer, and goes on many times, each time told something else.
 
-SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, or reports something else. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
+SimData grows **families of market histories** on [Virtax](https://virtax.dev). A small market with AI participants runs in a machine. Its traders think in Python notebooks that stay open all morning. At a chosen minute, while every participant waits for its model, the machine is frozen, and each copy of it is changed in one thing: seven ships never dock, the wire's reporter is asked for its story once more, or reports something else. Every copy runs to its own end and leaves a history, with an answer key that says what was changed, what was true, and at which minute it reached whom.
 
 ![The share's price in the twelve histories of the small family, with Claude as the participants](families/small.svg)
 
-Claude plays the traders, the wire's reporter and the port's dispatcher here. In the first plot seven ships never dock, or they dock and the tracking feed loses them. The price goes the same way, because nobody in the market can tell which. Only the answer key can. At the bottom these two are frozen again, and in `register` the port says how many ships it has at berth. The same change does opposite things: ten ships, and the price rises; three, and it falls, and the dispatcher sends the other seven away.
+Claude plays the traders, the wire's reporter and the port's dispatcher here.
 
-In `good-news` the reporter's answer is replaced by one that says all ten ships are in. Claude finds that story in its memory as its own, and takes it back a minute later: "CORRECTION: No harbour master statement seen; seven Morrow ships remain unconfirmed".
+- **Seven ships never dock, or they dock and the tracking feed loses them** (the first plot). The price falls the same way in both, because nobody in the market can tell which it is. Only the answer key can. At 09:46 the dispatcher gives two of the ships up and sends them to another port, in both histories with the same words. In one they go. In the other the port refuses, because they have been at berth for eleven minutes.
+- **The port says how many ships it has at berth** (`register`). Where only the records were lost it says ten, and a trader puts that into the program that it trades with: `state["berth"] = set(SHIPS)  # second source says all ten docked; cover shorts`. Where the port is slow it says three, as everybody feared.
+- **The wire reports that all ten ships are in, whether they are or not** (`good-news`). Claude finds that story in its memory as its own, and takes it back: "Our 09:39 story attributing an all-ten-at-berth claim to the harbour master had no source in the feed and should be disregarded."
 
 The histories of a family can be compared line by line, because nothing else differs between them. That is not assumed. It is checked for every family, on every run:
 
@@ -20,9 +22,13 @@ The histories of a family can be compared line by line, because nothing else dif
 
 ## The problem
 
-A program that waits for a model is hard to copy. Its question is on its way over an open connection, and what it knows is only in its memory. A machine started from a Virtax point has a new address, so that connection is dead: the program sees an error, or waits for nothing. If it asks again, the model gives every copy another answer, and nobody can tell afterwards what the change did and what was chance.
+A program that waits for a model is hard to copy.
 
-SimData takes the wait out of the program's hands:
+**What it knows is only in its memory.** Each trader has a Python notebook ([`notebook.py`](worlds/morrow/notebook.py)), and can trade only by running cells in it. In the first minute Claude writes its model of the share there, as a function, and while the morning goes on it changes that function, wraps it in another one, or writes it anew. Three notebooks have become 20 different programs by the end of the family above. Whether one could be saved to a file depends on what Claude has put into it: Python's `pickle` fails on all of them. `cloudpickle` does not, but it fails on one of the stand-in's, which keeps a generator. A copy of the machine does not have to know what is in it. It has the notebooks, the exchange and all the other programs as they were, at the same moment.
+
+**Its question is on its way over an open connection.** A machine started from a Virtax point has a new address, so that connection is dead: the program sees an error, or waits for nothing. If it asks again, the model gives every copy another answer, and nobody can tell afterwards what the change did and what was chance.
+
+SimData copies the whole machine, and takes the wait out of the program's hands:
 
 ```
  a world's machine                                  the server
@@ -44,6 +50,12 @@ SimData takes the wait out of the program's hands:
 - **The controller** ([`grow.py`](simdata/grow.py)) grows the tree. Copies are frozen and copied in turn, also after the machine that they came from is gone. The youngest points are used up first, and a point is removed once its last copy runs.
 
 A world can reach nothing but the gateway. Its machines have no way out, and the gateway does not let a machine read or change a family.
+
+### Why not just run it again?
+
+With every answer on record, a history can also be made by running its world again from the beginning. SimData does that for every history, as a check. It takes 3.5 times as long for the small family and nine times as long for the large one, and nearly all of that goes into machines that start and programs that load. And it works only because these programs come to the same thing each time. The notebooks were made for that: their dice are seeded, they have no clock, and a cell without an end is stopped by its lines and not by the time.
+
+A copy needs none of it. It has its past as it was, whether or not anyone could repeat it. `simdata check` shows that with a program that nobody can run again, because it draws a number by chance and keeps it in its memory only. Its copies all know the number, and so does a copy of a copy.
 
 ## Look at it
 
@@ -70,19 +82,15 @@ server/up "$(server/image)"      # builds the two services, installs stock Virta
 . ~/.simdata/env
 
 simdata check                    # a waiting program is frozen and copied, and a copy is copied again
-simdata grow families/small.toml --out runs/small --stand-in
+simdata grow families/small.toml --out runs/small --record families/small
+diff families/small/manifest.json runs/small/manifest.json
 ```
+
+This grows the family in the picture again, from Claude's answers in [`families/small`](families/small). It takes three minutes, needs no API key, and gives the same histories, byte for byte.
+
+A new family needs somebody to play it. With `--stand-in` in the place of `--record` that is a few rules with real chance, and still no key is needed. With neither it is Claude (`claude-haiku-5-5`), and `ANTHROPIC_API_KEY` has to be set on the server. The small family costs about 10 cents then. The key stays in the gateway and is never in a world. Every family can be grown again from its own record.
 
 The large family has 192 histories and takes about ten minutes: `simdata grow families/large.toml --out runs/large --stand-in --reruns 32`.
-
-`--stand-in` has a few rules with real chance play the participants, so it needs no API key. Without it the participants are Claude (`claude-opus-5-6`), and `ANTHROPIC_API_KEY` has to be set on the server. The small family costs about $2 then. The key stays in the gateway and is never in a world.
-
-A grown family can be grown again from its own record, without a model, and gives the same files:
-
-```sh
-simdata grow families/small.toml --out runs/again --record runs/small
-diff runs/small/manifest.json runs/again/manifest.json
-```
 
 ### Watch it grow
 
@@ -98,10 +106,11 @@ It is the same page, and it follows the newest family in `runs`. It only reads t
 runs/small/
   manifest.json                    the tree: each history's parent, its change, whom it reached and when, checksums
   report.json                      what held, and how long everything took
+  answers.jsonl.xz                 all that a model was asked, once, with its answer: the record that --record reads
   events.jsonl                     what happened when, while the family grew
   slow-port.register/
     feed.jsonl                     what was public: ship tracking, stories, trades, the book
-    truth.jsonl                    the answer key: which ships docked, and what everyone decided and why
+    truth.jsonl                    the answer key: which ships docked, what everyone decided and why, and the traders' cells
     calls.jsonl                    every question that was asked in this world, and its answer
 ```
 
@@ -121,23 +130,23 @@ All of this ran on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.s
 
 | How long it took | small | small, with Claude | large |
 | --- | --- | --- | --- |
-| A freeze, until its point can be copied (median) | 0.15 s | 0.15 s | 0.21 s |
-| A copy, until all six programs in it wait for an answer again (median) | 0.40 s | 0.28 s | 0.64 s |
-| All worlds by copying, the unchanged copies too | 29.5 s for 16 | 131 s for 16 | 5.6 min for 370 |
-| One world from its beginning, answered from the record (median) | 28.5 s | 29.1 s | 32.8 s |
-| All worlds from their beginnings, answered from the record | 117 s | 119 s | 52 min, calculated from 32 of them |
+| A freeze, until its point can be copied (median) | 0.17 s | 0.15 s | 0.16 s |
+| A copy, until all six programs in it wait for an answer again (median) | 0.45 s | 0.39 s | 0.47 s |
+| All worlds by copying, the unchanged copies too | 33.5 s for 16 | 156 s for 16 | 4.8 min for 370 |
+| One world from its beginning, answered from the record (median) | 29.1 s | 29.7 s | 28.1 s |
+| All worlds from their beginnings, answered from the record | 118 s | 121 s | 44 min, calculated from 32 of them |
 
-About 19 of the 28.5 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither, and it does not live through the shared minutes again.
+All but one of the 29 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither. The fourteen minutes after that take less than a second, when every answer is on record.
 
-Of the 131 seconds with Claude, about 100 are the time that Claude took to answer. Grown again from its record, that family took 30 seconds and came out the same.
+Of the 156 seconds with Claude, about 120 are the time that Claude took to answer.
 
-A copy does not pay for the shared minutes again either. Claude's family was given 782 answers, and Claude was asked for 332 of them. In the large family it was 2,250 of 10,022. The others were on record, because another branch had asked the same thing at the same place.
+A copy does not pay for the shared minutes again either. Claude's family was given 799 answers, and Claude was asked for 336 of them. In the large family it was 2,002 of 10,023. The others were on record, because another branch had asked the same thing at the same place.
 
-A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: of the large family's 178 points there were never more than 19 at once, in 6 GiB. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
+A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: of the large family's 178 points there were never more than 19 at once, in 5 GiB. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
 
 ## What it does not say
 
-A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: with the stand-in, which knows only a few rules, the 192 histories of the large family have 132 different feeds. A model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance.
+A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: with the stand-in, which knows only a few rules, the 192 histories of the large family have 114 different feeds. And a model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance. In the family above the reporter was asked again three times. It wrote its story in other words once, and twice it had nothing to report again.
 
 ## New in this repository
 

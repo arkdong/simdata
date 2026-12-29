@@ -15,6 +15,9 @@ jobs:
       - run: server/up "$(server/image)"
       - run: . ~/.simdata/env && .venv/bin/simdata check
       - run: . ~/.simdata/env && .venv/bin/simdata grow families/small.toml --out runs/small --stand-in
+      # The family in the README, from Claude's answers in this repository: no key, and the same files again.
+      - run: . ~/.simdata/env && .venv/bin/simdata grow families/small.toml --out runs/claude --record families/small
+      - run: diff families/small/manifest.json runs/claude/manifest.json
       - uses: actions/upload-artifact@v4
         with:
           name: small
