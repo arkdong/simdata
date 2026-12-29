@@ -53,7 +53,7 @@ A world can reach nothing but the gateway. Its machines have no way out, and the
 
 ### Why not just run it again?
 
-With every answer on record, a history can also be made by running its world again from the beginning. SimData does that for every history, as a check. It takes 3.5 times as long for the small family and nine times as long for the large one, and nearly all of that goes into machines that start and programs that load. And it works only because these programs come to the same thing each time. The notebooks were made for that: their dice are seeded, they have no clock, and a cell without an end is stopped by its lines and not by the time.
+With every answer on record, a history can also be made by running its world again from the beginning. SimData does that for every history, as a check. It takes 3.4 times as long for the small family and nine times as long for the large one, and nearly all of that goes into machines that start and programs that load. And it works only because these programs come to the same thing each time. The notebooks were made for that: their dice are seeded, they have no clock, and a cell without an end is stopped by its lines and not by the time.
 
 A copy needs none of it. It has its past as it was, whether or not anyone could repeat it. `simdata check` shows that with a program that nobody can run again, because it draws a number by chance and keeps it in its memory only. Its copies all know the number, and so does a copy of a copy.
 
@@ -122,33 +122,33 @@ Your own world is a directory with a `main.py` and a `world.toml`. It says when 
 
 ## Measured
 
-All of this ran on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26 and at most four machines at a time. The small family is frozen at two moments and has 12 histories. It was grown with the stand-in, and with Claude. The large one ([`families/large.toml`](families/large.toml)) is frozen at six and has 192: its copies are frozen and copied again, up to six deep. It was grown with the stand-in. `simdata grow` measures this on every run and writes it to `report.json`.
+All of this ran on a cloud machine with 4 CPUs and 15 GiB ([boxd](https://boxd.sh), kernel 6.18), with stock Virtax 0.1.26 and at most four machines at a time. The small family is frozen at two moments and has 12 histories. The figures are from growing it again from Claude's answers, as you can. The large one ([`families/large.toml`](families/large.toml)) is frozen at six and has 192: its copies are frozen and copied again, up to six deep. The stand-in plays it. It was grown twice from the same answers, and all 192 histories came out the same. `simdata grow` measures all of this on every run and writes it to `report.json`.
 
-| What held | small | small, with Claude | large |
-| --- | --- | --- | --- |
-| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 | 4 of 4 | 178 of 178 |
-| A history made by copying equalled the same history run from its beginning | 16 of 16 | 16 of 16 | 32 of 32, drawn by chance |
-| Nothing differed before a change, or without one | 15 of 15 | 15 of 15 | 369 of 369 |
+| What held | small | large |
+| --- | --- | --- |
+| An unchanged copy went on exactly like the machine it was copied from | 4 of 4 | 178 of 178 |
+| A history made by copying equalled the same history run from its beginning | 16 of 16 | 32 of 32, drawn by chance |
+| Nothing differed before a change, or without one | 15 of 15 | 369 of 369 |
 
-| How long it took | small | small, with Claude | large |
-| --- | --- | --- | --- |
-| A freeze, until its point can be copied (median) | 0.17 s | 0.15 s | 0.16 s |
-| A copy, until all six programs in it wait for an answer again (median) | 0.45 s | 0.39 s | 0.47 s |
-| All worlds by copying, the unchanged copies too | 33.5 s for 16 | 156 s for 16 | 4.8 min for 370 |
-| One world from its beginning, answered from the record (median) | 29.1 s | 29.7 s | 28.1 s |
-| All worlds from their beginnings, answered from the record | 118 s | 121 s | 44 min, calculated from 32 of them |
+| How long it took | small | large |
+| --- | --- | --- |
+| A freeze, until its point can be copied (median) | 0.17 s | 0.17 s |
+| A copy, until all six programs in it wait for an answer again (median) | 0.42 s | 0.48 s |
+| All worlds by copying, the unchanged copies too | 34 s for 16 | 4.8 min for 370 |
+| One world from its beginning (median) | 28.8 s | 28.4 s |
+| All worlds from their beginnings | 116 s | 44 min, calculated from 32 of them |
 
-All but one of the 29 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither. The fourteen minutes after that take less than a second, when every answer is on record.
+All but one of the 28.8 seconds go by before the first freeze, at 09:32: a machine starts, and five Python programs load their packages on one CPU. A copy does neither. The fourteen minutes after that take less than a second when every answer is on record.
 
-Of the 156 seconds with Claude, about 120 are the time that Claude took to answer.
+While Claude was playing, the small family took 156 seconds. About 120 of them are the time that Claude took to answer.
 
-A copy does not pay for the shared minutes again either. Claude's family was given 799 answers, and Claude was asked for 336 of them. In the large family it was 2,002 of 10,023. The others were on record, because another branch had asked the same thing at the same place.
+A copy does not pay for the shared minutes again either. In the small family the participants were given 799 answers, and Claude was asked for 336 of them. In the large one the stand-in was asked for 1,664 of 10,023. The others were on record, because another branch had asked the same thing at the same place.
 
-A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: of the large family's 178 points there were never more than 19 at once, in 5 GiB. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
+A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: of the large family's 178 points there were never more than 18 at once, in 5 GiB. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
 
 ## What it does not say
 
-A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: with the stand-in, which knows only a few rules, the 192 histories of the large family have 114 different feeds. And a model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance. In the family above the reporter was asked again three times. It wrote its story in other words once, and twice it had nothing to report again.
+A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: with the stand-in, which knows only a few rules, the 192 histories of the large family have 96 different feeds. And a model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance. In the family above the reporter was asked again three times. It wrote its story in other words once, and twice it had nothing to report again.
 
 ## New in this repository
 
