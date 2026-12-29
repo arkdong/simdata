@@ -12,13 +12,13 @@ chance = random.SystemRandom()
 
 ALARM = ("no word", "silent", "unaccounted")
 
-# A program that is always halfway through its loop, where it waits for the next minute. Not even
-# Python can write that to a file: "cannot pickle 'generator' object".
+# What the first trader runs in its notebook: a program that is always halfway through its loop, where
+# it waits for the next minute. Not even Python can write that to a file: "cannot pickle 'generator' object".
 WATCH = """
 def watch():
-    due, seen, port, late = [], 0, 0, None
+    due, seen, port = [], 0, 0
     while True:
-        minute = yield late
+        minute = yield
         for line in minute["since"]:
             if line["kind"] == "schedule":
                 due = [ship["due"] for ship in line["ships"]]
@@ -26,7 +26,15 @@ def watch():
                 seen += 1
             elif line["kind"] == "register":
                 port = line["at_berth"]
-        late = max(0, sum(time < minute["time"] for time in due) - max(seen, port))
+            elif line["kind"] == "book":
+                last = line["last"]
+        late = sum(time < minute["time"] for time in due) - max(seen, port)
+        if late > 0:
+            order("sell", min(50 * late, 200), last - 15, f"{late} ships are late")
+        elif seen:
+            order("buy", 40, last + 5, "the ships arrive on time")
+        else:
+            order("none", 0, 0, "no ship is due yet")
 
 watching = watch()
 next(watching)
@@ -40,17 +48,19 @@ def minutes(time: str) -> int:
 
 def answer(request: dict) -> dict:
     """What the participant that sent the request answers, as a block of the Messages API."""
-    if "follows the cargo" in request["system"] and isinstance(request["messages"][-1]["content"], str):
-        code = WATCH + LOOK if len(request["messages"]) == 1 else LOOK
-        return {"type": "tool_use", "id": "toolu_standin", "name": "notebook", "input": {"code": code}}
-    return {"type": "text", "text": json.dumps(act(request))}
+    if "follows the cargo" in request["system"]:
+        code = LOOK if len(request["messages"]) > 1 else WATCH + LOOK
+    elif "tools" in request:
+        code = "order({side!r}, {shares}, {price}, {why!r})".format(**act(request))
+    else:
+        return {"type": "text", "text": json.dumps(act(request))}
+    return {"type": "tool_use", "id": "toolu_standin", "name": "notebook", "input": {"code": code}}
 
 
 def act(request: dict) -> dict:
     """What the participant does, given everything it has been shown."""
     turns = {role: [turn["content"] for turn in request["messages"] if turn["role"] == role] for role in ("user", "assistant")}
-    seen = [json.loads(content) for content in turns["user"] if isinstance(content, str)]
-    did = [json.loads(block["text"]) for content in turns["assistant"] for block in content if block["type"] == "text"]
+    seen = [json.loads(said if isinstance(said, str) else said[-1]["text"]) for said in turns["user"]]
     lines = [line for minute in seen for line in minute["since"]]
     now = minutes(seen[-1]["time"])
     schedule = next(line["ships"] for line in lines if line["kind"] == "schedule")
@@ -64,16 +74,12 @@ def act(request: dict) -> dict:
 
     role = request["system"]
     if "port reporter" in role:
-        return report(len(arrived), overdue, register, [one.get("headline") for one in did])
+        return report(len(arrived), overdue, register, [json.loads(said).get("headline") for said in turns["assistant"]])
     if "dispatcher" in role:
         waiting = [ship["ship"] for ship in schedule if minutes(ship["due"]) >= now]
         if len(overdue) >= 3 and waiting and chance.random() < 0.5:
             return {"divert": waiting, "why": f"{len(overdue)} ships are overdue"}
         return {"divert": [], "why": "the berths can take them"}
-    if "follows the cargo" in role:
-        if late := int(turns["user"][-1][0]["content"]):
-            return order("sell", 50 * late, last - 15, f"{late} ships are late")
-        return order("buy", 40, last + 5, "the ships arrive on time") if arrived else order("none")
     if "wire's stories" in role:
         if any(word in story.lower() for word in ALARM):
             return order("sell", chance.choice([100, 150, 200]), last - 20, story)

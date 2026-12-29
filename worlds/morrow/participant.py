@@ -1,27 +1,25 @@
 """One participant of Morrow Ports: an ordinary program that asks Claude what to do.
 
 It reads what it sees, one line a minute, and writes what it does, one line a minute. What it
-remembers is its conversation and, if it trades, its notebook. Both are nowhere but in this
-process.
+remembers is its conversation and, if it trades, what is in its notebook. Both are nowhere but in
+this process.
 """
 
 import json
 import random
 import sys
+from collections.abc import Callable, Iterator
+from functools import partial
 
 import anthropic
 
 from notebook import Notebook
 
 MODEL = "claude-haiku-5-5"
+EFFORT = "medium"
+MOST_CELLS = 5
 
 ACTIONS = {
-    "trader": {
-        "side": {"type": "string", "enum": ["buy", "sell", "none"]},
-        "shares": {"type": "integer", "description": "0 to 200"},
-        "price": {"type": "integer", "description": "the limit, in cents"},
-        "why": {"type": "string"},
-    },
     "wire": {
         "headline": {"type": "string", "description": "empty when there is nothing to report"},
         "text": {"type": "string"},
@@ -34,9 +32,11 @@ ACTIONS = {
 
 NOTEBOOK = {
     "name": "notebook",
-    "description": "Runs a cell of Python in your notebook, and shows what it prints and what its lines come to. "
-    "The notebook stays open all morning: what you define in it is still there in the next minutes. In it, "
-    "`minutes` is the list of all that you were sent, minutes[-1] being the newest. It has no network and no clock.",
+    "description": f"""Runs a cell of Python in your notebook, and shows what it prints and what its lines come to. \
+The notebook stays open all morning, and what you define in it stays there. It already has `minutes`, the list of \
+all that you were sent, minutes[-1] being the newest, and order(side, shares, price, why), which sends your order \
+and ends the minute for you: side is "buy", "sell" or "none", shares are at most 200, price is your limit in cents. \
+You can run {MOST_CELLS} cells a minute. There is no network and no clock.""",
     "strict": True,
     "input_schema": {
         "type": "object",
@@ -56,8 +56,8 @@ ROLES = {
     "dispatcher": """You are the terminal's dispatcher. A ship that waits outside costs a day. You may divert \
 ships to another port, which cannot be undone, and only while they are not at berth.""",
     "wire": """You are the port reporter of a news wire. Report what is new and matters to the share in one \
-headline of at most 12 words and at most two sentences of text. Report only what you can see, and say what is \
-not known. Leave both empty when nothing is new.""",
+headline of at most 12 words and at most two sentences of text. A ship that should be in and is not is news too. \
+Report only what you can see, and say what is not known. Leave both empty when nothing is new.""",
     "trader-1": """You trade the share for a fund that follows the cargo: buy when more ships dock than the price \
 says, sell when fewer do. Hold between -600 and 600 shares.""",
     "trader-2": """You trade the share on the news: you act on the wire's stories before others do. Hold between \
@@ -66,47 +66,64 @@ says, sell when fewer do. Hold between -600 and 600 shares.""",
 -600 and 600 shares.""",
 }
 
-DESK = """You have a Python notebook. Keep your own model of the share in it: which ships are late, what the share \
-should be worth, how sure you are, and what you would pay. Look at it before you decide."""
+DESK = """You trade through a Python notebook. In the first minute, write your model of the share into it as \
+code: which ships are late, what the share should be worth, how sure you are, how many shares to hold. Every \
+minute, have it take in what is new and order by what it says. When you know something that it does not, change it."""
 
 
-def main(who: str) -> None:
+def asker(who: str, **how: object) -> Callable[..., anthropic.types.Message]:
     # The guest service asks until there is an answer, however long the model is busy.
     client = anthropic.Anthropic(timeout=None, max_retries=0)
-    trades = who.startswith("trader")
-    fields = ACTIONS[who.split("-")[0]]
-    schema = {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
-    asks = {
-        "model": MODEL,
-        "max_tokens": 16000,
-        "cache_control": {"type": "ephemeral"},
-        "system": "\n\n".join([PLACE, ROLES[who], *([DESK] if trades else [])]),
-        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema}},
-    } | ({"tools": [NOTEBOOK]} if trades else {})
-    random.seed(who)
-    minutes: list[dict] = []
-    notebook = Notebook(minutes=minutes)
+    system = "\n\n".join([PLACE, ROLES[who], *([DESK] if "tools" in how else [])])
+    return partial(client.messages.create, model=MODEL, max_tokens=16000, cache_control={"type": "ephemeral"}, system=system, **how)
+
+
+def answers(who: str) -> Iterator[dict]:
+    """What the wire's reporter or the dispatcher does, minute by minute: it fills in a form."""
+    schema = {"type": "object", "properties": ACTIONS[who], "required": list(ACTIONS[who]), "additionalProperties": False}
+    ask = asker(who, output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": schema}})
     messages: list[dict] = []
     for line in sys.stdin:
-        minutes.append(json.loads(line))
         messages.append({"role": "user", "content": line.strip()})
-        cells = []
-        while (answer := client.messages.create(**asks, messages=messages)).stop_reason == "tool_use":
-            results = []
-            for block in answer.content:
-                if block.type == "tool_use":
-                    code = block.input["code"]
-                    cells.append({"code": code, "shown": notebook.run(code)})
-                    results.append({"type": "tool_result", "tool_use_id": block.id, "content": cells[-1]["shown"]})
-            messages += [{"role": "assistant", "content": answer.content}, {"role": "user", "content": results}]
-        said = [block.text for block in answer.content if block.type == "text"]
+        said = [block.text for block in ask(messages=messages).content if block.type == "text"]
         try:
             action = json.loads(said[-1])
-            messages.append({"role": "assistant", "content": answer.content})
         except (IndexError, ValueError):
             action = {}  # Refused or cut off: this minute it does nothing.
-            messages.append({"role": "assistant", "content": "{}"})
-        print(json.dumps(action | ({"notebook": cells} if cells else {})), flush=True)
+        messages.append({"role": "assistant", "content": json.dumps(action)})
+        yield action
 
 
-main(sys.argv[1])
+def trades(who: str) -> Iterator[dict]:
+    """What a trader does, minute by minute: it runs cells in its notebook, until one of them sends its order."""
+    ask = asker(who, tools=[NOTEBOOK], output_config={"effort": EFFORT})
+    random.seed(who)
+    minutes: list[dict] = []
+    order: dict = {}
+
+    def send(side: str, shares: float = 0, price: float = 0, why: str = "") -> None:
+        order.update(side=side, shares=int(shares), price=int(price), why=why)
+
+    notebook = Notebook(minutes=minutes, order=send)
+    messages: list[dict] = []
+    shown: list[dict] = []
+    for line in sys.stdin:
+        minutes.append(json.loads(line))
+        shown.append({"type": "text", "text": line.strip()})
+        order.clear()
+        cells = []
+        while shown and not order and len(cells) < MOST_CELLS:
+            messages.append({"role": "user", "content": shown})
+            answer = ask(messages=messages)
+            messages.append({"role": "assistant", "content": answer.content or "-"})
+            shown = []
+            for block in answer.content:
+                if block.type == "tool_use":
+                    cells.append({"code": block.input["code"], "shown": notebook.run(block.input["code"])})
+                    shown.append({"type": "tool_result", "tool_use_id": block.id, "content": cells[-1]["shown"]})
+        yield order | {"notebook": cells}
+
+
+who = sys.argv[1]
+for action in (trades if who.startswith("trader") else answers)(who):
+    print(json.dumps(action), flush=True)
