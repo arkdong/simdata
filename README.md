@@ -111,7 +111,7 @@ A point takes about 300 MiB of the server's storage until its last copy has star
 
 ## What it does not say
 
-A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance.
+A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same. A change does not always show in public either: with the stand-in, which knows only a few rules, the 192 histories of the large family have 132 different feeds. A model's answer is one draw of many: ask it again (`fresh`) to see how much of a difference is chance.
 
 ## New in this repository
 
