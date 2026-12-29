@@ -4,6 +4,9 @@ It only reads what `simdata grow` writes, so it can be started, stopped and forg
 The pages need nothing from it but the files: any web server will do that has the same ones.
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import time
 from functools import partial
@@ -72,6 +75,12 @@ class Answer(BaseHTTPRequestHandler):
 
     def log_message(self, *_: object) -> None:
         pass
+
+
+def options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("directory", type=Path, nargs="?", default=Path("runs"), help="where the families are")
+    parser.add_argument("--host", default="127.0.0.1", help="from where the pages can be opened")
+    parser.add_argument("--port", type=int, default=8321)
 
 
 def serve(directory: Path, host: str, port: int) -> None:
