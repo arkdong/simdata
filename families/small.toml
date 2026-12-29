@@ -1,0 +1,44 @@
+# Ten ships are due at Morrow. The tracking feed shows three of them, and nobody outside knows why.
+name = "morrow-small"
+world = "../worlds/morrow"
+
+# 09:32, a minute before the first ships are due.
+[[freeze]]
+step = 2
+
+# Seven ships never come.
+[freeze.branches.slow-port.world.ships]
+Dunmore = { docks = false }
+Eider = { docks = false }
+Fennel = { docks = false }
+Garnet = { docks = false }
+Halden = { docks = false }
+Isolde = { docks = false }
+Juniper = { docks = false }
+
+# All ten come, and the tracking feed loses seven.
+[freeze.branches.lost-records.world.ships]
+Dunmore = { recorded = false }
+Eider = { recorded = false }
+Fennel = { recorded = false }
+Garnet = { recorded = false }
+Halden = { recorded = false }
+Isolde = { recorded = false }
+Juniper = { recorded = false }
+
+# 09:39, when a ship is still on her way.
+[[freeze]]
+step = 9
+
+# The port says at 09:40 how many ships it has at berth.
+[freeze.branches.register]
+world.register = 10
+
+# The wire's reporter is asked for the story once more.
+[freeze.branches.another-story]
+fresh.wire = 1
+
+# The dispatcher sends the last ship away.
+[freeze.branches.divert.answers.dispatcher]
+divert = ["Juniper"]
+why = "Too many ships are unaccounted for."

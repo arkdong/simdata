@@ -34,7 +34,7 @@ use virtax_cluster_proto::{Placed, WhoIsRequest, hosted_client::HostedClient};
 const FAMILY: &str = "simdata/family";
 const BRANCH: &str = "simdata/branch";
 
-/// Where the model is. Without one, only what is on record is answered.
+/// Where the model is.
 #[derive(Clone, Deserialize)]
 struct Upstream {
     url: String,
@@ -58,6 +58,9 @@ struct Change {
 struct Plan {
     #[serde(default)]
     changes: Vec<Change>,
+    /// Told only what is on record: the model is not asked for this branch.
+    #[serde(default)]
+    replay: bool,
     /// The steps at which nobody in the branch is answered until the controller says so.
     #[serde(default)]
     hold: BTreeSet<u32>,
@@ -131,6 +134,7 @@ impl Progress {
 
 struct Branch {
     changes: Vec<Change>,
+    replay: bool,
     progress: watch::Sender<Progress>,
 }
 
@@ -221,11 +225,11 @@ impl Gateway {
 
 impl Family {
     /// The answer on record, or the model's, which is then on record.
-    async fn answer(&self, gateway: &Gateway, asked: &Asked, headers: &BTreeMap<String, String>) -> Result<Answer, String> {
+    async fn answer(&self, gateway: &Gateway, replay: bool, asked: &Asked, headers: &BTreeMap<String, String>) -> Result<Answer, String> {
         let kept = self.record.lock().unwrap().entry(asked.key()).or_default().clone();
         let answer = kept.get_or_try_init(async || {
             let missing = || format!("step {}: {} asks something that is not on record", asked.step, asked.who);
-            let upstream = self.upstream.as_ref().ok_or_else(missing)?;
+            let upstream = self.upstream.as_ref().filter(|_| !replay).ok_or_else(missing)?;
             Ok::<_, String>(gateway.ask_model(upstream, &asked.path, headers, &asked.question).await)
         });
         Ok(answer.await?.clone())
@@ -241,7 +245,7 @@ async fn ask(
     let (family, branch) = gateway.caller(address).await?;
     let change = branch.changes.iter().find(|change| (change.step, &change.who, change.n) == (call.step, &call.who, call.n));
     let instead = change.and_then(|change| change.answer.clone());
-    let nothing = || Answer { status: 200, content_type: "application/json".into(), body: "[]".into() };
+    let nothing = || Answer { status: 200, content_type: "application/json".into(), body: "{}".into() };
     let (from, told) = match instead {
         Some(answer) => (From::Change, Some(answer)),
         None if call.who == WORLD => (From::Nothing, Some(nothing())),
@@ -265,7 +269,7 @@ async fn ask(
 
     let answered = match told {
         Some(answer) => Ok(answer),
-        None => family.answer(&gateway, &asked, &call.headers).await,
+        None => family.answer(&gateway, branch.replay, &asked, &call.headers).await,
     };
     let Ok(answer) = answered.map_err(|failed| {
         branch.progress.send_modify(|progress| progress.failed = Some(failed));
@@ -320,7 +324,7 @@ async fn put_branch(
     Json(plan): Json<Plan>,
 ) -> Result<(), Refused> {
     let progress = Progress { held: plan.hold, ..Progress::default() };
-    let branch = Branch { changes: plan.changes, progress: watch::Sender::new(progress) };
+    let branch = Branch { changes: plan.changes, replay: plan.replay, progress: watch::Sender::new(progress) };
     gateway.family(&family)?.branches.lock().unwrap().insert(name, Arc::new(branch));
     Ok(())
 }

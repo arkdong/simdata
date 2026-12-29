@@ -116,7 +116,8 @@ async fn model(State(door): State<Door>, uri: Uri, headers: HeaderMap, body: Str
         .into_iter()
         .filter_map(|name| Some((name.to_string(), text(name)?.to_string())))
         .collect();
-    door.ask(who, uri.path().to_string(), kept, body).await
+    let path = uri.path_and_query().map_or(uri.path(), |path| path.as_str()).to_string();
+    door.ask(who, path, kept, body).await
 }
 
 /// The world is over.

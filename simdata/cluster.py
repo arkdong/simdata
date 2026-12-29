@@ -1,4 +1,4 @@
-"""The worlds of one family on Virtax: the first is booted, and every other is a copy of a frozen one."""
+"""The worlds of one family on Virtax: some are booted, and the others are copies of frozen ones."""
 
 import asyncio
 import io
@@ -11,14 +11,17 @@ FAMILY = "simdata/family"
 BRANCH = "simdata/branch"
 
 # The world's files arrive as one file, written all at once, so that it is whole once it is there.
+# A world that is over stays up until its history has been read.
 RUN = """
 until [ -e /world.tar ]; do sleep 0.05; done
-mkdir /world && tar -xf /world.tar -C /world && cd /world && exec python3 main.py
+mkdir /world && tar -xf /world.tar -C /world && cd /world
+PYTHONHASHSEED=0 PYTHONPATH=/world/lib python3 main.py
+exec sleep infinity
 """
 
 
 def pack(*directories: Path) -> bytes:
-    """A world's files as a tar, the same bytes for the same files."""
+    """The files of all DIRECTORIES as one tar: the same bytes for the same files."""
 
     def plain(entry: tarfile.TarInfo) -> tarfile.TarInfo | None:
         entry.mtime = entry.uid = entry.gid = 0
@@ -39,25 +42,32 @@ class Cluster:
         self.family = family
         self.labels = {FAMILY: family}
         self.network: virtax.Network | None = None
+        self.start: virtax.FromOci | None = None
 
     async def gateway(self) -> str:
         return f"http://{(await self.client.host_service.get('gateway')).at}"
 
+    async def open(self, image: str) -> None:
+        """Makes what the family's worlds share: a network, and a boot disk that each has a copy of."""
+        self.network = await self.client.network.create(name=self.family, labels=self.labels)
+        self.start = await self.client.image.oci(image, labels=self.labels)
+
     def _described(self, branch: str) -> dict:
-        # The gateway knows a machine's branch from its labels. No world can reach anything else.
+        # The labels tell the gateway which branch a machine is. No world can reach anything but the gateway.
         net = virtax.NetDevice(network=self.network.id, name="net", egress=False)
         return {"name": f"{self.family}-{branch}", "labels": self.labels | {BRANCH: branch}, "devices": [net]}
 
-    async def boot(self, branch: str, image: str, files: bytes, *, cpus: int = 1, memory: int = 512 << 20) -> virtax.Placed:
-        """The family's first world."""
-        self.network = await self.client.network.create(name=self.family, labels=self.labels)
-        door = virtax.UsesService(service="simdata", config={"gateway": await self.gateway()})
+    async def _disk(self, disk: virtax.DiskId) -> virtax.DiskId:
+        return (await self.client.disk.copy(disk, labels=self.labels, wait=True)).id
+
+    async def boot(self, branch: str, files: bytes, *, cpus: int = 1, memory: int = 1 << 30) -> virtax.Placed:
+        """A new world, from its beginning."""
         arrival = await self.client.machine.create(
-            await self.client.image.oci(image, labels=self.labels),
+            virtax.FromOci(disk=await self._disk(self.start.disk), says=self.start.says),
             cpus=cpus,
             memory=memory,
             command=["sh", "-c", RUN],
-            services=[door],
+            services=[virtax.UsesService(service="simdata", config={"gateway": await self.gateway()})],
             wait=True,
             **self._described(branch),
         )
@@ -69,15 +79,19 @@ class Cluster:
         return await self.client.machine.capture(machine.id, name=f"{self.family}-{name}", labels=self.labels, wait=True)
 
     async def copy(self, point: virtax.Point, branch: str) -> virtax.Placed:
-        """A new world that carries on from the point, under the branch's name."""
+        """A new world that carries on from the point as another branch."""
         boot = next(disk.disk for disk in point.disks if disk.name == "boot")
-        disk = await self.client.disk.copy(boot, labels=self.labels, wait=True)
-        start = virtax.FromPoint(point=point.id, disk=disk.id)
+        start = virtax.FromPoint(point=point.id, disk=await self._disk(boot))
         return (await self.client.machine.create(start, wait=True, **self._described(branch))).machine
+
+    async def read(self, machine: virtax.Placed, path: str) -> bytes:
+        """A file of the world's."""
+        async with await self.client.fs.read(machine.id, path) as pieces:
+            return b"".join([piece.bytes async for piece in pieces if isinstance(piece, virtax.Chunk)])
 
     async def remove(self, machine: virtax.Placed) -> None:
         await self.client.machine.stop(machine.id, force=True, wait=True)
-        await self.client.machine.remove(machine.id)
+        await self.client.machine.remove(machine.id, disks="all")
 
     async def clear(self) -> None:
         """Removes everything of the family from the cluster, whoever made it."""

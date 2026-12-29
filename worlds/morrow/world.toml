@@ -1,0 +1,6 @@
+# What a machine with Morrow Ports in it is made of.
+image = "docker.io/library/python:3.13-slim"
+python = "3.13"
+packages = ["anthropic==2.25.0"]
+cpus = 1
+memory_mib = 1024

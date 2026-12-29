@@ -17,7 +17,7 @@ from .gateway import Gateway
 TOY = Path(__file__).parent.parent / "worlds" / "toy"
 
 
-async def check(cluster: Cluster, gateway: Gateway, image: str) -> None:
+async def check(cluster: Cluster, gateway: Gateway) -> None:
     started = last = time.monotonic()
 
     def done(what: str) -> None:
@@ -37,7 +37,7 @@ async def check(cluster: Cluster, gateway: Gateway, image: str) -> None:
 
     first = [told(step, "first") for step in range(1, 5)]
     await gateway.branch("first", first, hold=[1, 4])
-    machine = await cluster.boot("first", image, pack(TOY))
+    machine = await cluster.boot("first", pack(TOY), memory=512 << 20)
     done("a toy program runs in a machine")
     number = (await knows("first", 1))["number"]
     done("it asks a model something, and waits")

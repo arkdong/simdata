@@ -9,10 +9,11 @@ class Gateway:
     def __init__(self, url: str, family: str):
         # A wait has no time limit: it ends when the world gets there.
         limits = httpx2.Limits(max_connections=None)
-        self._http = httpx2.AsyncClient(base_url=f"{url}/families/{family}", timeout=None, limits=limits, trust_env=False)
+        self._http = httpx2.AsyncClient(timeout=None, limits=limits, trust_env=False)
+        self._family = f"{url}/families/{family}"
 
     async def _call(self, method: str, path: str, body: object = None) -> httpx2.Response:
-        answer = await self._http.request(method, path, json=body)
+        answer = await self._http.request(method, self._family + path, json=body)
         if answer.is_error:
             raise RuntimeError(f"{method} {answer.url}: {answer.text}")
         return answer
