@@ -9,7 +9,7 @@ import random
 
 chance = random.SystemRandom()
 
-ALARM = ("missing", "fewer", "silent", "unaccounted", "overdue")
+ALARM = ("no word", "silent", "unaccounted")
 
 
 def minutes(time: str) -> int:
@@ -62,7 +62,8 @@ def report(arrived: int, overdue: list[str], register: int | None, told: list[st
         headline = f"{first} {len(overdue)} ships"
         text = f"{', '.join(overdue)} were due at Morrow and have no tracking record. It is not known where they are."
     elif arrived and not overdue:
-        headline, text = f"All {arrived} ships due so far are at berth in Morrow", ""
+        headline = chance.choice([f"All {arrived} ships due so far are at berth in Morrow", f"Morrow on time: {arrived} ships in"])
+        text = ""
     else:
         headline = text = ""
     if register is not None:

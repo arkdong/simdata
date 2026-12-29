@@ -192,8 +192,9 @@ impl Gateway {
         Ok((self.family(label(FAMILY))?, self.branch(label(FAMILY), label(BRANCH))?))
     }
 
-    /// Asks the model until it answers. That it was busy or away is not part of any history.
-    async fn ask_model(&self, upstream: &Upstream, path: &str, headers: &BTreeMap<String, String>, question: &str) -> Answer {
+    /// Asks the model until it answers. That it was busy or away is not part of any history, and
+    /// there is none when it refuses the request itself, as it does for a wrong key.
+    async fn ask_model(&self, upstream: &Upstream, path: &str, headers: &BTreeMap<String, String>, question: &str) -> Result<Answer, String> {
         let mut pause = Duration::from_millis(250);
         loop {
             let mut request = self
@@ -206,13 +207,17 @@ impl Gateway {
                 request = request.header(name, value);
             }
             match request.send().await {
-                Ok(answer) if answer.status() != 429 && !answer.status().is_server_error() => {
+                Ok(answer) if answer.status().is_success() => {
                     let status = answer.status().as_u16();
                     let kind = answer.headers().get("content-type").and_then(|kind| kind.to_str().ok());
                     let content_type = kind.unwrap_or("application/json").to_string();
                     if let Ok(body) = answer.text().await {
-                        return Answer { status, content_type, body };
+                        return Ok(Answer { status, content_type, body });
                     }
+                }
+                Ok(refused) if matches!(refused.status().as_u16(), 400..=407 | 410..=428) => {
+                    let status = refused.status();
+                    return Err(format!("the model answers {status}: {}", refused.text().await.unwrap_or_default()));
                 }
                 Ok(busy) => eprintln!("the model answers {}", busy.status()),
                 Err(error) => eprintln!("the model does not answer: {error}"),
@@ -230,7 +235,7 @@ impl Family {
         let answer = kept.get_or_try_init(async || {
             let missing = || format!("step {}: {} asks something that is not on record", asked.step, asked.who);
             let upstream = self.upstream.as_ref().filter(|_| !replay).ok_or_else(missing)?;
-            Ok::<_, String>(gateway.ask_model(upstream, &asked.path, headers, &asked.question).await)
+            gateway.ask_model(upstream, &asked.path, headers, &asked.question).await
         });
         Ok(answer.await?.clone())
     }

@@ -32,7 +32,7 @@ def described(history: History, histories: dict[str, History]) -> dict:
     }
 
 
-def write(out: Path, grower: Grower, made_of: dict, report: dict) -> dict:
+def write(out: Path, grower: Grower, made_of: dict) -> dict:
     """The manifest is the same whenever the answers are. An unchanged copy is a proof and not a history."""
     kept = [one for _, one in sorted(grower.histories.items()) if not one.changes or not one.changes[-1].nothing]
     manifest = {
@@ -44,8 +44,7 @@ def write(out: Path, grower: Grower, made_of: dict, report: dict) -> dict:
         (out / history.name).mkdir(parents=True)
         for name, content in files(history).items():
             (out / history.name / name).write_bytes(content)
-    for name, said in {"manifest.json": manifest, "report.json": report}.items():
-        (out / name).write_text(json.dumps(said, indent=2) + "\n")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 
 

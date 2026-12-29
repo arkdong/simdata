@@ -1,5 +1,6 @@
 // What a machine's init says to a guest service, on the service's socket.
-// Taken from Virtax 0.1.26, guest/init/proto (Apache-2.0): only what a guest service hears.
+// Taken from Virtax 0.1.26, guest/init/proto: only what a guest service hears.
+// Copyright 2026 Azin Tech Operating Company B.V., Apache-2.0.
 syntax = "proto3";
 
 package virtax.init;

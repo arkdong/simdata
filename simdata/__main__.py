@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import hashlib
+import json
 import os
 import secrets
 import statistics
@@ -61,6 +62,9 @@ async def grow(args: argparse.Namespace) -> None:
     async with opened(family.name, world, upstream, record) as (cluster, gateway):
         grower = Grower(cluster, gateway, family, args.at_once)
         await grower.grow()
+        made_of = {"world": hashlib.sha256(world.files).hexdigest(), "image": world.image, "virtax": version("virtax")}
+        for history in export.write(args.out, grower, made_of)["histories"]:
+            print(f"{history['sha256']['feed.jsonl'][:12]}  {history['name']}")
         print(f"{len(grower.histories)} worlds have run to their end. Now each is run from its beginning.", flush=True)
         again = await grower.replay()
 
@@ -70,10 +74,7 @@ async def grow(args: argparse.Namespace) -> None:
         "seconds": {what: {"median": statistics.median(taken), "all": taken} for what, taken in grower.times.taken.items()},
         "at once": args.at_once,
     }
-    made_of = {"world": hashlib.sha256(world.files).hexdigest(), "image": world.image, "virtax": version("virtax")}
-    manifest = export.write(args.out, grower, made_of, report)
-    for history in manifest["histories"]:
-        print(f"{history['sha256']['feed.jsonl'][:12]}  {history['name']}")
+    (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     for what, held in report["proofs"].items():
         print(f"{held:>8}  {what}")
     for what, taken in report["seconds"].items():
