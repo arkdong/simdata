@@ -55,8 +55,8 @@ select { padding: 0 6px; }
 /* The line at the top: what is on the page, its figures, and the way to the other page. */
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding: 12px 20px; border-bottom: 1px solid var(--hair); }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
-.name { display: flex; flex-direction: column; gap: 1px; }
-.name div { display: flex; align-items: center; gap: 10px; }
+.top .name { display: flex; flex-direction: column; gap: 1px; }
+.top .name div { display: flex; align-items: center; gap: 10px; }
 .meta { color: var(--soft); font-size: 13px; }
 .state { font-size: 12px; font-weight: 500; padding: 1px 8px 2px; border-radius: 10px; background: var(--plane); white-space: nowrap; }
 .state:empty { display: none; }
@@ -241,9 +241,11 @@ svg .end.ref { fill: var(--soft); font-weight: 500; }
 #prices, .small { position: relative; }
 
 /* The replay: one history, and the one it is held against */
-.versus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 400; font-size: 14px; letter-spacing: 0; }
-.versus label { display: inline-flex; align-items: center; gap: 8px; }
-.versus select { font-size: 16px; font-weight: 600; height: 34px; max-width: min(74vw, 330px); letter-spacing: -0.01em; }
+.versus { display: flex; align-items: center; gap: 6px 10px; flex: 1 1 0; min-width: min(100%, 560px); font-weight: 400; font-size: 14px; letter-spacing: 0; }
+.versus label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.versus select { font-size: 16px; font-weight: 600; height: 34px; min-width: 0; max-width: 100%; letter-spacing: -0.01em; }
+#finding { white-space: nowrap; flex: none; }
+#all .meta { font-weight: 400; margin-left: 12px; letter-spacing: 0; }
 .one { --side: var(--ink); }
 .two { --side: var(--held); }
 .side { width: 16px; height: 0; border-top: 3px solid var(--side); border-radius: 2px; flex: none; display: inline-block; }
@@ -322,7 +324,7 @@ svg .end.ref { fill: var(--soft); font-weight: 500; }
 #report h3 { padding-bottom: 8px; }
 .proofs div { display: flex; flex-direction: row-reverse; justify-content: start; align-items: baseline; gap: 16px; padding: 8px 0; border-top: 1px solid var(--hair); }
 .proofs dt { flex: 1; }
-.proofs dd { font-size: 16px; font-weight: 600; min-width: 104px; }
+.proofs dd { font-size: 16px; font-weight: 600; min-width: 128px; white-space: nowrap; }
 .times p { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--hair); padding-top: 8px; }
 .times b { font-weight: 600; }
 .took { position: relative; height: 16px; margin: 0 8px 4px; }
@@ -351,6 +353,8 @@ svg .end.ref { fill: var(--soft); font-weight: 500; }
   #board > .head, #board > .corner { position: static; }
 }
 @media (max-width: 800px) {
+  .versus { flex-wrap: wrap; }
+  .versus select { max-width: 74vw; }
   #figures .group { border: 0; padding: 0; }
   #table thead { display: none; }
   #table tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: 6px; border-bottom: 1px solid var(--hair); padding: 8px 0; }

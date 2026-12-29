@@ -50,7 +50,8 @@ async function open() {
   }));
 
   const by = manifest["made of"]["answered by"].map((model) => (model === "stand-in" ? "the stand-in" : model)).join(" and ");
-  $("about").textContent = `${family.name} · ${by}`;
+  page.about = `${family.name} · ${by}`;
+  $("about").hidden = true;
   for (const side of ["one", "two"]) $(side).replaceChildren(...family.rows.map(({ name }) => el("option", {}, name)));
   const [one, two] = [asked.get("one"), asked.get("two")].map((name) => family.branches.get(name));
   [page.one, page.two] = one && two && one !== two ? [one, two] : furthest(family);
@@ -246,7 +247,7 @@ function harbour(key) {
 /* The whole family: every history, whom its change reached, what was checked, and how long everything took. */
 function results(report) {
   const { family } = page;
-  $("all").textContent = `All ${family.branches.size} histories`;
+  $("all").replaceChildren(`All ${family.branches.size} histories`, el("span", { class: "meta" }, page.about));
   const reached = ({ reached = {} }) => {
     const people = Object.entries(reached).filter(([who]) => family.people.includes(who));
     const when = [...new Set(people.map(([, step]) => step))].sort((a, b) => a - b);
@@ -287,7 +288,7 @@ function results(report) {
   $("report").replaceChildren(
     el("div", {}, el("h3", {}, "What was checked"),
       el("dl", { class: "proofs" }, Object.entries(report.proofs).map(([what, said]) => el("div", {}, el("dt", {}, sentence(what)), held(said))),
-        el("div", {}, el("dt", {}, `Answers that a model was asked for. ${report.answers["asked for"] ? "The others were on record, because another history had asked the same." : "All were on record from an earlier run."}`), el("dd", {}, `${report.answers["asked for"]} / ${report.answers.given}`)))),
+        el("div", {}, el("dt", {}, `Answers that a model was asked for. ${report.answers["asked for"] ? "The others were on record, because another history had asked the same." : "All were on record from an earlier run."}`), el("dd", {}, `${report.answers["asked for"].toLocaleString("en")} / ${report.answers.given.toLocaleString("en")}`)))),
     el("div", {}, el("h3", {}, "How long it took"),
       el("div", { class: "times" },
         times.map(({ what, median, all }) => [
