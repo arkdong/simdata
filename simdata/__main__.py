@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import secrets
+import signal
 import statistics
 import sys
 from collections.abc import AsyncIterator
@@ -31,6 +32,7 @@ WORLDS = Path(__file__).parent.parent / "worlds"
 @asynccontextmanager
 async def opened(name: str, world: World, upstream: dict | None, record: list[dict] = ()) -> AsyncIterator[tuple[Cluster, Gateway]]:
     """A family's place on the cluster and at the gateway. Nothing of it stays, whatever happens inside."""
+    asyncio.get_running_loop().add_signal_handler(signal.SIGTERM, asyncio.current_task().cancel)
     async with virtax.AsyncClient() as client:
         cluster = Cluster(client, f"{name}-{secrets.token_hex(3)}")
         gateway = Gateway(await cluster.gateway(), cluster.family)
