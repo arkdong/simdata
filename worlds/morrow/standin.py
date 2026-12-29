@@ -49,7 +49,7 @@ def minutes(time: str) -> int:
 def answer(request: dict) -> dict:
     """What the participant that sent the request answers, as a block of the Messages API."""
     if "follows the cargo" in request["system"]:
-        code = LOOK if len(request["messages"]) > 1 else WATCH + LOOK
+        code = LOOK if len(request["messages"]) > 1 else WATCH
     elif "tools" in request:
         code = "order({side!r}, {shares}, {price}, {why!r})".format(**act(request))
     else:
