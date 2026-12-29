@@ -393,7 +393,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let worker = Endpoint::from_shared(format!("unix://{}", given("--worker=")?))?.connect_lazy();
     let gateway = Gateway {
         worker: HostedClient::new(worker),
-        model: reqwest::Client::new(),
+        model: reqwest::Client::builder().timeout(Duration::from_secs(600)).build()?,
         families: Arc::default(),
     };
     let families = Router::new()

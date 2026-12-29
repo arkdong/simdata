@@ -48,7 +48,8 @@ says, sell when fewer do. Hold between -600 and 600 shares.""",
 
 
 def main(who: str) -> None:
-    client = anthropic.Anthropic()
+    # The guest service asks until there is an answer, however long the model is busy.
+    client = anthropic.Anthropic(timeout=None, max_retries=0)
     fields = ACTIONS[who.split("-")[0]]
     schema = {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
     messages: list[dict] = []
