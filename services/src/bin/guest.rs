@@ -120,9 +120,9 @@ async fn model(State(door): State<Door>, uri: Uri, headers: HeaderMap, body: Str
     door.ask(who, path, kept, body).await
 }
 
-/// The world is over.
-async fn end(State(door): State<Door>) {
-    door.send("/end", &()).await;
+/// The world is over, or it says why it cannot go on.
+async fn end(State(door): State<Door>, Json(failed): Json<Option<String>>) {
+    door.send("/end", &failed).await;
 }
 
 #[tonic::async_trait]

@@ -291,13 +291,17 @@ async fn ask(
     Ok(Json(answer))
 }
 
-/// A world says that it is over.
+/// A world says that it is over, or why it could not go on.
 async fn end(
     State(gateway): State<Gateway>,
     ConnectInfo(address): ConnectInfo<SocketAddr>,
+    Json(failed): Json<Option<String>>,
 ) -> Result<Json<Answer>, Refused> {
     let (_, branch) = gateway.caller(address).await?;
-    branch.progress.send_modify(|progress| progress.ended = true);
+    branch.progress.send_modify(|progress| {
+        progress.ended = true;
+        progress.failed = failed;
+    });
     Ok(Json(Answer { status: 200, content_type: "text/plain".into(), body: String::new() }))
 }
 

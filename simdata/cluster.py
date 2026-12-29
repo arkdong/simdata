@@ -10,11 +10,15 @@ FAMILY = "simdata/family"
 BRANCH = "simdata/branch"
 
 # The world's files arrive as one file, written all at once, so that it is whole once it is there.
-# A world that is over stays up until its history has been read.
+# A world that breaks down says why. One that is over stays up until its history has been read.
 RUN = """
 until [ -e /world.tar ]; do sleep 0.05; done
 mkdir /world && tar -xf /world.tar -C /world && cd /world
-PYTHONHASHSEED=0 PYTHONPATH=/world/lib python3 main.py
+PYTHONHASHSEED=0 PYTHONPATH=/world/lib python3 main.py 2>/said || python3 -c '
+import json, urllib.request
+why = json.dumps("it broke down: " + open("/said").read()[-2000:]).encode()
+urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:4141/end", why, {"content-type": "application/json"}))
+'
 exec sleep infinity
 """
 
