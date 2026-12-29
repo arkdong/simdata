@@ -1,7 +1,9 @@
 "use strict";
 /* What both windows show of a world: its price as a chart, and one of its minutes in words. */
 
-/* The share's price over the market's minutes. A minute is as wide as its cell, and its price stands at its end. */
+/* The share's price over the market's minutes. A minute is as wide as its cell, and its price stands at its end. One line
+   is the history itself ("own"), one is what it is held against ("ref"), and between the two is colour: blue where the
+   history is above, orange where it is below. */
 class Prices {
   constructor(box, pick) {
     this.svg = box.appendChild(el("svg", { class: "prices", role: "img", "aria-label": "The share's price" }));
@@ -21,21 +23,25 @@ class Prices {
   point(step) {
     const lines = this.lines.filter(({ branch, as }) => as !== "other" && branch.price(step) !== undefined).reverse();
     this.hint.hidden = !lines.length;
-    this.hint.replaceChildren(el("b", {}, this.family.time(step)), ...lines.map(({ branch }) => el("div", {}, `${dollars(branch.price(step))} ${branch.name}`)));
+    this.hint.replaceChildren(
+      el("b", {}, this.family.time(step)),
+      ...lines.map(({ branch, as }) => el("div", {}, el("i", { class: as }), el("span", {}, dollars(branch.price(step))), branch.name)),
+    );
     this.hint.style.top = `${this.top}px`;
     const x = this.x(step + 1) + 10;
     this.hint.style.left = `${x + this.hint.offsetWidth < this.width ? x : this.x(step) - 10 - this.hint.offsetWidth}px`;
   }
 
-  /* Lines are given from the back to the front, each with a class that says how it looks. */
-  lay(family, width, height, lines) {
-    Object.assign(this, { family, width, height, lines });
+  /* Lines are given from the back to the front, each with a class that says how it looks. With ends, the two in front
+     carry their price at their end. Freezes are the steps at which a line is drawn down the chart. */
+  lay(family, width, height, lines, { ends = false, freezes = [] } = {}) {
+    Object.assign(this, { family, width, height, lines, ends });
     const all = lines.flatMap(({ branch }) => this.known(branch).map(([, price]) => price));
     const [low, high] = all.length ? [Math.min(...all), Math.max(...all)] : [4990, 5010];
     const every = [10, 20, 25, 50, 100, 200, 500, 1000].find((every) => (high - low) / every <= height / 45) ?? 2000;
     this.low = Math.floor((low - 4) / every) * every;
     this.high = Math.ceil((high + 4) / every) * every;
-    [this.left, this.right, this.top, this.bottom] = [44, width - 8, 18, height - 22];
+    [this.left, this.right, this.top, this.bottom] = [46, width - (ends ? 52 : 10), 14, height - 24];
     this.cell = (this.right - this.left) / family.until;
 
     const { svg } = this;
@@ -43,26 +49,39 @@ class Prices {
     svg.setAttribute("width", width);
     svg.setAttribute("height", height);
     svg.replaceChildren();
-    this.cursor = svg.appendChild(el("rect", { class: "cursor", y: this.top - 6, width: this.cell, height: this.bottom - this.top + 12 }));
+    this.cursor = svg.appendChild(el("rect", { class: "cursor", y: this.top - 6, width: this.cell, height: this.bottom - this.top + 6, rx: 3 }));
     for (let price = this.low; price <= this.high; price += every) {
       svg.append(
         el("path", { class: "grid", d: `M${this.left} ${this.y(price)}H${this.right}` }),
-        el("text", { class: "tick end", x: this.left - 6, y: this.y(price) + 4.5 }, dollars(price)),
+        el("text", { class: "tick end", x: this.left - 8, y: this.y(price) + 4 }, dollars(price)),
       );
     }
-    const apart = [1, 2, 5, 10, 15, 30].find((steps) => steps * this.cell >= 44) ?? 60;
+    const apart = [1, 2, 5, 10, 15, 30].find((steps) => steps * this.cell >= 46) ?? 60;
+    let ticks = "";
+    for (let step = 1; step <= family.until + 1; step++) ticks += `M${this.x(step).toFixed(1)} ${this.bottom}v3`;
+    svg.append(el("path", { class: "axis", d: `M${this.left} ${this.bottom}H${this.right}${ticks}` }));
     for (let step = 1; step <= family.until; step++) {
       const x = this.x(step);
-      svg.append(el("rect", { class: step % 2 ? "scale odd" : "scale", x, y: this.bottom, width: this.cell, height: 4 }));
-      if (step % apart === 1 % apart) svg.append(el("text", { class: "tick", x, y: height - 3 }, family.time(step)));
+      const frozen = freezes.includes(step);
+      const crowded = freezes.some((other) => other !== step && Math.abs(other - step) * this.cell < 46);
+      if (frozen) {
+        svg.append(el("path", { class: "at", d: `M${x} ${this.top - 6}V${this.bottom}` }), el("path", { class: "freeze", d: `M${x - 4.5} ${this.top - 12}h9l-4.5 7z` }));
+      }
+      if (frozen || (step % apart === 1 % apart && !crowded)) {
+        svg.append(el("text", { class: frozen ? "tick frozen" : "tick", x, y: height - 5 }, family.time(step)));
+      }
     }
-    this.paths = lines.map(({ branch, as }) => ({
+    const pale = lines.map(({ as }) => svg.appendChild(el("path", { class: `price later ${as}` })));
+    this.above = svg.appendChild(el("path", { class: "above" }));
+    this.below = svg.appendChild(el("path", { class: "below" }));
+    this.paths = lines.map(({ branch, as }, index) => ({
       branch,
-      later: svg.appendChild(el("path", { class: `price later ${as}` })),
+      as,
+      later: pale[index],
       path: svg.appendChild(el("path", { class: `price ${as}` })),
       dot: svg.appendChild(el("circle", { class: `dot ${as}`, r: 4.5 })),
+      end: ends && as !== "other" ? svg.appendChild(el("text", { class: `end ${as}` })) : undefined,
     }));
-    this.both = svg.appendChild(el("path", { class: "price both" }));
   }
 
   /* From step to price, as far as it is known. The price of minute 3 is drawn where minute 4 begins. */
@@ -76,32 +95,74 @@ class Prices {
     return points;
   }
 
-  /* Marks a minute, and inks the lines up to a moment. What comes after it stays pale. Where the two lines in front are
-     one, they are drawn as one. */
+  /* Marks a minute, and inks the lines up to a moment. What comes after it stays pale. */
   show(step, reach = Infinity) {
     this.cursor.setAttribute("x", this.x(step));
     this.cursor.setAttribute("visibility", step >= 1 ? "visible" : "hidden");
-    const drawn = (some) => (some.length ? `M${some.map(([at, price]) => `${this.x(at).toFixed(1)} ${this.y(price).toFixed(1)}`).join("L")}` : "");
-    const inked = this.paths.map(({ branch, later, path, dot }) => {
+    const place = ([at, price]) => `${this.x(at).toFixed(1)} ${this.y(price).toFixed(1)}`;
+    const drawn = (some) => (some.length ? `M${some.map(place).join("L")}` : "");
+    const inked = new Map();
+    for (const { branch, as, later, path, dot } of this.paths) {
       const points = this.known(branch);
       const lived = points.filter(([at]) => at <= reach);
+      const real = lived.at(-1); // the newest price that the line has reached
       const next = points[lived.length];
       if (next && lived.length && reach > lived.at(-1)[0]) {
         const [at, price] = lived.at(-1);
         lived.push([reach, price + (next[1] - price) * (reach - at)]);
       }
-      later.setAttribute("d", next ? drawn(points) : "");
-      path.setAttribute("d", drawn(lived));
+      later.setAttribute("d", next || as === "other" ? drawn(points) : "");
+      path.setAttribute("d", as === "other" ? "" : drawn(lived));
       dot.setAttribute("visibility", lived.length ? "visible" : "hidden");
       if (lived.length) {
         dot.setAttribute("cx", this.x(lived.at(-1)[0]));
         dot.setAttribute("cy", this.y(lived.at(-1)[1]));
       }
-      return lived;
-    });
-    const [one, two] = inked.slice(-2);
-    const same = two ? one.map(([at, price], index) => at === two[index]?.[0] && price === two[index][1]) : [];
-    this.both.setAttribute("d", one.slice(1).map((point, index) => (same[index] && same[index + 1] ? drawn([one[index], point]) : "")).join(""));
+      inked.set(as, Object.assign(lived, { real }));
+    }
+    this.between(inked.get("own") ?? [], inked.get("ref") ?? [], place);
+    if (this.ends) this.label(inked);
+  }
+
+  /* The colour between the history and what it is held against. Where the two cross, it changes. */
+  between(own, ref, place) {
+    const filled = { above: "", below: "" };
+    for (let index = 0; index + 1 < Math.min(own.length, ref.length); index++) {
+      const [a, b, c, d] = [own[index], own[index + 1], ref[index], ref[index + 1]];
+      if (a[0] !== c[0] || b[0] !== d[0]) break;
+      const [before, after] = [a[1] - c[1], b[1] - d[1]];
+      if (before * after >= 0) {
+        if (before || after) filled[before + after > 0 ? "above" : "below"] += `M${place(a)}L${place(b)}L${place(d)}L${place(c)}Z`;
+        continue;
+      }
+      const part = before / (before - after);
+      const cross = place([a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part]);
+      filled[before > 0 ? "above" : "below"] += `M${place(a)}L${cross}L${place(c)}Z`;
+      filled[after > 0 ? "above" : "below"] += `M${cross}L${place(b)}L${place(d)}Z`;
+    }
+    this.above.setAttribute("d", filled.above);
+    this.below.setAttribute("d", filled.below);
+  }
+
+  /* The prices of the minute at the ends of the two lines in front. They keep out of each other's way. */
+  label(inked) {
+    const ends = this.paths.filter(({ end }) => end).map((one) => {
+      const lived = inked.get(one.as);
+      const [last, price] = [lived.at(-1), lived.real?.[1]];
+      one.end.textContent = last ? dollars(price) : "";
+      return { ...one, last, price, y: last && this.y(last[1]) };
+    }).filter(({ last }) => last);
+    const [one, two] = ends;
+    if (two && Math.abs(one.y - two.y) < 15) {
+      const [middle, upper] = [(one.y + two.y) / 2, one.y < two.y ? one : two];
+      for (const end of ends) end.y = middle + (end === upper ? -7.5 : 7.5);
+      // One price is said once.
+      if (one.price === two.price) [one.end.textContent, two.y] = ["", middle];
+    }
+    for (const { end, last, y } of ends) {
+      end.setAttribute("x", this.x(last[0]) + 9);
+      end.setAttribute("y", y + 4.5);
+    }
   }
 
   x(step) {
@@ -140,15 +201,15 @@ function parts(family, branch, step) {
   ].filter((part) => part.action || part.told || part.lines.length);
 }
 
+/* Only what was done to an answer is said beside it. Where an answer came from is a note for the curious. */
 function shown(part) {
   if (part.lines) return part.name === "Market" ? market(part.lines) : part.lines.map(news);
   const { action, told, fills, made, published } = part;
-  const source = { model: "asked now", record: "on record", change: "answer replaced" }[told[0]?.source];
-  const tag = made || source;
+  const source = { model: "The model was asked now", record: "The answer was on record", change: "The answer was replaced" }[told[0]?.source];
   const cells = action?.notebook ?? told.flatMap(({ said }) => said.filter((block) => block.type === "tool_use").map(({ input }) => ({ code: input.code })));
   const { did, why } = published ? { did: "reports the story above" } : action ? deed(action) : promised(told);
   return [
-    el("p", { class: "did" }, did, tag && el("span", { class: made ? "tag made" : "tag" }, tag)),
+    el("p", { class: "did", title: source }, did, made && el("span", { class: "tag" }, made)),
     why && el("p", { class: "why" }, why),
     ...fills.map((fill) => el("p", { class: "fill" }, inWords(fill))),
     cells.length > 0 && notebook(cells, !action),
@@ -178,7 +239,7 @@ function notebook(cells, open) {
     "details",
     { open },
     el("summary", {}, cells.length === 1 ? "Notebook, one cell" : `Notebook, ${cells.length} cells`),
-    cells.map(({ code, shown }) => [el("pre", { class: "code" }, code.trim()), shown && el("pre", {}, shown.trim())]),
+    cells.map(({ code, shown }) => [el("pre", {}, code.trim()), shown && el("pre", { class: "out" }, shown.trim())]),
   );
 }
 
@@ -200,7 +261,7 @@ function market(lines) {
       el(
         "table",
         { class: "book" },
-        el("thead", {}, el("tr", {}, el("th", { colspan: 2 }, "wanted"), el("th", { colspan: 2 }, "offered"))),
+        el("thead", {}, el("tr", {}, el("th", { colspan: 2 }, "bid"), el("th", { colspan: 2 }, "ask"))),
         el("tbody", {}, Array.from({ length: depth }, (_, index) => el("tr", {}, side(book.buy[index], "buy"), side(book.sell[index], "sell").reverse()))),
       ),
   ].filter(Boolean);

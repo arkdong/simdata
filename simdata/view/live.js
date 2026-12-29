@@ -131,14 +131,17 @@ class Machines {
   /* Draws all the worlds that ran so far. The width of a second is set by what draws the moment. */
   lay(width, growth) {
     this.width = width;
-    const [tall, gap] = [15, 3];
+    const [top, tall, gap] = [20, 10, 3];
     const lanes = Math.max(growth.machines ?? 1, growth.lanes.length);
-    this.height = lanes * (tall + gap);
+    this.top = top;
+    this.height = top + lanes * (tall + gap);
     this.svg.setAttribute("width", width);
     this.svg.setAttribute("height", this.height + 20);
     this.open = [];
+    // The worlds that are run once more begin together, after the last history is done.
+    this.reruns = Math.min(...growth.lanes.flat().filter(({ world }) => world.branch).map(({ from }) => from));
     const bars = growth.lanes.flatMap((lane, index) => lane.flatMap((run) => {
-      const y = index * (tall + gap);
+      const y = top + index * (tall + gap);
       const { world, from, ready, to, freezes = [] } = run;
       const kind = world.branch ? "again" : world.parent ? "copy" : "first";
       const until = (end) => Math.max(0, (end ?? this.end ?? from) - from);
@@ -154,7 +157,7 @@ class Machines {
     }));
     this.bars = el("g", {}, bars);
     this.axis = el("g", {});
-    this.later = el("rect", { class: "later", y: 0, height: this.height });
+    this.later = el("rect", { class: "later", y: top, height: this.height - top });
     this.hand = el("path", { class: "hand" });
     this.svg.replaceChildren(this.bars, this.later, this.axis, this.hand);
     this.end = undefined;
@@ -168,12 +171,18 @@ class Machines {
       this.bars.setAttribute("transform", `translate(1 0) scale(${this.wide} 1)`);
       const every = [5, 10, 15, 30, 60, 120, 300, 600].find((every) => every * this.wide >= 60) ?? 1800;
       const ticks = Array.from({ length: Math.floor(end / every) + 1 }, (_, index) => index * every);
-      this.axis.replaceChildren(...ticks.filter((at) => at * this.wide < this.width - 34).map((at) => el("text", { class: at ? "tick" : "tick start", x: 1 + at * this.wide, y: this.height + 15 }, clockTime(at))));
+      const again = 1 + this.reruns * this.wide;
+      const late = again > this.width - 170;
+      this.axis.replaceChildren(...[
+        ...ticks.filter((at) => at * this.wide < this.width - 34).map((at) => el("text", { class: at ? "tick" : "tick start", x: 1 + at * this.wide, y: this.height + 15 }, clockTime(at))),
+        (again > 130 || this.reruns > end) && el("text", { class: "phase", x: 1, y: 12 }, "Grown by copying"),
+        this.reruns <= end && el("text", { class: "phase", x: late ? this.width - 1 : again, y: 12, "text-anchor": late ? "end" : "start" }, "Run again from the beginning"),
+      ].filter(Boolean));
     }
     const x = 1 + clock * this.wide;
     this.later.setAttribute("x", x);
     this.later.setAttribute("width", Math.max(0, this.width - x));
-    this.hand.setAttribute("d", `M${x} 0V${this.height + 4}`);
+    this.hand.setAttribute("d", `M${x} ${this.top - 3}V${this.height + 3}`);
     for (const { bar, from } of this.open) bar.setAttribute("width", Math.max(0, clock - from));
   }
 }
@@ -243,6 +252,9 @@ function lay() {
   const { family } = page.growth;
   if (!family) return;
   const wide = innerWidth > 1000;
+  // Only rows of colour need a key: a line shows by itself whether it is above its parent or below.
+  $("key").hidden = family.rows.length <= MOST_ROWS;
+  $("machines").hidden = false;
   const taken = $("machines").offsetHeight + $("key").offsetHeight + $("tree").getBoundingClientRect().top + scrollY;
   tree.lay(family, $("tree").clientWidth, wide ? Math.max(300, innerHeight - taken) : 520);
   for (const branch of family.branches.values()) branch.stale = true;
@@ -312,7 +324,10 @@ function move(passed) {
   }
   machines.show(page.clock, over() ? last().at : Math.max(30, page.clock * 1.02));
   const silent = over() ? 0 : page.clock - last().at;
-  $("clock").textContent = clockTime(page.clock) + (over() ? ` of ${clockTime(last().at)}` : silent > 60 ? `, and no news for ${clockTime(silent)}` : "");
+  const rest = over() ? ` / ${clockTime(last().at)}` : silent > 60 ? ` · no news for ${clockTime(silent)}` : "";
+  const time = clockTime(page.clock);
+  if (time + rest !== page.time) $("clock").replaceChildren(time, el("span", {}, rest));
+  page.time = time + rest;
 }
 
 /* Whether a world waits for its machine to be frozen: nobody in it gets an answer before that. */
@@ -325,39 +340,40 @@ function who(family, branch) {
   return family.people.length ? family.people : [...new Set(branch.minute(branch.now)?.told.map(({ who }) => who))].sort();
 }
 
-/* The words and figures at the top. */
+/* The line at the top: the family, how far it is, and what was measured and checked so far. */
 function say() {
   const { growth } = page;
   growth.compare();
   const { family, histories, unchanged, reruns, report, stopped } = growth;
   const done = histories.filter(({ state }) => state === "over").length;
-  const all = `${histories.length} histories`;
-  $("phase").textContent = stopped
-    ? `It stopped: ${stopped}`
-    : report
-      ? `${all} grew from one running market`
-      : done < histories.length
-        ? `${done} of ${all} ${done === 1 ? "is" : "are"} done`
-        : reruns.length
-          ? `All ${all} are done, and run again to check them`
-          : `All ${all} are done`;
+  const state = stopped ? ["bad", `Stopped: ${stopped}`] : report ? ["", ""] : done < histories.length ? ["busy", "Growing"] : ["busy", "Checking"];
   const models = [...growth.models].map((model) => (model === "stand-in" ? "the stand-in" : model)).join(" and ");
-  const day = new Date(growth.began).toLocaleString([], { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-  $("about").textContent = `${family.name}, ${over() ? "grown" : "growing since"} ${day}${models && `, played by ${models}`}`;
+  const day = new Date(growth.began).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
   const took = (all) => (all.length ? seconds(median(all)) : "–");
-  const held = (checks, total = checks.length) => `${checks.filter(Boolean).length} of ${total}`;
+  const held = (checks, total = checks.length) => {
+    const good = checks.filter(Boolean).length;
+    return [`${good} / ${total}`, checks.includes(false) ? "broken" : total && good === total ? "ok" : ""];
+  };
+  const [caused, of] = report?.proofs["nothing differs before a change, or without one"]?.split(" of ") ?? [];
   const figures = [
-    [took(growth.freezing), "to freeze a machine"],
-    [took(growth.copying), "to copy it"],
-    [growth.given ? `${count(growth.asked)} of ${count(growth.given)}` : "–", "answers asked of the model"],
-    [held(unchanged), "unchanged copies the same", unchanged.includes(false)],
-    [held(reruns, growth.planned ?? family.branches.size), "the same from the beginning", reruns.includes(false)],
-    [report?.proofs["nothing differs before a change, or without one"] ?? "–", "differ only by the change"],
+    ["Histories", `${done} / ${histories.length}`],
+    ["Freeze", took(growth.freezing), "", "group"],
+    ["Copy", took(growth.copying)],
+    ["Answers from the model", growth.given ? `${count(growth.asked)} / ${count(growth.given)}` : "–", "", "group"],
+    ["Unchanged copies identical", ...held(unchanged), "group"],
+    ["Reruns identical", ...held(reruns, growth.planned ?? family.branches.size)],
+    ["Differ only by the change", caused ? `${caused} / ${of}` : "–", caused ? (caused === of ? "ok" : "broken") : ""],
   ];
-  $("figures").replaceChildren(
-    ...figures.map(([figure, what, broken]) => el("div", {}, el("dt", {}, what), el("dd", { class: broken && "broken" }, figure))),
-  );
+  const said = JSON.stringify([family.name, state, models, day, figures]);
+  if (said !== page.said) {
+    page.said = said;
+    $("name").textContent = family.name;
+    $("state").className = `state ${state[0]}`;
+    $("state").textContent = state[1];
+    $("about").textContent = [models, day].filter(Boolean).join(" · ");
+    $("figures").replaceChildren(...figures.map(([what, figure, how, group]) => el("div", { class: group }, el("dt", {}, what), el("dd", { class: how }, figure))));
+  }
   if (page.chosen.follow) follow(family);
   mark();
 }
@@ -389,8 +405,8 @@ function mark() {
   $("replay").hidden = last().kind !== "report";
   const pair = branch.parent && !branch.unchanged ? { one: branch.name, two: branch.parent.name } : {};
   $("replay").href = `replay.html?${new URLSearchParams({ family: page.path, ...pair })}`;
-  $("replay").textContent = pair.one ? `Replay ${branch.short} beside ${branch.parent.short}` : "Open the replay";
-  const what = JSON.stringify([page.growth.began, branch.name, step, branch.state, branch.now, branch.parent?.now, branch.minute(step), branch.again?.state, branch.held, branch.points?.size]);
+  $("replay").title = pair.one ? `Replay ${branch.short} beside ${branch.parent.short}` : "";
+  const what = JSON.stringify([page.growth.began, branch.name, step, branch.state, branch.now, branch.parent?.now, branch.minute(step), branch.again?.state, branch.held, branch.points?.size, page.chosen.step == null, branch.run?.to]);
   if (what === page.shown) return;
   page.shown = what;
   detail($("detail"), family, branch, step);
@@ -402,20 +418,22 @@ function detail(box, family, branch, step) {
   const prices = el("div", { class: "small" });
   const to = (step) => () => choose(branch, step);
   const all = parts(family, branch, step);
+  const { state, price, apart } = standing(family, branch);
 
   box.replaceChildren(...[
-    el("div", { class: "trail" }, branch.line.map((one) => el("button", { type: "button", "aria-current": one === branch, onclick: () => choose(one, null) }, one.short))),
-    el("h2", {}, standing(family, branch)),
-    el("p", { class: "why" }, making(branch)),
-    el("div", { class: "change" }, branch.change && el("h3", {}, `Changed at ${family.time(branch.step)}`), changeInWords(family, branch.change).map((words) => el("p", {}, words))),
+    branch.parent && el("nav", { class: "trail", "aria-label": "Copied from" }, branch.line.slice(0, -1).map((one) => el("button", { type: "button", onclick: () => choose(one, null) }, one.short))),
+    el("div", { class: "quote" }, el("h2", {}, branch.short), price !== undefined && el("b", {}, dollars(price))),
+    el("p", { class: "standing" }, state, apart),
+    branch.change && el("div", { class: "change" }, changeInWords(family, branch.change).map((words, index) => el("p", {}, !index && el("b", {}, family.time(branch.step)), words))),
+    making(branch),
     prices,
     el(
       "div",
       { class: "stepper" },
-      el("button", { type: "button", "aria-label": "The minute before", disabled: step <= 1, onclick: to(step - 1) }, "‹"),
+      el("button", { type: "button", class: "icon", "aria-label": "The minute before", disabled: step <= 1, onclick: to(step - 1) }, "‹"),
       el("h3", {}, family.time(step)),
-      el("button", { type: "button", "aria-label": "The next minute", disabled: step >= family.until, onclick: to(step + 1) }, "›"),
-      page.chosen.step == null ? el("span", {}, "newest minute") : el("button", { type: "button", class: "text", onclick: to(null) }, "Go to the newest"),
+      el("button", { type: "button", class: "icon", "aria-label": "The next minute", disabled: step >= family.until, onclick: to(step + 1) }, "›"),
+      el("button", { type: "button", class: "latest", "aria-pressed": page.chosen.step == null, onclick: to(null) }, "Latest"),
     ),
     copies(branch, step),
     ...(lived && all.length
@@ -427,32 +445,40 @@ function detail(box, family, branch, step) {
   }
 
   const chart = new Prices(prices, (step) => choose(branch, step));
-  chart.lay(family, prices.clientWidth, 136, [...(branch.parent ? [{ branch: branch.parent, as: "parent" }] : []), { branch, as: "own" }]);
+  chart.lay(family, prices.clientWidth, 132, [...(branch.parent ? [{ branch: branch.parent, as: "ref" }] : []), { branch, as: "own" }]);
   chart.show(step);
-  if (branch.parent) prices.append(el("p", { class: "legend" }, el("i", { class: "own" }), branch.short, el("i", { class: "parent" }), `${branch.parent.short}, its parent`));
 }
 
+/* Where a history stands: what it does now, its newest price, and how far that is from its parent's. */
 function standing(family, branch) {
   const { state, now, parent, again } = branch;
-  if (state === "planned") return parent ? `Waits to be copied from ${parent.name}` : "Waits for its machine";
-  if (state === "starting") return parent ? `Is being copied from ${parent.name}` : "Its machine is starting";
-  if (state === "alive") return `${isHeld(family, branch) ? "Stands still" : "Lives"} at ${family.time(now)}`;
-  const close = `Closed at ${dollars(branch.price(family.until))}`;
-  if (again && again.state !== "over") return `${close}, and runs again from the beginning`;
-  if (!parent || branch.apart(family.until) === undefined) return close;
-  const apart = branch.apart(family.until);
-  return `${close}, ${apart ? `${dollars(Math.abs(apart))} ${apart > 0 ? "above" : "below"}` : "the same as"} ${parent.name}`;
+  const words = (how, text) => el("span", { class: how }, text);
+  if (state === "planned") return { state: words("", parent ? `Waits to be copied from ${parent.short}` : "Waits for its machine") };
+  if (state === "starting") return { state: words("busy still", parent ? `Being copied from ${parent.short}` : "Its machine is starting") };
+  const newest = state === "over" ? family.until : now;
+  const at = branch.price(newest) === undefined ? newest - 1 : newest;
+  const gap = parent ? branch.apart(at) : undefined;
+  const apart = gap === undefined ? undefined : el("span", {}, gap ? `${signed(gap)} to ${parent.short}` : `same as ${parent.short}`);
+  if (state === "alive") {
+    const held = isHeld(family, branch);
+    return { state: words(held ? "busy still" : "busy", `${held ? "Freezing" : "Live"} at ${family.time(now)}`), price: branch.price(at), apart };
+  }
+  return { state: words("", again && again.state !== "over" ? "Closed, and runs again" : "Closed"), price: branch.price(at), apart };
 }
 
 /* How a world came to be, and what it was held against. */
-function making({ parent, unchanged, run, again, held }) {
-  if (!run?.ready) return "";
-  const lived = run.to ? `, and its machine ran for ${seconds(run.to - run.ready)} more` : "";
-  const words = [`${parent ? "Copied" : "Started"} in ${seconds(run.ready - run.from)}${lived}.`];
-  if (held === false) words.push("It is not the same as it has to be.");
-  else if (held && unchanged) words.push(`Every question, answer and byte is the same as in ${parent.name}.`);
-  if (held && again?.sum) words.push(`Run once more from the beginning, in ${seconds(again.run.to - again.run.from)}, it came out the same.`);
-  return words.join(" ");
+function making(branch) {
+  const { parent, unchanged, run, again } = branch;
+  if (!run?.ready) return null;
+  const same = (one, other) => (one.sum && other.sum ? one.sum === other.sum : undefined);
+  const said = (held) => [held ? "identical" : "differs", held ? "ok" : "broken"];
+  const facts = [
+    [parent ? "Copied in" : "Started in", seconds(run.ready - run.from)],
+    run.to && ["Ran for", seconds(run.to - run.ready)],
+    unchanged && same(branch, parent) !== undefined && [`Against ${parent.short}`, ...said(same(branch, parent))],
+    again?.sum && branch.sum && [`Run again in ${seconds(again.run.to - again.run.from)}`, ...said(same(again, branch))],
+  ].filter(Boolean);
+  return el("dl", { class: "facts" }, facts.map(([what, figure, how]) => el("div", {}, el("dt", {}, what), el("dd", { class: how }, figure))));
 }
 
 /* If the world is frozen in this minute: how long it took, and what became of its copies. */
@@ -461,15 +487,29 @@ function copies(branch, step) {
   const point = branch.points?.get(step);
   if (!all.length) return null;
   return el("div", { class: "copies" },
-    el("p", {}, point ? `Frozen in ${seconds(point.seconds)} while everybody waited, and copied as` : "Will be frozen here, and copied as"),
+    el("p", { class: point ? "" : "planned" }, point ? `Frozen in ${seconds(point.seconds)}` : "Freezes here"),
     all.map((copy) => el("button", { type: "button", onclick: () => choose(copy, null) }, copy.short)));
 }
 
 function controls() {
   const done = over();
-  $("play").textContent = done ? (page.playing ? "Pause" : "Play how it grew") : page.chosen.follow ? "Live" : "Follow the run";
-  $("play").disabled = !done && !!page.chosen.follow;
-  $("speed").parentElement.hidden = !done;
+  const shows = [done, page.playing, !!page.chosen.follow].join();
+  if (shows === page.controls) return;
+  page.controls = shows;
+  const button = $("play");
+  if (done) {
+    const what = page.playing ? "Pause" : "Play how it grew";
+    button.replaceChildren(sign(page.playing ? "pause" : "play"));
+    button.setAttribute("aria-label", what);
+    button.title = what;
+  } else {
+    button.textContent = page.chosen.follow ? "Following the run" : "Follow the run";
+    button.removeAttribute("aria-label");
+    button.title = "";
+  }
+  button.className = done ? "icon primary" : "";
+  button.disabled = !done && !!page.chosen.follow;
+  $("speed").hidden = !done;
 }
 
 $("play").addEventListener("click", () => {
@@ -496,8 +536,8 @@ async function open() {
   const asked = decodeURIComponent(location.hash.slice(1));
   const here = all.find(({ path }) => path === asked) ?? all[0];
   $("families").replaceChildren(...all.map(({ path }) => el("option", { value: path, selected: path === here.path }, path || "this one")));
-  $("families").parentElement.hidden = all.length < 2;
-  Object.assign(page, { events: [], taken: 0, growth: new Growth(), clock: 0, live: true, playing: false, whole: undefined, lead: undefined });
+  $("families").hidden = all.length < 2;
+  Object.assign(page, { events: [], taken: 0, growth: new Growth(), clock: 0, live: true, playing: false, whole: undefined, lead: undefined, said: undefined, controls: undefined });
   Object.assign(page, { path: here.path, silent: here.silent });
   page.chosen = { follow: true };
   read(new Tail((here.path && here.path + "/") + "events.jsonl"), here.path);

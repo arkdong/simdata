@@ -169,6 +169,10 @@ function el(tag, attributes = {}, ...inside) {
   return node;
 }
 
+/* What stands on a button that plays or stops. */
+const SIGNS = { play: "M3.5 1.5v11l9-5.5z", pause: "M3 2h3v10H3zM8 2h3v10H8z" };
+const sign = (name) => el("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" }, el("path", { d: SIGNS[name] }));
+
 const dollars = (cents) => (cents / 100).toFixed(2);
 const signed = (cents) => (cents > 0 ? "+" : cents < 0 ? "−" : "±") + dollars(Math.abs(cents));
 const several = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : `${names[0]}`);
@@ -186,7 +190,7 @@ const CHANGES = {
 };
 
 function changeInWords(family, change) {
-  if (!change) return ["All others are copied from this world, or from its copies."];
+  if (!change) return [];
   const facts = new Map(); // what is the same for many things is said once
   const walk = (value, path) => {
     if (isPlain(value)) return Object.entries(value).forEach(([name, inner]) => walk(inner, [...path, name]));
@@ -205,7 +209,7 @@ function changeInWords(family, change) {
     const { did, why = "" } = deed(answer);
     words.push(`Another answer for ${who}: “${did}${/[.!?]$/.test(did) || !why ? "" : "."}${why && ` ${why}`}”`);
   }
-  return words.length ? words : ["Nothing. It has to go on exactly like the world it was copied from."];
+  return words.length ? words : ["Nothing is changed: it has to go on exactly like its parent."];
 }
 
 /* What a line of a world's files says. A kind that is not here is shown as it stands. */
