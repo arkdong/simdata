@@ -251,7 +251,7 @@ function results(report) {
   $("report").replaceChildren(
     el("div", {}, el("h2", {}, "What was checked"),
       el("dl", { class: "proofs" }, Object.entries(report.proofs).map(([what, held]) => el("div", {}, el("dt", {}, sentence(what)), el("dd", {}, held))),
-        el("div", {}, el("dt", {}, "Answers that a model was asked for. The others were on record, because another history had asked the same."), el("dd", {}, `${report.answers["asked for"]} of ${report.answers.given}`)))),
+        el("div", {}, el("dt", {}, `Answers that a model was asked for. ${report.answers["asked for"] ? "The others were on record, because another history had asked the same." : "All were on record from an earlier run."}`), el("dd", {}, `${report.answers["asked for"]} of ${report.answers.given}`)))),
     el("div", {}, el("h2", {}, "How long it took"),
       el("div", { class: "times" },
         times.map(({ what, median, all }) => [

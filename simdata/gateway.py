@@ -6,6 +6,11 @@ from collections.abc import AsyncIterator
 import httpx2
 
 
+def question(asked: dict) -> tuple:
+    """What a model is asked only once. After that, the same question at the same place has its answer on record."""
+    return tuple(asked[part] for part in ("step", "who", "n", "draw", "question"))
+
+
 class Gateway:
     """One family at the gateway."""
 

@@ -13,7 +13,7 @@ import virtax
 
 from .cluster import Cluster
 from .family import ROOT, Change, Family, Freeze
-from .gateway import Gateway
+from .gateway import Gateway, question
 from .journal import Journal
 
 FILES = ["feed.jsonl", "truth.jsonl"]
@@ -114,11 +114,11 @@ class Grower:
         with self.times.of(f"{len(chosen)} worlds from the beginning"):
             return await asyncio.gather(*[self._again(history) for history in chosen])
 
-    def answers(self) -> dict[str, int]:
-        """How many answers the participants were given while the family grew, and how many of them a model had to give."""
+    def answers(self, record: list[dict]) -> dict[str, int]:
+        """How many answers the participants were given while the family grew, and for how many a model was asked."""
         given = [asked for one in self.histories.values() for asked in one.asked[one.past :] if asked["from"] == "model"]
-        different = {tuple(asked[part] for part in ("step", "who", "n", "draw", "question")) for asked in given}
-        return {"given": len(given), "asked for": len(different)}
+        asked_for = {question(asked) for asked in given} - {question(asked) for asked in record}
+        return {"given": len(given), "asked for": len(asked_for)}
 
     async def _live(self, history: History, freezes: list[Freeze], frozen: Frozen | None = None) -> None:
         """One world in a machine of its own until it is over, and all that come of it."""

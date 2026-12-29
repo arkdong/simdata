@@ -78,7 +78,7 @@ const HAPPENS = {
     branch.own(step).told.push(told);
     growth.given += told.source !== "change";
     growth.asked += told.source === "model";
-    if (told.source === "model") growth.models.add(told.model);
+    if (told.source !== "change") growth.models.add(told.model);
   },
   frozen(growth, { at, step, seconds }, branch) {
     (branch.points ??= new Map()).set(step, { seconds });

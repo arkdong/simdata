@@ -66,7 +66,7 @@ async def grow(args: argparse.Namespace) -> None:
         freezes = [{"step": freeze.step, "changes": [change.described() for change in freeze.changes]} for freeze in family.freezes]
         began = datetime.now(UTC).isoformat(timespec="seconds")
         journal.write("family", name=family.name, began=began, freezes=freezes, machines=args.at_once, reruns=args.reruns)
-        async with opened(family.name, world, upstream, record) as (cluster, gateway), journal.following(gateway):
+        async with opened(family.name, world, upstream, record) as (cluster, gateway), journal.following(gateway, record):
             grower = Grower(cluster, gateway, family, args.at_once, journal)
             await grower.grow()
             made_of = {"world": world.sha256, "image": world.image, "virtax": version("virtax")}
@@ -78,7 +78,7 @@ async def grow(args: argparse.Namespace) -> None:
         proofs = prove(grower.histories, again)
         report = {
             "proofs": {what: f"{sum(held)} of {len(held)}" for what, held in proofs.items()},
-            "answers": grower.answers(),
+            "answers": grower.answers(record),
             "seconds": {what: {"median": statistics.median(taken), "all": taken} for what, taken in grower.times.taken.items()},
             "at once": args.at_once,
         }

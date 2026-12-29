@@ -19,7 +19,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from .gateway import Gateway
+from .gateway import Gateway, question
 
 
 class Journal:
@@ -51,16 +51,15 @@ class Journal:
         self.write("ends", branch=branch, sum=sum, since=since)
 
     @asynccontextmanager
-    async def following(self, gateway: Gateway) -> AsyncIterator[None]:
+    async def following(self, gateway: Gateway, record: list[dict]) -> AsyncIterator[None]:
         """Writes down meanwhile what everyone in the family is told."""
-        task = asyncio.create_task(self._follow(gateway))
+        task = asyncio.create_task(self._follow(gateway, {hash(question(asked)) for asked in record}))
         try:
             yield
         finally:
             task.cancel()
 
-    async def _follow(self, gateway: Gateway) -> None:
-        known = set()
+    async def _follow(self, gateway: Gateway, known: set[int]) -> None:
         async for asked in gateway.watch():
             place = {part: asked[part] for part in ("branch", "step")}
             answer = json.loads(asked["answer"]["body"])
@@ -69,9 +68,9 @@ class Journal:
             if asked["who"] == "world":
                 self.write("minute", **place, change=answer, world={} if again else json.loads(asked["question"]))
             elif not again:
-                question = (asked["step"], asked["who"], asked["n"], asked["draw"], hash(asked["question"]))
+                this = hash(question(asked))
                 # The first branch that asks something has the model asked, and the others are told the same.
-                source = "record" if asked["from"] == "model" and question in known else asked["from"]
-                known.add(question)
+                source = "record" if asked["from"] == "model" and this in known else asked["from"]
+                known.add(this)
                 said = [block for block in answer["content"] if block["type"] in ("text", "tool_use")]
                 self.write("told", **place, who=asked["who"], n=asked["n"], source=source, model=answer["model"], said=said)
