@@ -74,7 +74,8 @@ class World:
         self.accounts = {who: {"cash": 0, "shares": 0} for who in [*TRADERS, "maker", "public"]}
         self.told: dict[str, list[dict]] = {who: [] for who in PARTICIPANTS}
         self.past = hashlib.sha256()
-        OUT.mkdir()
+        # A notebook runs any Python, and what is true is not for a trader's eyes.
+        OUT.mkdir(mode=0o700)
         self.files = {name: (OUT / name).open("w", buffering=1) for name in ("feed.jsonl", "truth.jsonl")}
 
     def write(self, name: str, kind: str, **what: object) -> dict:
@@ -163,6 +164,7 @@ class World:
                 stdout=subprocess.PIPE,
                 text=True,
                 bufsize=1,
+                user="nobody",
                 env=os.environ | {"ANTHROPIC_BASE_URL": DOOR, "ANTHROPIC_API_KEY": who},
             )
             for who in PARTICIPANTS

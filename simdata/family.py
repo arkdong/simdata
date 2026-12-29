@@ -46,7 +46,7 @@ class Change:
     def told(self) -> list[dict]:
         """The change as the gateway takes it."""
         world = [("world", {"answer": messages.plain(self.world)})] if self.world else []
-        answers = [(who, {"answer": messages.answer(json.dumps(said))}) for who, said in self.answers.items()]
+        answers = [(who, {"answer": messages.answer(messages.text(json.dumps(said)))}) for who, said in self.answers.items()]
         fresh = [(who, {"draw": draw}) for who, draw in self.fresh.items()]
         return [{"step": self.step, "who": who, **told} for who, told in [*world, *answers, *fresh]]
 

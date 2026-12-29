@@ -25,14 +25,18 @@ def reached(history: History, parent: History) -> dict[str, int]:
 def caused(history: History, parent: History) -> bool:
     """The history differs from its parent only where its change was made or can have reached."""
     change = history.changes[-1]
-    told = {(told["step"], told["who"]) for told in change.told()}
-    answers = {(place(asked), asked["question"]): asked["answer"] for asked in parent.asked}
-    otherwise = {
-        (asked["step"], asked["who"])
-        for asked in history.asked
-        if answers.get((place(asked), asked["question"]), asked["answer"]) != asked["answer"]
-    }
-    return otherwise <= told and all(step > change.step for step in reached(history, parent).values())
+    told = {(told["step"], told["who"], 0) for told in change.told()}
+    before = {place(asked): asked for asked in parent.asked}
+
+    def fine(asked: dict) -> bool:
+        step, who, n = place(asked)
+        was = before.get((step, who, n))
+        if was and was["question"] == asked["question"]:
+            return was["answer"] == asked["answer"] or (step, who, n) in told
+        # Who is told something else may ask something else next, within the same step.
+        return step > change.step or (n > 0 and (step, who, 0) in told)
+
+    return all(fine(asked) for asked in history.asked)
 
 
 def prove(histories: dict[str, History], again: list[History]) -> dict[str, list[bool]]:

@@ -18,7 +18,7 @@ def serve(world: Path) -> str:
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:
             request = json.loads(self.rfile.read(int(self.headers["content-length"])))
-            said = messages.answer(json.dumps(standin.answer(request)), "stand-in")
+            said = messages.answer(standin.answer(request), "stand-in")
             self.send_response(said["status"])
             self.send_header("content-type", said["content_type"])
             self.end_headers()

@@ -24,7 +24,7 @@ async def check(cluster: Cluster, gateway: Gateway) -> None:
         last = now
 
     def told(step: int, text: str) -> dict:
-        return {"step": step, "who": "toy", "answer": messages.answer(text)}
+        return {"step": step, "who": "toy", "answer": messages.answer(messages.text(text))}
 
     async def knows(branch: str, step: int) -> dict:
         """What the program in the branch holds in its memory when it asks at the step."""
