@@ -172,7 +172,7 @@ A copy does not pay for the shared minutes again either. In the small family the
 
 A point takes about 300 MiB of the server's storage until its last copy has started. That is why the youngest are used up first: a look every five seconds found at most 17 of the large family's 178 points at once, and at most 5.3 GiB in the pool. Used up in the order in which they were made, they took all that a pool of 16 GiB gives away within a minute, and nothing could go on.
 
-One thing does not go on for ever yet. The gateway and the controller keep in memory what every world was asked, until the family is done: 6 to 8 MiB for each world that is run again. That was no trouble with 370 of them. A few thousand would not fit on this machine.
+One thing does not go on for ever yet. The gateway and the controller keep in memory what every world was asked, until the family is done: 3.7 MiB for each world that is run again. That was no trouble with 370 of them. Several thousand would not fit on this machine.
 
 ## What it does not say
 
