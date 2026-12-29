@@ -10,12 +10,10 @@ FAMILY = "simdata/family"
 BRANCH = "simdata/branch"
 
 # The world's files arrive as one file, written all at once, so that it is whole once it is there.
-# Its packages are compiled here once, and not again by every program that loads them.
 # A world that breaks down says why. One that is over stays up until its history has been read.
 RUN = """
 until [ -e /world.tar ]; do sleep 0.05; done
 mkdir /world && tar -xf /world.tar -C /world && cd /world
-[ ! -e lib ] || python3 -m compileall -q lib
 PYTHONHASHSEED=0 PYTHONPATH=/world/lib python3 main.py 2>/said || python3 -c '
 import json, urllib.request
 why = json.dumps("it broke down: " + open("/said").read()[-2000:]).encode()
