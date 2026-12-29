@@ -186,7 +186,7 @@ const CHANGES = {
 };
 
 function changeInWords(family, change) {
-  if (!change) return ["All others were copied from this world, or from its copies."];
+  if (!change) return ["All others are copied from this world, or from its copies."];
   const facts = new Map(); // what is the same for many things is said once
   const walk = (value, path) => {
     if (isPlain(value)) return Object.entries(value).forEach(([name, inner]) => walk(inner, [...path, name]));

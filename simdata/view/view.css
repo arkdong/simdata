@@ -133,6 +133,7 @@ svg .apart { fill: var(--soft); font-weight: 400; }
 .key .down { background: var(--below); }
 .transport .key { padding: 0; margin-left: auto; }
 .transport .key i { border-radius: 0; width: 18px; }
+.key .starting { background: var(--level); }
 .key .copying { background: color-mix(in oklab, var(--mark) 55%, var(--sea)); }
 .key .living { background: var(--ink); }
 .key .rerun { background: color-mix(in oklab, var(--ink) 45%, var(--sea)); }

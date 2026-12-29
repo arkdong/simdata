@@ -231,7 +231,8 @@ function take(jump) {
   for (const branch of events.map(({ branch }) => family.branches.get(branch)).filter(Boolean)) {
     for (const one of [branch, ...branch.copies]) one.stale = true;
   }
-  page.lanes ||= jump || events.some(({ kind }) => kind !== "told" && kind !== "minute");
+  // The bars change with all that happens to a machine. One that boots is ready with its first minute.
+  page.lanes ||= jump || events.some(({ kind, step }) => kind !== "told" && (kind !== "minute" || step === 1));
   say();
 }
 
@@ -510,7 +511,7 @@ async function read(tail, path) {
   page.events.push(...events);
   if (events.length) {
     // The run's clock is at least as far as its newest event. The page stays a little behind, so that nothing comes in jerks.
-    const behind = first ? -(page.silent ?? 0) : 0.6;
+    const behind = 0.6 - (first ? (page.silent ?? 0) : 0);
     page.lead = Math.max(page.lead ?? -Infinity, last().at - behind - performance.now() / 1000);
     if (first || over()) controls();
     if (first) {
