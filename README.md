@@ -4,6 +4,10 @@
 
 It is built on [Virtax](https://virtax.dev). The market is six live programs in one machine: an exchange and five AI agents, each waiting for a model to answer. SimData captures that machine and starts it again as many machines, which all carry on from the same instant.
 
+
+https://github.com/user-attachments/assets/cfd314af-46fb-425f-99c5-aad12505fa45
+
+
 [![The film: one morning forked three ways](docs/video.png)](docs/video.mp4)
 
 [Watch the film](docs/video.mp4) (2:11), or read [what it says](docs/video.md).
