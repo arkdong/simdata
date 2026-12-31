@@ -115,7 +115,7 @@ This grows the small family again from its recorded answers, in three minutes an
 | [`worlds/`](worlds) | [`morrow/`](worlds/morrow) is the market. [`toy/`](worlds/toy/main.py) is the smallest world, in 36 lines |
 | [`families/`](families) | Two recorded families, and the scripts that check, compare and draw them |
 | [`server/`](server) | Builds the services, and installs Virtax with them |
-| [`demo/`](demo) | The [online demo](https://arkdong.github.io/simdata/): `demo/build.sh site` makes the folder that the branch `gh-pages` holds |
+| [`demo/`](demo) | The [online demo](https://arkdong.github.io/simdata/): the large family grows again on the page, and its 192 histories can be steered and opened. `demo/build.sh site` makes the folder that the branch `gh-pages` holds |
 | [`docs/`](docs) | [How it works](docs/how-it-works.md), [measurements](docs/measurements.md), [families and file formats](docs/families.md) |
 
 ## Limits
