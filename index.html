@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SimData: freeze a market, fork it, change one thing</title>
+<title>SimData: one market morning, forked into 192</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fork a running market of AI agents yourself, and see what one change does.">
+<meta name="description" content="A running market of AI agents, frozen six times on Virtax and forked into 192 histories. Steer them, and open any of them.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M6 4v5q0 3 3 3h6' stroke='%23b1106f' stroke-width='2.5' fill='none'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="view/view.css">
@@ -13,45 +13,30 @@
 <body class="demo">
 <header class="top">
   <h1>SimData</h1>
+  <dl id="figures"></dl>
   <nav>
-    <a class="button" href="view/index.html#small">12 histories</a>
-    <a class="button" href="view/index.html#large">192 histories</a>
+    <a class="button" id="compare" href="view/replay.html?family=large">Compare two</a>
     <a class="button" href="https://github.com/arkdong/simdata">Code and film</a>
   </nav>
 </header>
 <main>
+  <section id="steer" aria-label="What is changed at each freeze"></section>
   <section class="stage">
-    <div class="say" aria-live="polite"><h2 id="say">Ten ships are due at a port. Five AI agents trade its share, run the port and report the news.</h2><p id="more">Loading the recorded market</p></div>
-    <div id="prices"></div>
-    <div class="transport">
-      <button id="back" class="icon" type="button" aria-label="The minute before">‹</button>
-      <button id="play" class="icon primary" type="button" aria-label="Play"></button>
-      <button id="next" class="icon" type="button" aria-label="The next minute">›</button>
-      <output id="clock"></output>
-      <button id="again" type="button">Start over</button>
+    <h2 id="say" aria-live="polite">Loading the run</h2>
+    <div id="fan"><canvas role="img" aria-label="The share's price in all histories that have grown so far"></canvas><div class="hint" hidden></div></div>
+    <div id="run">
+      <div class="transport">
+        <button id="play" class="icon primary" type="button" aria-label="Play"></button>
+        <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="100">100×</option></select>
+        <output id="clock"></output>
+        <button id="end" type="button">Skip to the end</button>
+        <span class="meta">Recorded on Virtax, on one machine with 4 CPUs</span>
+      </div>
+      <canvas id="lanes" role="img" aria-label="Which world ran in which machine, and when"></canvas>
     </div>
-    <div id="forks"></div>
-    <div id="harbour"></div>
   </section>
-  <aside id="detail" aria-label="What happened in this minute"></aside>
+  <aside id="detail" aria-label="What the agents decide"></aside>
 </main>
-<section class="how">
-  <h2>What happens at each freeze</h2>
-  <img src="how-it-works.svg" width="960" height="378" alt="A running world is captured as a point. Three forks start from it, and the guest service in each asks the gateway again. The gateway holds the answers, answers by fork, and shares the rest from one model.">
-</section>
-<section class="how">
-  <h2>The same morning, forked into 192</h2>
-  <a class="large" href="view/index.html#large"><img src="large.png" width="2040" height="1320" loading="lazy" alt="All 192 histories. Time runs to the right, and each band splits where the machine is frozen and forked."></a>
-  <dl id="figures">
-    <div><dt>worlds came out the same when they were run again without a fork, byte for byte</dt><dd>370 of 370</dd></div>
-    <div><dt>to make them all by forking, on 4 CPUs. From their beginnings it takes 43</dt><dd>5 minutes</dd></div>
-    <div><dt>forks without a change were identical to the original</dt><dd>178 of 178</dd></div>
-    <div><dt>answers had to come from the model. The forks shared the rest</dt><dd>2,621 of 10,056</dd></div>
-  </dl>
-</section>
-<footer>
-  <p>This page replays a run recorded on Virtax 0.1.26, with Claude Haiku as the agents. Nothing runs behind it. <a href="https://github.com/arkdong/simdata#run-it-on-virtax">Run it on Virtax yourself</a></p>
-</footer>
 <script src="view/family.js"></script>
 <script src="view/parts.js"></script>
 <script src="demo.js"></script>
