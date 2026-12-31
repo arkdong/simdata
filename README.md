@@ -43,7 +43,7 @@ The forks are then frozen and forked in turn. [The details, and the reasons →]
 
 ### What it uses of Virtax
 
-| | | |
+| Virtax | In SimData | Code |
 | --- | --- | --- |
 | **Points** | Capture a world while it waits, and fork forks after their parent is gone | [`cluster.py`](simdata/cluster.py) [`grow.py`](simdata/grow.py) |
 | **Host service** | The gateway: decides who is told what, and shares the model's answers | [`gateway.rs`](services/src/bin/gateway.rs) |

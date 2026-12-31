@@ -4,14 +4,14 @@
 <rect y="46" width="960" height="378" rx="12" fill="#ffffff"/>
 <rect x="24" y="160" width="168" height="150" rx="12" fill="#ffffff" stroke="#15181e" stroke-width="1.75"/>
 <text x="40" y="186" class="b">a running world</text>
-<rect x="40" y="201" width="73" height="26" rx="13" fill="#f1f2f6"/>
-<text x="76.5" y="218" class="s" text-anchor="middle">exchange</text>
-<rect x="115" y="201" width="73" height="26" rx="13" fill="#f1f2f6"/>
-<text x="151.5" y="218" class="s" text-anchor="middle">dispatcher</text>
-<rect x="40" y="233" width="73" height="26" rx="13" fill="#f1f2f6"/>
-<text x="76.5" y="250" class="s" text-anchor="middle">reporter</text>
-<rect x="115" y="233" width="73" height="26" rx="13" fill="#f1f2f6"/>
-<text x="151.5" y="250" class="s" text-anchor="middle">3 traders</text>
+<rect x="40" y="201" width="70" height="26" rx="13" fill="#f1f2f6"/>
+<text x="75" y="218" class="s" text-anchor="middle">exchange</text>
+<rect x="113" y="201" width="70" height="26" rx="13" fill="#f1f2f6"/>
+<text x="148" y="218" class="s" text-anchor="middle">dispatcher</text>
+<rect x="40" y="233" width="70" height="26" rx="13" fill="#f1f2f6"/>
+<text x="75" y="250" class="s" text-anchor="middle">reporter</text>
+<rect x="113" y="233" width="70" height="26" rx="13" fill="#f1f2f6"/>
+<text x="148" y="250" class="s" text-anchor="middle">3 traders</text>
 <text x="40" y="291" class="s">all wait for a model</text>
 <path d="M192 235H252" fill="none" stroke="#b0106e" stroke-width="1.75"/>
 <circle cx="222" cy="235" r="11" fill="#b0106e"/>
