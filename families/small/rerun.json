@@ -1,0 +1,76 @@
+{
+  "proofs": {
+    "an unchanged copy goes on exactly like the machine it was copied from": "4 of 4",
+    "a history made by copying equals the same history run from its beginning": "16 of 16",
+    "nothing differs before a change, or without one": "15 of 15"
+  },
+  "answers": {
+    "given": 799,
+    "asked for": 0
+  },
+  "seconds": {
+    "a freeze": {
+      "median": 0.16699999999999998,
+      "all": [
+        1.809,
+        0.188,
+        0.146,
+        0.141
+      ]
+    },
+    "a copy, until everyone in it waits again": {
+      "median": 0.424,
+      "all": [
+        0.326,
+        0.423,
+        0.447,
+        0.441,
+        0.412,
+        0.433,
+        0.387,
+        0.492,
+        0.466,
+        0.309,
+        0.442,
+        0.421,
+        0.424,
+        0.393,
+        0.425
+      ]
+    },
+    "the family by copying": {
+      "median": 33.952,
+      "all": [
+        33.952
+      ]
+    },
+    "a history from the beginning": {
+      "median": 28.835,
+      "all": [
+        28.743,
+        28.928,
+        28.979,
+        29.024,
+        28.447,
+        28.847,
+        29.164,
+        29.55,
+        28.312,
+        29.103,
+        28.823,
+        28.886,
+        28.617,
+        28.81,
+        28.52,
+        28.776
+      ]
+    },
+    "16 worlds from the beginning": {
+      "median": 115.748,
+      "all": [
+        115.748
+      ]
+    }
+  },
+  "at once": 4
+}
