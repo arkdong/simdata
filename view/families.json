@@ -1,0 +1,4 @@
+[
+  {"path": "small", "has": ["events.jsonl", "manifest.json"]},
+  {"path": "large", "has": ["events.jsonl", "manifest.json"]}
+]

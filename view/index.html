@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SimData live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M6 4v5q0 3 3 3h6' stroke='%23b1106f' stroke-width='2.5' fill='none'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="view.css">
+</head>
+<body class="live">
+<header class="top">
+  <div class="name">
+    <div><h1 id="name">SimData</h1><span class="state" id="state"></span></div>
+    <span class="meta" id="about">Waiting for <code>simdata grow</code> to start a family</span>
+  </div>
+  <dl id="figures"></dl>
+  <nav>
+    <select id="families" aria-label="Family" hidden></select>
+    <a class="button" id="replay" href="replay.html" hidden>Replay</a>
+  </nav>
+</header>
+<main>
+  <section class="chart">
+    <div id="tree"></div>
+    <p class="key" id="key" hidden><span><i></i> above its parent</span><span><i class="down"></i> below</span></p>
+    <div id="machines" hidden>
+      <div class="transport">
+        <button id="play" type="button"></button>
+        <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+        <output id="clock"></output>
+      </div>
+      <div id="lanes"></div>
+    </div>
+  </section>
+  <aside id="detail"></aside>
+</main>
+<script src="family.js"></script>
+<script src="tree.js"></script>
+<script src="parts.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
