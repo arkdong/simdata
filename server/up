@@ -74,6 +74,12 @@ TOML
 
 bin/virtax-install up cluster.toml
 
+# The installer is done before the gateway listens. Any answer will do, also a refusal.
+until curl -s --noproxy 10.64.0.10 --max-time 2 -o /dev/null http://10.64.0.10/; do
+    [ $((waited=${waited:-0} + 1)) -le 120 ] || { echo "The gateway does not answer at 10.64.0.10." >&2; exit 1; }
+    sleep 0.5
+done
+
 cat > env <<ENV
 export PATH="$state/bin:\$PATH"
 export VIRTAX_API="$address"
