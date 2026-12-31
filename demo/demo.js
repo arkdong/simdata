@@ -210,10 +210,10 @@ function show() {
   $("compare").href = `view/replay.html?${new URLSearchParams({ family: "large", ...(page.open && page.open !== run.root ? { one: page.open.name, two: "as-it-was" } : {}) })}`;
   $("clock").replaceChildren(`${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, "0")}`, el("span", {}, ` / ${Math.floor(run.end / 60)}:${String(Math.floor(run.end % 60)).padStart(2, "0")}`));
   $("end").hidden = time >= run.end;
-  if ($("play").dataset.shows !== String(page.playing)) {
-    $("play").dataset.shows = page.playing;
-    $("play").replaceChildren(sign(page.playing ? "pause" : "play"));
-    $("play").setAttribute("aria-label", page.playing ? "Pause" : "Play");
+  const does = page.playing ? "Pause" : time >= run.end ? "Play again" : "Play";
+  if ($("play").dataset.shows !== does) {
+    $("play").dataset.shows = does;
+    $("play").replaceChildren(sign(page.playing ? "pause" : "play"), does);
   }
 }
 
@@ -455,7 +455,7 @@ function stream() {
   $("detail").dataset.shows = key;
   $("detail").replaceChildren(el("h3", { class: "time" }, "The agents"), ...picked.map(([, name, step, who, words]) =>
     el("button", { type: "button", class: "said", onclick: () => enter(run.named.get(name), step) },
-      el("b", {}, WHO[who] ?? who, el("span", {}, clock(step))), words.startsWith("»") ? el("code", {}, words.slice(1)) : el("p", {}, words), el("small", {}, name))));
+      el("b", {}, WHO[who] ?? who, el("span", {}, `${clock(step)} ›`)), words.startsWith("»") ? el("code", {}, words.slice(1)) : el("p", {}, words), el("small", {}, name))));
 }
 
 const SHIP = "M2 13h40l-5 9H7zM8 6h7v6H8zM16 6h7v6h-7zM16 1h7v4h-7zM24 6h7v6h-7zM34 3h5v9h-5z";
@@ -539,7 +539,7 @@ $("fan").addEventListener("pointermove", (event) => {
   hint.hidden = !world;
   if (!world) return;
   const words = world.picks.map((way, at) => way && `${FREEZES[at].who} ${FREEZES[at].ways[way]}`).filter(Boolean);
-  hint.replaceChildren(el("b", {}, `${clock(step)}  ${dollars(world.line[step])}`), ...(words.length ? words : ["The original"]).map((one) => el("div", {}, one)));
+  hint.replaceChildren(el("b", {}, `${clock(step)}  ${dollars(world.line[step])}`), ...(words.length ? words : ["The original"]).map((one) => el("div", {}, one)), page.open === world ? "" : el("div", { class: "press" }, "Click to open"));
   hint.style.left = `${Math.max(0, px + 16 + hint.offsetWidth < $("fan").clientWidth ? px + 16 : px - 16 - hint.offsetWidth)}px`;
   hint.style.top = `${Math.max(0, Math.min(py + 12, $("fan").clientHeight - hint.offsetHeight))}px`;
 });
@@ -583,7 +583,6 @@ $("lanes").addEventListener("pointerup", (event) => {
   held = null;
 });
 
-$("play").append(sign("play"));
 $("play").addEventListener("click", () => {
   if (!page.run) return;
   if (page.time >= page.run.end) page.time = page.run.root.from;

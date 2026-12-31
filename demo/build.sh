@@ -9,7 +9,7 @@ if [ -e "$out" ]; then
   exit 1
 fi
 mkdir -p "$out/view"
-cp demo/index.html demo/demo.js demo/demo.css demo/inside.html demo/inside.js demo/inside.css "$out"
+cp demo/index.html demo/demo.js demo/demo.css demo/buttons.css demo/inside.html demo/inside.js demo/inside.css "$out"
 python3 demo/data.py families/large > "$out/run.json"
 python3 demo/inside.py families/large > "$out/inside.json"
 cp simdata/view/*.html simdata/view/*.js simdata/view/*.css families/families.json "$out/view"

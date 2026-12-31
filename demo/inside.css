@@ -44,12 +44,10 @@
 .packet.marked.full { fill: var(--mark); }
 
 .inside .transport { margin: 0; flex-wrap: nowrap; gap: 10px; }
-#phases { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
-#phases button { position: relative; height: 30px; padding: 5px 0 0; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; color: var(--soft); white-space: nowrap; }
-#phases button::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--hair); }
-#phases i { position: absolute; top: 0; left: 0; height: 3px; background: var(--ink); }
-#phases button:hover { color: var(--ink); }
-#phases [aria-current="step"] { color: var(--ink); font-weight: 600; }
+#phases { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+#phases button { position: relative; overflow: hidden; padding: 0 2px; font-size: 13px; white-space: nowrap; }
+#phases i { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--mark); }
+#phases [aria-current="step"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 
 #trace { border-left: 1px solid var(--hair); padding: 10px 0; overflow-y: auto; }
 #trace button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; width: 100%; height: auto; padding: 6px 18px; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; line-height: 1.4; transition: opacity 0.2s; }
@@ -72,8 +70,10 @@
   .which select { flex: 1; width: auto; }
   .inside .stage { padding: 12px 10px; }
   #say { font-size: 18px; min-height: 90px; }
-  #phases button span { display: none; }
-  #phases [aria-current="step"] span { display: inline; position: relative; }
-  #phases button { height: 34px; overflow: visible; }
+  .inside .transport { flex-wrap: wrap; }
+  #speed { margin-left: auto; }
+  #phases { order: 3; flex: 1 0 100%; grid-template-columns: repeat(5, 1fr); }
+  #phases button { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #scene .way.flows { animation: none; } }
+@media (min-width: 621px) and (max-width: 1400px) { #phases button { font-size: 12px; } }

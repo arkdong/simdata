@@ -1,0 +1,16 @@
+/* What can be pressed on both pages of the demo looks like it: an outline that stands out, and ink for what leads on. */
+button, .button, select { height: 36px; padding: 0 13px; font-size: 14px; font-weight: 600; border: 1.5px solid var(--held); border-radius: 8px; }
+select { padding: 0 8px; }
+button:hover, .button:hover, select:hover { background: var(--plane); border-color: var(--ink); }
+button:active:not(:disabled), .button:active { translate: 0 1px; }
+button:disabled { background: none; border-color: var(--hair); }
+.button, .labelled { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.button svg, .labelled svg { fill: currentColor; flex: none; }
+.icon { width: 36px; padding: 0; font-size: 18px; }
+.primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.primary:hover { background: color-mix(in oklab, var(--ink) 82%, var(--surface)); border-color: transparent; }
+#play { min-width: 122px; }
+@media (max-width: 600px) {
+  .top nav { flex-wrap: nowrap; width: 100%; gap: 6px; }
+  .top nav .button { flex: auto; padding: 0 8px; font-size: 13px; height: 40px; }
+}

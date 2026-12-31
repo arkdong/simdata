@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M6 4v5q0 3 3 3h6' stroke='%23b1106f' stroke-width='2.5' fill='none'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="view/view.css">
+<link rel="stylesheet" href="buttons.css">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body class="demo">
@@ -15,7 +16,7 @@
   <h1>SimData</h1>
   <dl id="figures"></dl>
   <nav>
-    <a class="button" href="inside.html">Inside a fork</a>
+    <a class="button primary" href="inside.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l9-5.5z"/></svg>Inside a fork</a>
     <a class="button" id="compare" href="view/replay.html?family=large">Compare two</a>
     <a class="button" href="https://github.com/arkdong/simdata">Code and film</a>
   </nav>
@@ -27,7 +28,7 @@
     <div id="fan"><canvas role="img" aria-label="The share's price in all histories that have grown so far"></canvas><div class="hint" hidden></div></div>
     <div id="run">
       <div class="transport">
-        <button id="play" class="icon primary" type="button" aria-label="Play"></button>
+        <button id="play" class="labelled primary" type="button">Play</button>
         <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="100">100×</option></select>
         <output id="clock"></output>
         <button id="end" type="button">Skip to the end</button>
