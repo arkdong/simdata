@@ -1,0 +1,3 @@
+# Recorded runs: data, not code. Kept byte for byte, because the manifests hold their checksums.
+families/small/** linguist-generated -text
+families/large/** linguist-generated -text
