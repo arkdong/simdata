@@ -2,6 +2,20 @@
 
 The [README](../README.md) has the short version. This is the detail, and the reasons.
 
+```
+ one world, one machine                                the server
+┌─────────────────────────────────────┐              ┌───────────────────────────────┐
+│ dispatcher ─┐                       │              │ gateway (host service)        │
+│ reporter ───┤                       │              │  · WhoIs: which machine asks? │
+│ trader-1 ───┼──► guest service ─────┼── question ─►│  · labels: which fork is it?  │──► model
+│ trader-2 ───┤    127.0.0.1:4141     │◄── answer ───┤  · this fork's own answer,    │
+│ trader-3 ───┘         ▲             │              │    or the one on record       │
+│ exchange ─────────────┘             │              │  · holds answers for a freeze │
+└─────────────────────────────────────┘              └───────────────▲───────────────┘
+        ▲ capture, copy disks, start from point                      │ hold, release
+        └────────────────────── simdata grow (controller) ───────────┘
+```
+
 ## What has to be forked
 
 A world is one Virtax machine with six programs in it: the exchange ([`main.py`](../worlds/morrow/main.py)), which also keeps the clock, and five agents ([`participant.py`](../worlds/morrow/participant.py)). One step is one minute of the market. In each, every agent sees what became public since the last one and asks its model what to do, all at the same time. A world has 16 of them.
@@ -23,6 +37,7 @@ Whether such a notebook could be saved to a file depends on what the model has p
 - It asks the worker which machine is calling (`WhoIs`), and reads the family and the branch from the machine's labels, `simdata/family` and `simdata/branch`. Nothing inside a fork has to know that it is one.
 - It answers with the first of these that there is: the branch's own change, the answer on record for this question at this place, a new answer from the model, which then goes on record.
 - If two branches ask the same thing at the same place at the same time, the model is asked once, and both get that answer.
+- So forks share the model's answers. In the large family the agents were given 10,056 answers, and the model was asked for 2,621 of them.
 - The model's key stays here. It is never in a world.
 
 ## One freeze, step by step
@@ -68,7 +83,9 @@ It also works only because these programs do the same thing each time. The noteb
 
 ## What a world can reach
 
-Agents run Python that a model wrote. So a world's machine has no way out to the network (`egress=False`), and can reach only the gateway. The gateway refuses every request about families that comes from a machine. The agents run as `nobody`, and the answer key is in a directory that they cannot open.
+Agents run Python that a model wrote. So a world's machine has no way out to the internet (`egress=False`), and the gateway is the only service that it is given. The gateway refuses every request about families that comes from a machine. The agents run as `nobody`, and the answer key is in a directory that they cannot open.
+
+The worlds of a family are all on one Virtax network, and Virtax lets machines on one network reach each other on every port: its egress rules are for the internet only. None of a world's programs listens there: the exchange and the agents talk to the guest service at `127.0.0.1`, and the guest service talks to the gateway. So one world tells another nothing, unless code that a model wrote opened a port in one world and called it from another. The second check would show that. A world that is run again from its beginning runs later, beside other worlds than before, and all 370 came out the same. A network for each world would rule it out, and is not done here.
 
 The gateway has no sign-in for the server itself: whoever can run programs on the server can use it.
 
