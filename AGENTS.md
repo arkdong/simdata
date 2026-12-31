@@ -51,7 +51,7 @@ python3 families/compare.py families/large register-0940    # one change, by wha
 | No difference without a cause | `proofs.caused` | `proofs` in `report.json` and `rerun.json` | A report only |
 | 5 minutes by forking, 43 from the beginning | `Times` | `seconds` in `families/large/rerun.json`, every single value | A report only |
 | The port's count lifts the price in 18 of 144 pairs, all where the feed had lost ships | `families/compare.py` | `feed.jsonl` | Fully: `verify.py` counts them |
-| A family grows again byte for byte, without a key | `--record` | `manifest.json` | Needs a server: see below |
+| A family grows again byte for byte, without a key | `--record` | `manifest.json`, and [a run on GitHub](https://github.com/arkdong/simdata/actions/runs/52983516510) | Needs a server: see below |
 | Memory and storage figures | | [docs/measurements.md](docs/measurements.md) | Read on the server, no log is kept |
 
 On a Linux server with KVM and kernel 6.17 or later, after the setup in the README:
@@ -62,7 +62,7 @@ simdata grow families/small.toml --out runs/small --record families/small    # 3
 diff families/small/manifest.json runs/small/manifest.json                   # prints nothing
 ```
 
-[`.github/workflows/family.yml`](.github/workflows/family.yml) does the same on a GitHub runner, started by hand. It has not completed a run yet: the figures all come from the machine described in the measurements.
+[`.github/workflows/family.yml`](.github/workflows/family.yml) does the same on one of GitHub's own runners, started by hand, also in a fork of this repository. It installs Virtax, grows the small family with the stand-in and from the record, and compares the manifests. [This run](https://github.com/arkdong/simdata/actions/runs/52983516510) of 31 December 2026 passed. The figures in the documents come from the machine described in the measurements.
 
 There are no unit tests. The checks that every run makes on its own result take their place.
 
