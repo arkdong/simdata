@@ -14,6 +14,7 @@ It is built on [Virtax](https://virtax.dev). The market is six live programs in 
 | Points captured, and machines started from them | 178 and 369, up to six forks deep |
 | Forks that were changed in nothing and went on identically | **178 of 178** |
 | Worlds run again from the beginning, without a fork, that came out the same byte for byte | **370 of 370** |
+| Answers that the agents were given, and answers that the model was asked for | 10,056 and **2,621**: forks share the rest through the gateway |
 | Time to make them all | **5 min** by forking, 43 min from the beginning, on 4 CPUs |
 
 **Check it now.** This needs only Python 3.11, and takes a second:
@@ -55,6 +56,7 @@ Forking a machine is one call in Virtax. Forking one whose programs are all wait
 3. **Fork.** It starts one machine from the point for each change, and one with no change as a control.
 4. **Ask again.** Virtax calls the guest service's `after-start-from-point` hook. The service sends the waiting questions again over a new connection. The agents never notice.
 5. **Answer by fork.** The gateway learns from `WhoIs` and the machine's labels which fork is asking. That fork gets its own change. Everything else is answered from the record, so the same question at the same place always gets the same answer.
+6. **Share.** A fork that asks what another fork has asked at the same place gets the answer on record, and the model is not asked again. If two forks ask at the same moment, the model is asked once. It is why a fork does not pay again for the minutes it has in common with the others.
 
 The forks are then frozen and forked in turn.
 
@@ -63,10 +65,10 @@ The forks are then frozen and forked in turn.
 | Virtax | What SimData does with it | Where |
 | --- | --- | --- |
 | Points | Captures a world while it waits, and forks forks after their parent machine is gone | [`cluster.py`](simdata/cluster.py), [`grow.py`](simdata/grow.py) |
-| Host service | The gateway: the only thing a world can reach, and what decides who is told what | [`gateway.rs`](services/src/bin/gateway.rs) |
+| Host service | The gateway: where every question of a world goes, what decides who is told what, and where forks share the model's answers | [`gateway.rs`](services/src/bin/gateway.rs) |
 | Guest service and hook | Keeps the agents' questions, and asks them again in a fork | [`guest.rs`](services/src/bin/guest.rs) |
 | `WhoIs` and labels | Tells one fork from another, without the programs in it knowing | [`gateway.rs`](services/src/bin/gateway.rs) |
-| Networks without egress | Runs Python that a model wrote, with no way out | [`cluster.py`](simdata/cluster.py) |
+| Networks without egress | Runs Python that a model wrote, with no way out to the internet | [`cluster.py`](simdata/cluster.py) |
 | Pools | Uses up the youngest points first, so 178 points of about 300 MiB fit in a 16 GiB pool | `Room` in [`grow.py`](simdata/grow.py) |
 
 It runs on stock Virtax 0.1.26. The agents are ordinary programs that use the official `anthropic` package. [How it works](docs/how-it-works.md) has the details and the reasons.
@@ -132,6 +134,7 @@ This grows the small family again from its recorded answers. It takes three minu
 - A history is what these programs did, given one change. It is not a forecast, and nothing here shows that real markets would do the same.
 - One answer of a model is one draw of many. A single pair of histories says little, which is why the large family exists.
 - Running a world again from its beginning works only because these programs are deterministic once the answers are given. Forking does not need that.
+- The worlds of a family are on one Virtax network, where machines can reach each other. None of a world's programs listens there, and a world that is run again later, beside other worlds, comes out the same. A network for each world would be stricter.
 - It has been run on one server at a time, on x86-64 only.
 
 ## New in this hackathon
