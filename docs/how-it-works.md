@@ -2,6 +2,20 @@
 
 The [README](../README.md) has the short version. This is the detail, and the reasons.
 
+```
+ one world, one machine                                the server
+┌─────────────────────────────────────┐              ┌───────────────────────────────┐
+│ dispatcher ─┐                       │              │ gateway (host service)        │
+│ reporter ───┤                       │              │  · WhoIs: which machine asks? │
+│ trader-1 ───┼──► guest service ─────┼── question ─►│  · labels: which fork is it?  │──► model
+│ trader-2 ───┤    127.0.0.1:4141     │◄── answer ───┤  · this fork's own answer,    │
+│ trader-3 ───┘         ▲             │              │    or the one on record       │
+│ exchange ─────────────┘             │              │  · holds answers for a freeze │
+└─────────────────────────────────────┘              └───────────────▲───────────────┘
+        ▲ capture, copy disks, start from point                      │ hold, release
+        └────────────────────── simdata grow (controller) ───────────┘
+```
+
 ## What has to be forked
 
 A world is one Virtax machine with six programs in it: the exchange ([`main.py`](../worlds/morrow/main.py)), which also keeps the clock, and five agents ([`participant.py`](../worlds/morrow/participant.py)). One step is one minute of the market. In each, every agent sees what became public since the last one and asks its model what to do, all at the same time. A world has 16 of them.

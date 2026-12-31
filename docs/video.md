@@ -1,6 +1,6 @@
 # The film
 
-[video.mp4](video.mp4), 2 minutes 11. All curves in it are drawn from the families in this repository. This is what is said:
+It plays at the top of the [README](../README.md), and lasts 2 minutes 11. All curves in it are drawn from the families in this repository. This is what is said:
 
 **What it is.** A market happens only once. You never get to see the same morning with one thing changed. SimData lets you. It runs a small market inside one Virtax machine: five AI agents trade the share of a port, and ten ships are due this morning. At nine thirty-two it freezes the machine, and forks it three ways.
 
