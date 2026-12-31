@@ -19,9 +19,9 @@ from statistics import quantiles
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from compare import pairs  # noqa: E402
+from compare import pairs
 
-from simdata.world import pack  # noqa: E402
+from simdata.world import pack
 
 FILES = ["feed.jsonl", "truth.jsonl"]
 OPEN = 9 * 60 + 30  # step 0, in minutes of the day
