@@ -34,7 +34,7 @@ const root = () => page.family.root;
 /* The step at which the market stands still: the next freeze that nothing was picked for, or the end. */
 const stop = () => page.family.freezes[page.picks.length] ?? page.family.until + 1;
 const frozen = () => page.reach >= stop() && page.picks.length < page.family.freezes.length;
-const over = () => page.reach > page.family.until;
+const over = () => page.reach >= page.family.until + 1;
 
 async function open() {
   const read = async (path, how) => {
