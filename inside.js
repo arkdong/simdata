@@ -407,10 +407,10 @@ function show() {
     const one = $("trace").children[until];
     if (one) $("trace").scrollTop = one.offsetTop - $("trace").offsetTop - $("trace").clientHeight * 0.6;
   }
-  if ($("play").dataset.shows !== String(page.playing)) {
-    $("play").dataset.shows = page.playing;
-    $("play").replaceChildren(sign(page.playing ? "pause" : "play"));
-    $("play").setAttribute("aria-label", page.playing ? "Pause" : "Play");
+  const does = page.playing ? "Pause" : page.time >= page.score.end ? "Play again" : "Play";
+  if ($("play").dataset.shows !== does) {
+    $("play").dataset.shows = does;
+    $("play").replaceChildren(sign(page.playing ? "pause" : "play"), does);
   }
 }
 
@@ -472,7 +472,6 @@ const fit = () => {
     show();
   }
 };
-$("play").append(sign("play"));
 $("play").addEventListener("click", () => {
   if (!page.score) return;
   if (page.time >= page.score.end) page.time = 0;
