@@ -49,6 +49,7 @@ python3 families/compare.py families/large register-0940    # one change, by wha
 | 178 of 178 forks without a change are identical | `History.same`, `prove` | `events.jsonl`: `ends` lines with a checksum for each world | The checksums are compared. Making them needs a run |
 | 370 of 370 worlds are the same without a fork | `Grower._again` | `families/large/rerun.json` | A report only. `events.jsonl` has the checksums of 32 of them |
 | No difference without a cause | `proofs.caused` | `proofs` in `report.json` and `rerun.json` | A report only |
+| 10,056 answers were given, and the model was asked for 2,621 | `Family::answer` in `gateway.rs`, `Grower.answers` | `answers` in `families/large/report.json`, `answers.jsonl.xz` | `verify.py` counts the 2,621 on record. The 10,056 is a report only |
 | 5 minutes by forking, 43 from the beginning | `Times` | `seconds` in `families/large/rerun.json`, every single value | A report only |
 | The port's count lifts the price in 18 of 144 pairs, all where the feed had lost ships | `families/compare.py` | `feed.jsonl` | Fully: `verify.py` counts them |
 | A family grows again byte for byte, without a key | `--record` | `manifest.json`, and [a run on GitHub](https://github.com/arkdong/simdata/actions/runs/52983516510) | Needs a server: see below |

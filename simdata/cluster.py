@@ -39,7 +39,8 @@ class Cluster:
         self.start = await self.client.image.oci(world.image, labels=self.labels)
 
     def _described(self, branch: str) -> dict:
-        # The labels tell the gateway which branch a machine is. No world can reach anything but the gateway.
+        # The labels tell the gateway which branch a machine is. No world has a way out to the internet.
+        # The worlds of a family share this network: docs/how-it-works.md says what that means.
         net = virtax.NetDevice(network=self.network.id, name="net", egress=False)
         return {"name": f"{self.family}-{branch}", "labels": self.labels | {BRANCH: branch}, "devices": [net]}
 

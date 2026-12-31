@@ -1,4 +1,4 @@
-//! SimData's gateway: a Virtax host service, and the only thing a world can reach.
+//! SimData's gateway: a Virtax host service, and where every question of a world goes.
 //!
 //! Everything a world is told from outside comes through here: the answers of the model that
 //! its participants ask and, once a step, what changes in the world itself. The gateway asks
