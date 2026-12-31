@@ -48,3 +48,7 @@ The other answers were on record already, because another branch had asked the s
 - Over all 370 reruns the gateway stayed under 20 MiB, and the controller at 0.7 GiB.
 
 These figures were read on the server while it ran. They are not in the reports.
+
+## On another machine
+
+[A run on a GitHub runner](https://github.com/arkdong/simdata/actions/runs/52983516510) (kernel 7.0, 31 December 2026) installed Virtax on an empty machine and grew the small family from the record. The manifest was the same, byte for byte, and all checks held. A freeze took 0.67 s and a fork 0.32 s (medians), all 16 worlds took 29 s by forking and 95 s from their beginnings.

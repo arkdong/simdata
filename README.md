@@ -107,7 +107,7 @@ simdata grow families/small.toml --out runs/small --record families/small
 diff families/small/manifest.json runs/small/manifest.json
 ```
 
-This grows the small family again from its recorded answers. It takes three minutes, needs no API key, and the `diff` prints nothing. To watch it, run `simdata view runs` in a second terminal.
+This grows the small family again from its recorded answers. It takes three minutes, needs no API key, and the `diff` prints nothing. [GitHub's own runner does it too](https://github.com/arkdong/simdata/actions/runs/52983516510), from an empty machine, in five minutes. To watch it, run `simdata view runs` in a second terminal.
 
 | To do this | Use |
 | --- | --- |
