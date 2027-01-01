@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SimData: inside a fork</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What happens between the machines, Virtax and the gateway when a running world is frozen and forked: all 178 freezes of a recorded run.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M6 4v5q0 3 3 3h6' stroke='%23b1106f' stroke-width='2.5' fill='none'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="view/view.css">
+<link rel="stylesheet" href="buttons.css">
+<link rel="stylesheet" href="inside.css">
+</head>
+<body class="inside">
+<header class="top">
+  <h1>Inside a fork</h1>
+  <div class="which">
+    <button id="before" class="icon" type="button" aria-label="The freeze before">‹</button>
+    <select id="freeze" aria-label="Freeze"></select>
+    <button id="after" class="labelled" type="button">Next freeze ›</button>
+  </div>
+  <nav>
+    <a class="button primary" href="./"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l9-5.5z"/></svg>The whole run</a>
+    <a class="button" href="https://github.com/arkdong/simdata/blob/main/docs/how-it-works.md">How it works</a>
+  </nav>
+</header>
+<main>
+  <section class="stage">
+    <h2 id="say" aria-live="polite">Loading the run</h2>
+    <div id="scene"></div>
+    <div class="transport">
+      <button id="play" class="labelled primary" type="button">Play</button>
+      <div id="phases"></div>
+      <select id="speed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+  </section>
+  <aside id="trace" aria-label="The calls, in their order"></aside>
+</main>
+<script src="view/family.js"></script>
+<script src="inside.js"></script>
+</body>
+</html>

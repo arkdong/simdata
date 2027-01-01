@@ -1,0 +1,74 @@
+/* The demo has the look of the two windows (simdata/view/view.css). Here stands only what they do not have. */
+.demo { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.demo main { grid-template-columns: 252px minmax(0, 1fr) 348px; min-height: 0; }
+.demo .top { gap: 8px 36px; }
+.demo #figures { gap: 6px 26px; }
+.demo #figures dd { min-width: 3ch; }
+
+#steer { border-right: 1px solid var(--hair); padding: 14px 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+#steer fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
+#steer legend { padding: 0 2px 4px; font-size: 13px; color: var(--soft); }
+#steer legend b { color: var(--mark); font-weight: 600; margin-right: 8px; }
+#steer [data-way] { display: grid; grid-template-columns: minmax(0, 1fr) 40px 42px; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 10px; border-width: 1px; font-size: 13px; text-align: left; }
+#steer [data-way][aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+#steer span { white-space: nowrap; }
+#steer em { font-style: normal; font-weight: 400; font-size: 12.5px; text-align: right; color: var(--soft); }
+#steer [aria-pressed="true"] em { color: inherit; }
+.bar { position: relative; height: 9px; background: linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat; }
+.bar u { position: absolute; inset-block: 0; }
+.bar .up { left: 50%; background: var(--above); }
+.bar .down { right: 50%; background: var(--below); }
+#all { flex: none; width: 100%; }
+
+.demo .stage { padding: 14px 20px 14px; min-height: 0; }
+#say { font-size: 20px; min-height: 24px; }
+#fan { position: relative; flex: 1; min-height: 240px; margin: 8px 0 10px; cursor: pointer; touch-action: pan-y; }
+#fan canvas { position: absolute; inset: 0; display: block; }
+#lanes { display: block; margin-top: 10px; cursor: pointer; touch-action: pan-y; }
+#run .transport { margin: 0; }
+#run .meta { margin-left: auto; }
+#run output { min-width: 96px; font-size: 14px; }
+
+.demo #detail { padding: 14px 18px 24px; overflow-y: auto; scrollbar-gutter: stable; }
+.demo #detail .time { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.said { display: block; width: 100%; height: auto; margin-bottom: 8px; padding: 9px 12px 10px; border: 1px solid var(--rule); font-size: 13px; text-align: left; font-weight: 400; }
+.said b { font-weight: 600; }
+.said b span { float: right; font-weight: 400; color: var(--soft); }
+.said p { line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.said code { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11.5px; line-height: 1.45; margin: 3px 0; color: var(--soft); }
+.said small { color: var(--soft); font-size: 12px; overflow-wrap: anywhere; }
+.demo #detail .why:not(:focus) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; cursor: pointer; }
+.demo #detail section { grid-template-columns: 72px minmax(0, 1fr); }
+.demo .stepper .latest { font-size: 18px; font-weight: 600; }
+.demo .quay { min-width: 0; margin-bottom: 14px; }
+.demo .quay .who { width: 72px; color: var(--soft); padding-bottom: 2px; }
+.demo .quay tbody td, .demo .quay tbody th { padding-top: 10px; }
+
+@media (min-width: 1101px) { .demo { height: 100dvh; min-height: 640px; } }
+@media (max-width: 1100px) {
+  .demo main { grid-template-columns: minmax(0, 1fr); }
+  .demo .stage { order: -1; padding: 14px 16px; }
+  #fan { flex: none; height: min(56vh, 420px); }
+  #steer { border-right: 0; border-block: 1px solid var(--hair); display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  #steer [data-way] { height: 42px; font-size: 14px; }
+  .demo #detail { border: 0; }
+}
+@media (max-width: 600px) {
+  .demo .top nav { width: 100%; order: 2; }
+  .demo #figures { display: grid; grid-template-columns: repeat(3, auto); width: 100%; order: 3; }
+  .demo #figures dt { white-space: normal; }
+  #run .meta { margin: 0; width: 100%; }
+}
+.hint .press { margin-top: 3px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .demo .top { gap: 8px 20px; }
+  .demo #figures { gap: 6px 12px; }
+  .demo .top nav { gap: 6px; }
+  .demo .top .button { padding: 0 9px; }
+}
+@media (min-width: 1101px) and (max-height: 830px) {
+  #steer { gap: 7px; padding-block: 8px; }
+  #steer fieldset { gap: 3px; }
+  #steer legend { padding-bottom: 1px; }
+  #steer [data-way] { height: 26px; }
+}

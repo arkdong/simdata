@@ -1,0 +1,79 @@
+/* The page that looks inside a fork. It has the look of the two windows (simdata/view/view.css): ink is what runs, a ring is
+   a question, a disc is an answer, and magenta is only the freeze, the point and what is changed. */
+.inside { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.inside main { grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.which { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.which select { width: min(430px, 60vw); text-overflow: ellipsis; }
+.inside .stage { padding: 14px 20px; min-height: 0; }
+#say { font-size: 20px; line-height: 1.25; min-height: 50px; text-wrap: balance; max-width: 900px; }
+#scene { flex: 1; min-height: 0; margin: 4px 0 10px; }
+#scene svg { width: 100%; height: 100%; }
+
+.box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.machine .body { stroke: var(--ink); }
+.machine.still .body { stroke: var(--mark); stroke-width: 2.5; }
+.box.guest { fill: var(--plane); stroke: transparent; rx: 7px; transition: fill 0.2s; }
+.box.guest.called { fill: color-mix(in oklab, var(--mark) 28%, var(--surface)); stroke: var(--mark); }
+.box.point { stroke: var(--mark); }
+#scene text { font: 500 13px var(--sans); fill: var(--ink); }
+#scene .name { font-weight: 600; text-anchor: start; stroke: none; }
+#scene .small { font-size: 12px; font-weight: 400; fill: var(--soft); }
+#scene .middle { text-anchor: middle; }
+#scene .end { text-anchor: end; stroke: none; }
+#scene .mark { fill: var(--mark); font-weight: 600; }
+#scene .white { fill: var(--surface); }
+.model { fill: var(--ink); }
+.program { fill: var(--ink); stroke: var(--ink); stroke-width: 1.75; }
+.program.waits { fill: var(--surface); }
+.page { fill: var(--ink); }
+.page.shared, .page.kept { fill: color-mix(in oklab, var(--mark) 38%, var(--surface)); }
+.page.flash { fill: var(--mark); }
+#scene .way { stroke: var(--rule); stroke-width: 1.5; fill: none; }
+#scene .way.dead { stroke-dasharray: 3 5; }
+#scene .way.birth { stroke: var(--mark); }
+#scene .way.flows { stroke-dasharray: 5 5; animation: flow 0.5s linear infinite; }
+.cut { stroke: var(--bad); stroke-width: 2.25; stroke-linecap: round; fill: none; }
+.slot { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+.slot.asked { stroke: var(--ink); }
+.slot.there { fill: var(--ink); }
+.slot.marked { fill: var(--mark); stroke: var(--mark); }
+.slot.gone { opacity: 0.35; }
+.packet { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.packet.full { fill: var(--ink); }
+.packet.marked { stroke: var(--mark); }
+.packet.marked.full { fill: var(--mark); }
+
+.inside .transport { margin: 0; flex-wrap: nowrap; gap: 10px; }
+#phases { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+#phases button { position: relative; overflow: hidden; padding: 0 2px; font-size: 13px; white-space: nowrap; }
+#phases i { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--mark); }
+#phases [aria-current="step"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+
+#trace { border-left: 1px solid var(--hair); padding: 10px 0; overflow-y: auto; }
+#trace button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; width: 100%; height: auto; padding: 6px 18px; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; line-height: 1.4; transition: opacity 0.2s; }
+#trace button:hover { background: var(--plane); }
+#trace code { grid-column: 1; grid-row: 1; overflow-wrap: anywhere; }
+#trace time { grid-column: 2; grid-row: 1; font-size: 12px; color: var(--soft); }
+#trace small { grid-column: 1 / -1; color: var(--soft); font-size: 12.5px; }
+#trace .to-come { opacity: 0.32; }
+#trace .now { background: var(--plane); }
+
+@media (min-width: 1001px) { .inside { height: 100dvh; min-height: 620px; } }
+@media (max-width: 1000px) {
+  .inside main { grid-template-columns: minmax(0, 1fr); }
+  #scene { flex: none; }
+  #scene svg { height: auto; }
+  #trace { border-left: 0; border-top: 1px solid var(--hair); max-height: 340px; }
+}
+@media (max-width: 620px) {
+  .which { width: 100%; order: 3; }
+  .which select { flex: 1; width: auto; }
+  .inside .stage { padding: 12px 10px; }
+  #say { font-size: 18px; min-height: 90px; }
+  .inside .transport { flex-wrap: wrap; }
+  #speed { margin-left: auto; }
+  #phases { order: 3; flex: 1 0 100%; grid-template-columns: repeat(5, 1fr); }
+  #phases button { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { #scene .way.flows { animation: none; } }
+@media (min-width: 621px) and (max-width: 1400px) { #phases button { font-size: 12px; } }

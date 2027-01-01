@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SimData: one market morning, forked into 192</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A running market of AI agents, frozen six times on Virtax and forked into 192 histories. Steer them, and open any of them.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 4h14M6 4v5q0 3 3 3h6' stroke='%23b1106f' stroke-width='2.5' fill='none'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="view/view.css">
+<link rel="stylesheet" href="buttons.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo">
+<header class="top">
+  <h1>SimData</h1>
+  <dl id="figures"></dl>
+  <nav>
+    <a class="button primary" href="inside.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l9-5.5z"/></svg>Inside a fork</a>
+    <a class="button" id="compare" href="view/replay.html?family=large">Compare two</a>
+    <a class="button" href="https://github.com/arkdong/simdata">Code and film</a>
+  </nav>
+</header>
+<main>
+  <section id="steer" aria-label="What is changed at each freeze"></section>
+  <section class="stage">
+    <h2 id="say" aria-live="polite">Loading the run</h2>
+    <div id="fan"><canvas role="img" aria-label="The share's price in all histories that have grown so far"></canvas><div class="hint" hidden></div></div>
+    <div id="run">
+      <div class="transport">
+        <button id="play" class="labelled primary" type="button">Play</button>
+        <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="100">100×</option></select>
+        <output id="clock"></output>
+        <button id="end" type="button">Skip to the end</button>
+        <span class="meta">Recorded on Virtax, on one machine with 4 CPUs</span>
+      </div>
+      <canvas id="lanes" role="img" aria-label="Which world ran in which machine, and when"></canvas>
+    </div>
+  </section>
+  <aside id="detail" aria-label="What the agents decide"></aside>
+</main>
+<script src="view/family.js"></script>
+<script src="view/parts.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

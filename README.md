@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/cfd314af-46fb-425f-99c5-aad12505fa45
 | :---: | :---: | :---: | :---: |
 | from one morning, frozen and forked up to six deep | when each world is run again without a fork, byte for byte | to make them all by forking, on 4 CPUs | answers had to come from the model; forks shared the rest |
 
-**[How it works](#how-it-works)** · **[Check it in a second](#check-it-in-a-second)** · **[Run it on Virtax](#run-it-on-virtax)** · **[For AI agents](AGENTS.md)** · **[What the film says](docs/video.md)**
+**[Try the demo](https://arkdong.github.io/simdata/)** · **[How it works](#how-it-works)** · **[Check it in a second](#check-it-in-a-second)** · **[Run it on Virtax](#run-it-on-virtax)** · **[For AI agents](AGENTS.md)** · **[What the film says](docs/video.md)**
 
 ## What it makes
 
@@ -115,6 +115,7 @@ This grows the small family again from its recorded answers, in three minutes an
 | [`worlds/`](worlds) | [`morrow/`](worlds/morrow) is the market. [`toy/`](worlds/toy/main.py) is the smallest world, in 36 lines |
 | [`families/`](families) | Two recorded families, and the scripts that check, compare and draw them |
 | [`server/`](server) | Builds the services, and installs Virtax with them |
+| [`demo/`](demo) | The [online demo](https://arkdong.github.io/simdata/): the large family grows again on the page, and its 192 histories can be steered and opened. [Inside a fork](https://arkdong.github.io/simdata/inside.html) plays what happens between the machines, Virtax and the gateway at each of its 178 freezes. `demo/build.sh site` makes the folder that the branch `gh-pages` holds |
 | [`docs/`](docs) | [How it works](docs/how-it-works.md), [measurements](docs/measurements.md), [families and file formats](docs/families.md) |
 
 ## Limits
