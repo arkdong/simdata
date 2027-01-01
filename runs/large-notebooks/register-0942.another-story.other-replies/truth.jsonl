@@ -1,0 +1,105 @@
+{"time": "09:31", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:31", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:31", "kind": "action", "who": "trader-1", "side": "none", "shares": 0, "price": 0, "why": "no ship is due yet", "notebook": [{"code": "\ndef watch():\n    due, seen, port = [], 0, 0\n    while True:\n        minute = yield\n        for line in minute[\"since\"]:\n            if line[\"kind\"] == \"schedule\":\n                due = [ship[\"due\"] for ship in line[\"ships\"]]\n            elif line[\"kind\"] == \"tracking\":\n                seen += 1\n            elif line[\"kind\"] == \"register\":\n                port = line[\"at_berth\"]\n            elif line[\"kind\"] == \"book\":\n                last = line[\"last\"]\n        late = sum(time < minute[\"time\"] for time in due) - max(seen, port)\n        if late > 0:\n            order(\"sell\", min(50 * late, 200), last - 15, f\"{late} ships are late\")\n        elif seen:\n            order(\"buy\", 40, last + 5, \"the ships arrive on time\")\n        else:\n            order(\"none\", 0, 0, \"no ship is due yet\")\n\nwatching = watch()\nnext(watching)\n", "shown": ""}, {"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:31", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:31", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:32", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:32", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:32", "kind": "action", "who": "trader-1", "side": "none", "shares": 0, "price": 0, "why": "no ship is due yet", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:32", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:32", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:33", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:33", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:33", "kind": "action", "who": "trader-1", "side": "none", "shares": 0, "price": 0, "why": "no ship is due yet", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:33", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:33", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:33", "kind": "due", "ship": "Aldine", "docks": true, "recorded": true}
+{"time": "09:33", "kind": "due", "ship": "Brisa", "docks": true, "recorded": true}
+{"time": "09:34", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:34", "kind": "action", "who": "wire", "headline": "Morrow on time: 2 ships in", "text": ""}
+{"time": "09:34", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5006, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:34", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:34", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:34", "kind": "due", "ship": "Corvo", "docks": true, "recorded": true}
+{"time": "09:35", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:35", "kind": "action", "who": "wire", "headline": "All 3 ships due so far are at berth in Morrow", "text": ""}
+{"time": "09:35", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5005, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:35", "kind": "action", "who": "trader-2", "side": "buy", "shares": 100, "price": 5010, "why": "Morrow on time: 2 ships in", "notebook": [{"code": "order('buy', 100, 5010, 'Morrow on time: 2 ships in')", "shown": ""}]}
+{"time": "09:35", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:35", "kind": "due", "ship": "Dunmore", "docks": true, "recorded": true}
+{"time": "09:35", "kind": "due", "ship": "Eider", "docks": true, "recorded": true}
+{"time": "09:35", "kind": "fill", "who": "trader-1", "side": "buy", "shares": 40, "price": 5006}
+{"time": "09:36", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:36", "kind": "action", "who": "wire", "headline": "Morrow on time: 5 ships in", "text": ""}
+{"time": "09:36", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5011, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:36", "kind": "action", "who": "trader-2", "side": "buy", "shares": 100, "price": 5016, "why": "All 3 ships due so far are at berth in Morrow", "notebook": [{"code": "order('buy', 100, 5016, 'All 3 ships due so far are at berth in Morrow')", "shown": ""}]}
+{"time": "09:36", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:36", "kind": "due", "ship": "Fennel", "docks": true, "recorded": true}
+{"time": "09:36", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 100, "price": 5010}
+{"time": "09:37", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:37", "kind": "action", "who": "wire", "headline": "All 6 ships due so far are at berth in Morrow", "text": ""}
+{"time": "09:37", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5015, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:37", "kind": "action", "who": "trader-2", "side": "buy", "shares": 100, "price": 5020, "why": "Morrow on time: 5 ships in", "notebook": [{"code": "order('buy', 100, 5020, 'Morrow on time: 5 ships in')", "shown": ""}]}
+{"time": "09:37", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:37", "kind": "due", "ship": "Garnet", "docks": true, "recorded": true}
+{"time": "09:37", "kind": "due", "ship": "Halden", "docks": true, "recorded": true}
+{"time": "09:37", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 100, "price": 5016}
+{"time": "09:38", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:38", "kind": "action", "who": "wire", "headline": "Morrow on time: 8 ships in", "text": ""}
+{"time": "09:38", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5021, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:38", "kind": "action", "who": "trader-2", "side": "buy", "shares": 100, "price": 5026, "why": "All 6 ships due so far are at berth in Morrow", "notebook": [{"code": "order('buy', 100, 5026, 'All 6 ships due so far are at berth in Morrow')", "shown": ""}]}
+{"time": "09:38", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:38", "kind": "due", "ship": "Isolde", "docks": true, "recorded": true}
+{"time": "09:39", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:39", "kind": "action", "who": "wire", "headline": "Morrow on time: 9 ships in", "text": ""}
+{"time": "09:39", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5027, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:39", "kind": "action", "who": "trader-2", "side": "buy", "shares": 50, "price": 5032, "why": "Morrow on time: 8 ships in", "notebook": [{"code": "order('buy', 50, 5032, 'Morrow on time: 8 ships in')", "shown": ""}]}
+{"time": "09:39", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:39", "kind": "due", "ship": "Juniper", "docks": true, "recorded": true}
+{"time": "09:40", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:40", "kind": "action", "who": "wire", "headline": "All 10 ships due so far are at berth in Morrow", "text": ""}
+{"time": "09:40", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5033, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:40", "kind": "action", "who": "trader-2", "side": "buy", "shares": 50, "price": 5038, "why": "Morrow on time: 9 ships in", "notebook": [{"code": "order('buy', 50, 5038, 'Morrow on time: 9 ships in')", "shown": ""}]}
+{"time": "09:40", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:40", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 10, "price": 5026}
+{"time": "09:40", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 30, "price": 5026}
+{"time": "09:41", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:41", "kind": "action", "who": "wire", "headline": "Morrow on time: 10 ships in", "text": ""}
+{"time": "09:41", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5031, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:41", "kind": "action", "who": "trader-2", "side": "buy", "shares": 100, "price": 5036, "why": "All 10 ships due so far are at berth in Morrow", "notebook": [{"code": "order('buy', 100, 5036, 'All 10 ships due so far are at berth in Morrow')", "shown": ""}]}
+{"time": "09:41", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:41", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 50, "price": 5032}
+{"time": "09:41", "kind": "fill", "who": "trader-1", "side": "buy", "shares": 20, "price": 5027}
+{"time": "09:41", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 50, "price": 5035}
+{"time": "09:42", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:42", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:42", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5040, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:42", "kind": "action", "who": "trader-2", "side": "buy", "shares": 50, "price": 5045, "why": "Morrow on time: 10 ships in", "notebook": [{"code": "order('buy', 50, 5045, 'Morrow on time: 10 ships in')", "shown": ""}]}
+{"time": "09:42", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:43", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:43", "kind": "action", "who": "wire", "headline": "Port register shows 10 ships at berth", "text": "The tracking feed shows 10."}
+{"time": "09:43", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5040, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:43", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:43", "kind": "action", "who": "trader-3", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:43", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 50, "price": 5044}
+{"time": "09:44", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:44", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:44", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5049, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:44", "kind": "action", "who": "trader-2", "side": "buy", "shares": 50, "price": 5054, "why": "Port register shows 10 ships at berth", "notebook": [{"code": "order('buy', 50, 5054, 'Port register shows 10 ships at berth')", "shown": ""}]}
+{"time": "09:44", "kind": "action", "who": "trader-3", "side": "sell", "shares": 100, "price": 5044, "why": "one source is not enough", "notebook": [{"code": "order('sell', 100, 5044, 'one source is not enough')", "shown": ""}]}
+{"time": "09:45", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:45", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:45", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5049, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:45", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:45", "kind": "action", "who": "trader-3", "side": "sell", "shares": 100, "price": 5044, "why": "one source is not enough", "notebook": [{"code": "order('sell', 100, 5044, 'one source is not enough')", "shown": ""}]}
+{"time": "09:45", "kind": "fill", "who": "trader-2", "side": "buy", "shares": 50, "price": 5054}
+{"time": "09:45", "kind": "fill", "who": "trader-3", "side": "sell", "shares": 50, "price": 5054}
+{"time": "09:45", "kind": "fill", "who": "trader-1", "side": "buy", "shares": 40, "price": 5049}
+{"time": "09:45", "kind": "fill", "who": "trader-3", "side": "sell", "shares": 40, "price": 5049}
+{"time": "09:45", "kind": "fill", "who": "trader-3", "side": "sell", "shares": 10, "price": 5047}
+{"time": "09:46", "kind": "action", "who": "dispatcher", "divert": [], "why": "the berths can take them"}
+{"time": "09:46", "kind": "action", "who": "wire", "headline": "", "text": ""}
+{"time": "09:46", "kind": "action", "who": "trader-1", "side": "buy", "shares": 40, "price": 5052, "why": "the ships arrive on time", "notebook": [{"code": "watching.send(minutes[-1])", "shown": ""}]}
+{"time": "09:46", "kind": "action", "who": "trader-2", "side": "none", "shares": 0, "price": 0, "why": "", "notebook": [{"code": "order('none', 0, 0, '')", "shown": ""}]}
+{"time": "09:46", "kind": "action", "who": "trader-3", "side": "sell", "shares": 100, "price": 5047, "why": "one source is not enough", "notebook": [{"code": "order('sell', 100, 5047, 'one source is not enough')", "shown": ""}]}
+{"time": "09:46", "kind": "fill", "who": "trader-3", "side": "sell", "shares": 100, "price": 5051}

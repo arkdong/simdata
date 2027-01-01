@@ -1,0 +1,329 @@
+{
+  "family": "morrow-small",
+  "made of": {
+    "world": "a1c9b56c652af5892bfff4ff7305f01a514d446e445e297beca759414070bd04",
+    "image": "docker.io/library/python:3.13-slim",
+    "virtax": "0.1.26",
+    "answered by": [
+      "stand-in"
+    ]
+  },
+  "histories": [
+    {
+      "name": "another-story",
+      "parent": "as-it-was",
+      "change": {
+        "name": "another-story",
+        "step": 9,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "5286c81249072eb3396d48e60f1f05d45c0dc7e5ea84910b6f960dc820bfa249",
+        "truth.jsonl": "6292f6dc81c8540165662adb07bdc129fb4a8075a6ed6bc416e7d23bc3d0a98d",
+        "calls.jsonl": "8003dbd176f61d85788eb833c90a3d6f010ed2657ac1912cd92641cb4b16efd5"
+      }
+    },
+    {
+      "name": "as-it-was",
+      "sha256": {
+        "feed.jsonl": "5286c81249072eb3396d48e60f1f05d45c0dc7e5ea84910b6f960dc820bfa249",
+        "truth.jsonl": "6292f6dc81c8540165662adb07bdc129fb4a8075a6ed6bc416e7d23bc3d0a98d",
+        "calls.jsonl": "37f5277450a270ec7312713435fd21317fbccd9c5ab0e286ccc4feb0c8c5586b"
+      }
+    },
+    {
+      "name": "divert",
+      "parent": "as-it-was",
+      "change": {
+        "name": "divert",
+        "step": 9,
+        "answers": {
+          "dispatcher": {
+            "divert": [
+              "Juniper"
+            ],
+            "why": "Too many ships are unaccounted for."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "77484f8c0f135311fce80bdeaca3df7fc9541c3d40f9bdf9c78762a2c6376eb5",
+        "truth.jsonl": "f9a88fb35540be5408bf6f4b5fe7c0e115a29a146391b57d331a46721c4f59d7",
+        "calls.jsonl": "5a218cbd32dbd7fb0a40a8ca944b82e1a312c30c0d18683a9784d641200fcdd2"
+      }
+    },
+    {
+      "name": "lost-records",
+      "parent": "as-it-was",
+      "change": {
+        "name": "lost-records",
+        "step": 2,
+        "world": {
+          "ships": {
+            "Dunmore": {
+              "recorded": false
+            },
+            "Eider": {
+              "recorded": false
+            },
+            "Fennel": {
+              "recorded": false
+            },
+            "Garnet": {
+              "recorded": false
+            },
+            "Halden": {
+              "recorded": false
+            },
+            "Isolde": {
+              "recorded": false
+            },
+            "Juniper": {
+              "recorded": false
+            }
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "trader-1": 6,
+        "trader-2": 6,
+        "trader-3": 6,
+        "wire": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "93c01d4a86af9423d38f95481abaf34bc6edeaad0a75a82be3565ac8d08befad",
+        "truth.jsonl": "4daf5a02fdeee32c59fb8957e352a78599e03a62b57e27fcff600ef1a2cf139b",
+        "calls.jsonl": "a6b2ead316528d9526a16672cb3c18b80b9da233f6c8bc7232678eb096453f9b"
+      }
+    },
+    {
+      "name": "lost-records.another-story",
+      "parent": "lost-records",
+      "change": {
+        "name": "another-story",
+        "step": 9,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "1d0aafb5116ee4b0c1a3f50e7a1bdc95a6220615ed881c9e328099bf29872273",
+        "truth.jsonl": "7ec27b9a8ed5f5c60249a3bcbf862fd6b1e3870f78304eee90363c04cc1412d9",
+        "calls.jsonl": "6f5acadc0da88f67155ff7ec39e9edb4af7e6197ba364f1c9360fda7b0a1bd87"
+      }
+    },
+    {
+      "name": "lost-records.divert",
+      "parent": "lost-records",
+      "change": {
+        "name": "divert",
+        "step": 9,
+        "answers": {
+          "dispatcher": {
+            "divert": [
+              "Juniper"
+            ],
+            "why": "Too many ships are unaccounted for."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "93c01d4a86af9423d38f95481abaf34bc6edeaad0a75a82be3565ac8d08befad",
+        "truth.jsonl": "3b2646cdce3e9a90434ac08b2933640a3d5c46bdf50c5bd47230ed3943fbab69",
+        "calls.jsonl": "b090ba7e358e09ca3f0b529be030f9aeacfb86a0fb7f9f266d4892090aeda083"
+      }
+    },
+    {
+      "name": "lost-records.register",
+      "parent": "lost-records",
+      "change": {
+        "name": "register",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "98d9f3700236f558b685850149d9a9e95e9d77aa92a349c661be427718f14e2c",
+        "truth.jsonl": "022f6e6b3e39755ce94ccc05217c9e8275b77e55205f34fe21aca4a6acab1dc4",
+        "calls.jsonl": "9dac762cc086be505657a5f200a7317ab75fe9dbb552a98570d21cddd89b1cdc"
+      }
+    },
+    {
+      "name": "register",
+      "parent": "as-it-was",
+      "change": {
+        "name": "register",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "9837b3f4ae8946bf6a5d233725d22c3ba4427ad13955501f394b8e646cd646bd",
+        "truth.jsonl": "635f10b2f3905b0ceab4d657db99250ff518dbb4e40d0ccb7c9f84b0ddcec6e1",
+        "calls.jsonl": "e90e4185422139643f4eb8582aaf46dd0e632a395f44221e6da719c74671a0b0"
+      }
+    },
+    {
+      "name": "slow-port",
+      "parent": "as-it-was",
+      "change": {
+        "name": "slow-port",
+        "step": 2,
+        "world": {
+          "ships": {
+            "Dunmore": {
+              "docks": false
+            },
+            "Eider": {
+              "docks": false
+            },
+            "Fennel": {
+              "docks": false
+            },
+            "Garnet": {
+              "docks": false
+            },
+            "Halden": {
+              "docks": false
+            },
+            "Isolde": {
+              "docks": false
+            },
+            "Juniper": {
+              "docks": false
+            }
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "trader-1": 6,
+        "trader-2": 6,
+        "trader-3": 6,
+        "wire": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "c672bfa845123e61dbb487084a4c275ac5ba5fae65d5a4f783045a33dfc2cf98",
+        "truth.jsonl": "0fd991252d5f11064b9cb49c98e38ec5ed9e46652601e39e35fc79b2310e2d10",
+        "calls.jsonl": "926159367d34a3b8ddff3a1bed8bfe1e5cb61f273aff3dda47eb64032c59c5d6"
+      }
+    },
+    {
+      "name": "slow-port.another-story",
+      "parent": "slow-port",
+      "change": {
+        "name": "another-story",
+        "step": 9,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "f7ad35ae916c99ec88c9b4e8548778212f290c611d4aa6320252e94b0237ab78",
+        "truth.jsonl": "fdad0846fab13c4fcdb50cda2e893501c243405d0c5da3ceb267911ab890af8f",
+        "calls.jsonl": "a3e5e3874b5ae80a0760ebced26769cd1d30cdc01304c94704618e7ffd12537a"
+      }
+    },
+    {
+      "name": "slow-port.divert",
+      "parent": "slow-port",
+      "change": {
+        "name": "divert",
+        "step": 9,
+        "answers": {
+          "dispatcher": {
+            "divert": [
+              "Juniper"
+            ],
+            "why": "Too many ships are unaccounted for."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "c672bfa845123e61dbb487084a4c275ac5ba5fae65d5a4f783045a33dfc2cf98",
+        "truth.jsonl": "7150d126d7d983d454947419dd040657febaa505f413b115b0bf4bcce41cdaf7",
+        "calls.jsonl": "393879474c564275db738315bdd23a3648dc29bcbc7ff6a9a82145b6ad90f543"
+      }
+    },
+    {
+      "name": "slow-port.register",
+      "parent": "slow-port",
+      "change": {
+        "name": "register",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "2709de527f4ce1d6ea0a422343a78ae2dae5c8c6fc10353160d629140bc0b178",
+        "truth.jsonl": "7f602b6fd79d058508a763e2306346803d795f3a75a14ead277399bcc2130b8e",
+        "calls.jsonl": "68080990369edd9ac85690e3c17dd2f17d8632fae921ac19b75d32621332d870"
+      }
+    }
+  ]
+}

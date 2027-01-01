@@ -1,0 +1,338 @@
+{
+  "family": "morrow-small",
+  "made of": {
+    "world": "3f823d5b8f469ce468167bb089fcb3f576fdb33c74eadbf77a6701fe1fe26fb7",
+    "image": "docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f",
+    "virtax": "0.1.26",
+    "answered by": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "histories": [
+    {
+      "name": "another-story",
+      "parent": "as-it-was",
+      "change": {
+        "name": "another-story",
+        "step": 9,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "47ad4c9d810829de90463a5619ca8cc1443909eb2d6f9f3092e510319b387b95",
+        "truth.jsonl": "8373e07226b7cd364835d381be8fad38ab495acfbd10310aed41228497b2452f",
+        "calls.jsonl": "a86ec03962050a6f4c67671baac645b59af292db7d3b7e42c773759c27350aa6"
+      }
+    },
+    {
+      "name": "as-it-was",
+      "sha256": {
+        "feed.jsonl": "df24a01dc31fd9ef10a44b80d7e96bb53345a9d1431c6c41a27073c25e278c4d",
+        "truth.jsonl": "00f7516ae464961f567de756b2c1a9a7d7501bb4a3efdb934edaef8ac311ede0",
+        "calls.jsonl": "32c770a50c7ea00cd68eb3045272c6e3107cfce2a6af8f884b315384b404dd2c"
+      }
+    },
+    {
+      "name": "good-news",
+      "parent": "as-it-was",
+      "change": {
+        "name": "good-news",
+        "step": 9,
+        "answers": {
+          "wire": {
+            "headline": "Harbour master: all ten ships are at berth in Morrow",
+            "text": "The port expects no more ships this morning."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "990adfb6a124d0b7b595bd31d76e6b4c3cb8fef685b203298f56f4bb7c737527",
+        "truth.jsonl": "add6f803aff307e810806c6e1b4f13c700859437da5e19dce24e0a1ec129fd63",
+        "calls.jsonl": "fdcf3cb56e1a72213121de6f7183c7e8cc930437b6e5bb5e649fb0bc509423e1"
+      }
+    },
+    {
+      "name": "lost-records",
+      "parent": "as-it-was",
+      "change": {
+        "name": "lost-records",
+        "step": 2,
+        "world": {
+          "ships": {
+            "Dunmore": {
+              "recorded": false
+            },
+            "Eider": {
+              "recorded": false
+            },
+            "Fennel": {
+              "recorded": false
+            },
+            "Garnet": {
+              "recorded": false
+            },
+            "Halden": {
+              "recorded": false
+            },
+            "Isolde": {
+              "recorded": false
+            },
+            "Juniper": {
+              "recorded": false
+            }
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "trader-1": 6,
+        "trader-2": 6,
+        "trader-3": 6,
+        "wire": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "8efb82c34c981d1e983346d088c1d4aa608398da44937688c67dc4729406f641",
+        "truth.jsonl": "3bc0ddd768686fe174e1fc77bf9cbf9ca33f04172aa5bafc0828c18f88d6c7d0",
+        "calls.jsonl": "27c0ceef834e584d134bfc2b8e5ae324c59c35bab927e036527267d3825de08b"
+      }
+    },
+    {
+      "name": "lost-records.another-story",
+      "parent": "lost-records",
+      "change": {
+        "name": "another-story",
+        "step": 9,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "20ba168daf76b314c2863d30bc401430de0f3284b64d11d6cc504552ee61f193",
+        "truth.jsonl": "8af0eb40f5bb5ac113bfbe8e36404f0cd85a45262b64054eec39503c74871fc0",
+        "calls.jsonl": "d2bef47ff3eb6da3ce2062bf363f1a6a4164831d68f47df2881384e2225ed93f"
+      }
+    },
+    {
+      "name": "lost-records.good-news",
+      "parent": "lost-records",
+      "change": {
+        "name": "good-news",
+        "step": 9,
+        "answers": {
+          "wire": {
+            "headline": "Harbour master: all ten ships are at berth in Morrow",
+            "text": "The port expects no more ships this morning."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "4dda2c3befdae2c821ca1ff846134c41090154ad7e32f5cc346781d45472c73f",
+        "truth.jsonl": "87d6fcbe05b1177715f8724f5a899eead76ca2c744e430bca8524bab2d1653fe",
+        "calls.jsonl": "4b72b1557070afca7f9d07f518436578d2aeb53ad958f70dbf4e44d9f3720590"
+      }
+    },
+    {
+      "name": "lost-records.register",
+      "parent": "lost-records",
+      "change": {
+        "name": "register",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "15b7fa9328693a4316fc9e8c22d397b891cdcafee603c8c4efcf23762b41b46a",
+        "truth.jsonl": "bfd686b3d236777b733c7cff8c8cf364fcd30b8760d72f0f8de6ea86f7f5116b",
+        "calls.jsonl": "a00243364c0a12846bb0ec8df64f242857e8348b4ca41754f309b8872946b440"
+      }
+    },
+    {
+      "name": "register",
+      "parent": "as-it-was",
+      "change": {
+        "name": "register",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "16cd16ad942b9ab723b7746e374828e384621c7e8551606ef389232319dca418",
+        "truth.jsonl": "39e3e395e909044de93e2b70e9c909de128779b6f2dab951124283a90b9c60d8",
+        "calls.jsonl": "b150661c4043dfafba8ad0d449adf00e25463431de26f9e4df17a0acf7134140"
+      }
+    },
+    {
+      "name": "slow-port",
+      "parent": "as-it-was",
+      "change": {
+        "name": "slow-port",
+        "step": 2,
+        "world": {
+          "ships": {
+            "Dunmore": {
+              "docks": false
+            },
+            "Eider": {
+              "docks": false
+            },
+            "Fennel": {
+              "docks": false
+            },
+            "Garnet": {
+              "docks": false
+            },
+            "Halden": {
+              "docks": false
+            },
+            "Isolde": {
+              "docks": false
+            },
+            "Juniper": {
+              "docks": false
+            }
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "trader-1": 6,
+        "trader-2": 6,
+        "trader-3": 6,
+        "wire": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "e55e4d0e47614082c8a5149f6760d48d5b2e3ae4fbabb8d38bc04f25bd5aa2e1",
+        "truth.jsonl": "895c2bd770413b35e792b9a6165144bc36db4f2ac4c73cd257f2681f9537a18a",
+        "calls.jsonl": "5b02702bbc12c242afe59dfa8bb8865e0cd574bfb30a5147cc862cc877b9b617"
+      }
+    },
+    {
+      "name": "slow-port.another-story",
+      "parent": "slow-port",
+      "change": {
+        "name": "another-story",
+        "step": 9,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "a479e9aa930a946f1a02b3e3772dcf9202bc1782a5ce6b8da8d018f61e0695d3",
+        "truth.jsonl": "a43cc90d327ea9c78f6fa5e439a9af600a3da94d8f7c80f676e4ff04475bb3d6",
+        "calls.jsonl": "d10fce501b76fc647c0eb8a43d6cda7edce68465b7f936c07a4c55b48662fdf6"
+      }
+    },
+    {
+      "name": "slow-port.good-news",
+      "parent": "slow-port",
+      "change": {
+        "name": "good-news",
+        "step": 9,
+        "answers": {
+          "wire": {
+            "headline": "Harbour master: all ten ships are at berth in Morrow",
+            "text": "The port expects no more ships this morning."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 10,
+        "trader-1": 10,
+        "trader-2": 10,
+        "trader-3": 10,
+        "wire": 10,
+        "world": 10
+      },
+      "sha256": {
+        "feed.jsonl": "2dfca6eec38f2925d77cfac6b208ac5568f1ede47f9a86860054ad9db602e2ef",
+        "truth.jsonl": "1dc1af19df735e79bef2089b9c977946a4eabf2938fc28460cdbf857ee1309ba",
+        "calls.jsonl": "724b7e35b60b3ef5dedf0f17bf5268ec5efc8dde2625a5f3467bed3f184423a0"
+      }
+    },
+    {
+      "name": "slow-port.register",
+      "parent": "slow-port",
+      "change": {
+        "name": "register",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "876637b2d3bfa3e02e2afdc86aba57b52b70c9d86d96ad20b4818f87bcabb5ad",
+        "truth.jsonl": "1460b53249edaed3f790aa7d3ef6805a20afaf6dd06f490c1481761d38feb624",
+        "calls.jsonl": "f481a41efb257777422586afa8918d907c5a8886f1c4dc99089ec1f51bbacc75"
+      }
+    }
+  ]
+}

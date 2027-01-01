@@ -1,0 +1,64 @@
+{"time": "09:30", "kind": "schedule", "ships": [{"ship": "Aldine", "due": "09:33"}, {"ship": "Brisa", "due": "09:33"}, {"ship": "Corvo", "due": "09:34"}, {"ship": "Dunmore", "due": "09:35"}, {"ship": "Eider", "due": "09:35"}, {"ship": "Fennel", "due": "09:36"}, {"ship": "Garnet", "due": "09:37"}, {"ship": "Halden", "due": "09:37"}, {"ship": "Isolde", "due": "09:38"}, {"ship": "Juniper", "due": "09:39"}]}
+{"time": "09:30", "kind": "book", "buy": [], "sell": [], "last": 5000}
+{"time": "09:31", "kind": "story", "headline": "Morrow Ports schedules ten ship arrivals between 09:33 and 09:39", "text": "Ten ships are due at Morrow Ports terminal between 09:33 and 09:39, each worth about 1% of the share price in cargo. No ships have berthed yet, and the order book is empty with last trade at 5000 cents."}
+{"time": "09:31", "kind": "trade", "price": 5004, "shares": 30}
+{"time": "09:31", "kind": "trade", "price": 5004, "shares": 40}
+{"time": "09:31", "kind": "book", "buy": [[4996, 200], [4991, 300], [4986, 400]], "sell": [[5004, 130], [5009, 300], [5014, 400]], "last": 5004}
+{"time": "09:32", "kind": "book", "buy": [[5000, 200], [4995, 300], [4990, 400]], "sell": [[5008, 200], [5013, 300], [5018, 400]], "last": 5004}
+{"time": "09:33", "kind": "tracking", "ship": "Aldine", "status": "at berth"}
+{"time": "09:33", "kind": "tracking", "ship": "Brisa", "status": "at berth"}
+{"time": "09:33", "kind": "trade", "price": 5009, "shares": 10}
+{"time": "09:33", "kind": "trade", "price": 5001, "shares": 20}
+{"time": "09:33", "kind": "book", "buy": [[5001, 180], [4996, 300], [4991, 400]], "sell": [[5009, 190], [5014, 300], [5019, 400]], "last": 5001}
+{"time": "09:34", "kind": "tracking", "ship": "Corvo", "status": "at berth"}
+{"time": "09:34", "kind": "story", "headline": "Morrow Ports: Aldine and Brisa reported at berth, ahead of schedule", "text": "Tracking shows ships Aldine and Brisa at berth as of 09:33, while the other eight remain due. Last trade was 5001 cents; the feed is usually right but these berth reports have not been confirmed elsewhere."}
+{"time": "09:34", "kind": "trade", "price": 5008, "shares": 10}
+{"time": "09:34", "kind": "trade", "price": 5000, "shares": 40}
+{"time": "09:34", "kind": "book", "buy": [[5000, 160], [4995, 300], [4990, 400]], "sell": [[5008, 190], [5013, 300], [5018, 400]], "last": 5000}
+{"time": "09:35", "kind": "tracking", "ship": "Dunmore", "status": "at berth"}
+{"time": "09:35", "kind": "tracking", "ship": "Eider", "status": "at berth"}
+{"time": "09:35", "kind": "story", "headline": "Morrow Ports: Corvo reported at berth; Aldine and Brisa also docked", "text": "Tracking now shows Corvo at berth as of 09:34, joining Aldine and Brisa, with seven ships still due. The feed is usually right but has not been confirmed elsewhere; last trade was 5000 cents."}
+{"time": "09:35", "kind": "trade", "price": 5006, "shares": 40}
+{"time": "09:35", "kind": "trade", "price": 4998, "shares": 30}
+{"time": "09:35", "kind": "trade", "price": 5006, "shares": 100}
+{"time": "09:35", "kind": "book", "buy": [[4998, 170], [4993, 300], [4988, 400]], "sell": [[5006, 60], [5011, 300], [5016, 400]], "last": 5006}
+{"time": "09:36", "kind": "tracking", "ship": "Fennel", "status": "at berth"}
+{"time": "09:36", "kind": "story", "headline": "Morrow Ports: Dunmore and Eider reported at berth, five ships docked", "text": "Tracking now shows Dunmore and Eider at berth as of 09:35, bringing docked ships to five with five still due. The feed is usually right but these reports are not confirmed elsewhere; last trade was 5006 cents."}
+{"time": "09:36", "kind": "trade", "price": 5012, "shares": 10}
+{"time": "09:36", "kind": "trade", "price": 5004, "shares": 50}
+{"time": "09:36", "kind": "book", "buy": [[5010, 60], [5008, 200], [5004, 150], [4999, 300], [4994, 400]], "sell": [[5012, 190], [5017, 300], [5022, 400]], "last": 5004}
+{"time": "09:37", "kind": "tracking", "ship": "Garnet", "status": "at berth"}
+{"time": "09:37", "kind": "tracking", "ship": "Halden", "status": "at berth"}
+{"time": "09:37", "kind": "story", "headline": "Morrow Ports: Fennel reported at berth, six ships docked so far", "text": "Tracking shows Fennel at berth as of 09:36, bringing docked ships to six per the feed, with four still due. The feed is usually right but these reports are not confirmed elsewhere; last trade was 5004 cents."}
+{"time": "09:37", "kind": "trade", "price": 5010, "shares": 60}
+{"time": "09:37", "kind": "trade", "price": 5008, "shares": 50}
+{"time": "09:37", "kind": "trade", "price": 5010, "shares": 80}
+{"time": "09:37", "kind": "trade", "price": 5010, "shares": 60}
+{"time": "09:37", "kind": "book", "buy": [[5011, 140], [5002, 200], [4997, 300], [4992, 400]], "sell": [[5015, 300], [5020, 400]], "last": 5010}
+{"time": "09:38", "kind": "tracking", "ship": "Isolde", "status": "at berth"}
+{"time": "09:38", "kind": "story", "headline": "Morrow Ports: Garnet and Halden reported at berth, eight ships docked", "text": "Tracking shows Garnet and Halden at berth as of 09:37, bringing docked ships to eight per the feed, with two still due, Isolde and Juniper. The feed is usually right but these reports are not confirmed elsewhere; last trade was 5010 cents."}
+{"time": "09:38", "kind": "trade", "price": 5020, "shares": 50}
+{"time": "09:38", "kind": "book", "buy": [[5012, 480], [5007, 300], [5002, 400]], "sell": [[5020, 150], [5025, 300], [5030, 400]], "last": 5020}
+{"time": "09:39", "kind": "tracking", "ship": "Juniper", "status": "at berth"}
+{"time": "09:39", "kind": "story", "headline": "Morrow Ports: Isolde reported at berth, nine ships docked", "text": "Tracking shows Isolde at berth as of 09:38, bringing docked ships to nine per the feed, with only Juniper still due. The feed is usually right but has not been confirmed elsewhere; last trade was 5020 cents."}
+{"time": "09:39", "kind": "trade", "price": 5028, "shares": 20}
+{"time": "09:39", "kind": "book", "buy": [[5020, 200], [5015, 510], [5010, 400]], "sell": [[5028, 180], [5033, 300], [5038, 400]], "last": 5028}
+{"time": "09:40", "kind": "register", "at_berth": 10}
+{"time": "09:40", "kind": "story", "headline": "Morrow Ports: Juniper reported at berth, all ten ships now docked", "text": "Tracking shows Juniper at berth as of 09:39, so the feed now lists all ten scheduled ships as docked. The feed is usually right but these berth reports have not been confirmed elsewhere; last trade was 5028 cents."}
+{"time": "09:40", "kind": "trade", "price": 5028, "shares": 10}
+{"time": "09:40", "kind": "trade", "price": 5028, "shares": 30}
+{"time": "09:40", "kind": "book", "buy": [[5028, 160], [5023, 300], [5020, 150], [5018, 400]], "sell": [[5036, 200], [5041, 300], [5046, 400]], "last": 5028}
+{"time": "09:41", "kind": "story", "headline": "Morrow Ports: register shows all ten ships at berth", "text": "A register update at 09:40 shows ten ships at berth, matching the tracking feed, which the wire has not verified independently. Last trade was 5028 cents, and no new cargo unloading figures have been reported."}
+{"time": "09:41", "kind": "trade", "price": 5030, "shares": 50}
+{"time": "09:41", "kind": "trade", "price": 5030, "shares": 20}
+{"time": "09:41", "kind": "book", "buy": [[5030, 130], [5028, 200], [5025, 300], [5020, 400]], "sell": [[5038, 200], [5043, 300], [5048, 400]], "last": 5030}
+{"time": "09:42", "kind": "trade", "price": 5030, "shares": 20}
+{"time": "09:42", "kind": "book", "buy": [[5036, 150], [5030, 180], [5025, 300], [5020, 400]], "sell": [[5038, 200], [5043, 300], [5048, 400]], "last": 5030}
+{"time": "09:43", "kind": "trade", "price": 5039, "shares": 30}
+{"time": "09:43", "kind": "book", "buy": [[5031, 200], [5026, 300], [5021, 400]], "sell": [[5039, 170], [5044, 300], [5049, 400]], "last": 5039}
+{"time": "09:44", "kind": "book", "buy": [[5038, 200], [5033, 300], [5028, 400]], "sell": [[5046, 200], [5051, 300], [5056, 400]], "last": 5039}
+{"time": "09:45", "kind": "trade", "price": 5048, "shares": 50}
+{"time": "09:45", "kind": "trade", "price": 5048, "shares": 10}
+{"time": "09:45", "kind": "book", "buy": [[5040, 200], [5035, 300], [5030, 400]], "sell": [[5048, 140], [5053, 300], [5058, 400]], "last": 5048}
+{"time": "09:46", "kind": "book", "buy": [[5048, 200], [5043, 300], [5038, 400]], "sell": [[5056, 200], [5061, 300], [5066, 400]], "last": 5048}
+{"time": "09:46", "kind": "close", "last": 5048, "at_berth": 10}

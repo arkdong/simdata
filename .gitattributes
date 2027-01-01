@@ -1,0 +1,2 @@
+# Recorded runs: data, not code. Kept byte for byte, because SHA256SUMS holds their checksums.
+runs/** linguist-generated -text

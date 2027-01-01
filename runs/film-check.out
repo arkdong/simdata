@@ -1,0 +1,15 @@
+Script started on 2026-12-29 22:13:10+00:00 [COMMAND="simdata check" TERM="tmux-256color" TTY="/dev/pts/2" COLUMNS="100" LINES="30"]
+   1.78 s  a toy program runs in a machine
+   0.51 s  it asks a model something, and waits
+   0.18 s  its machine is frozen
+   0.19 s  a copy is made
+   0.18 s  another copy is made
+   0.00 s  left: knows the number, and was told left, first
+   0.08 s  right: knows the number, and was told right, first, first
+   0.00 s  first: knows the number, and was told first, first, first
+   0.24 s  the first copy is frozen in turn, and removed
+   0.18 s  a copy of the copy is made from the point that is left
+   0.06 s  again: knows the number, and was told left, first, again
+   3.39 s  in all
+
+Script done on 2026-12-29 22:13:21+00:00 [COMMAND_EXIT_CODE="0"]

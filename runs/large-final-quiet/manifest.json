@@ -1,0 +1,4533 @@
+{
+  "family": "morrow-large",
+  "made of": {
+    "world": "95378307e67c200d96044dec7fe51737370961809af53f37c3fcb81b062a489a",
+    "image": "docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f",
+    "virtax": "0.1.26",
+    "answered by": [
+      "stand-in"
+    ]
+  },
+  "histories": [
+    {
+      "name": "another-story",
+      "parent": "as-it-was",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "55fbeb45c52227a08044a2b784ace2816d02f2c45ad41e7d0a5c206961a893c7",
+        "truth.jsonl": "ac5d13aba744212fd7f92ca5711b176d5cb46e649229070e8170b67da748d7d4",
+        "calls.jsonl": "52bc2fc9253a8f0b5a731049d0011f94a24f67f428c7891b59203c11abdeb607"
+      }
+    },
+    {
+      "name": "another-story.no-maker",
+      "parent": "another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4e360a43e29f6ba8bfa0b7e9840a3b9fa0396ec30fefc0f7905fd496d48a2c63",
+        "truth.jsonl": "201d0295c133d77e7c6272579570aecb75a9c11418140ddac62d8ed8f23d51dd",
+        "calls.jsonl": "321578390092d83277dd0a3ee79a62d623f1e97639caa6a1abc142490186e5a2"
+      }
+    },
+    {
+      "name": "another-story.other-replies",
+      "parent": "another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "55fbeb45c52227a08044a2b784ace2816d02f2c45ad41e7d0a5c206961a893c7",
+        "truth.jsonl": "ac5d13aba744212fd7f92ca5711b176d5cb46e649229070e8170b67da748d7d4",
+        "calls.jsonl": "582369544fd7b33884c226c16b0b6184e9a246ab3b6b48bf506d918a75892022"
+      }
+    },
+    {
+      "name": "another-story.other-replies.no-maker",
+      "parent": "another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4e360a43e29f6ba8bfa0b7e9840a3b9fa0396ec30fefc0f7905fd496d48a2c63",
+        "truth.jsonl": "201d0295c133d77e7c6272579570aecb75a9c11418140ddac62d8ed8f23d51dd",
+        "calls.jsonl": "96b3968954401aca5da6c73c1ceae42033fcc105dcb00ac366ee93f2ef921935"
+      }
+    },
+    {
+      "name": "as-it-was",
+      "sha256": {
+        "feed.jsonl": "55fbeb45c52227a08044a2b784ace2816d02f2c45ad41e7d0a5c206961a893c7",
+        "truth.jsonl": "ac5d13aba744212fd7f92ca5711b176d5cb46e649229070e8170b67da748d7d4",
+        "calls.jsonl": "9c79063b180193c2a26acc3816738a24000a9530ab121aba0759a43010ec2832"
+      }
+    },
+    {
+      "name": "divert",
+      "parent": "as-it-was",
+      "change": {
+        "name": "divert",
+        "step": 5,
+        "answers": {
+          "dispatcher": {
+            "divert": [
+              "Fennel",
+              "Garnet",
+              "Halden",
+              "Isolde",
+              "Juniper"
+            ],
+            "why": "The berths are needed for other work."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "world": 6,
+        "trader-1": 7,
+        "trader-2": 7,
+        "trader-3": 7,
+        "wire": 7
+      },
+      "sha256": {
+        "feed.jsonl": "28be72728c862cbb173987c1d49b5a0c16d5017c01500d95b2e4eed496ada3ce",
+        "truth.jsonl": "f7386c93dd382037fe941698d930f4695f5853f4c0581a649935a2d3793673d2",
+        "calls.jsonl": "7afe9259d1468212f99e6929005ad4b7054e91fdc85eb2f85f96d7c9a527a060"
+      }
+    },
+    {
+      "name": "divert.another-story",
+      "parent": "divert",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "28be72728c862cbb173987c1d49b5a0c16d5017c01500d95b2e4eed496ada3ce",
+        "truth.jsonl": "f7386c93dd382037fe941698d930f4695f5853f4c0581a649935a2d3793673d2",
+        "calls.jsonl": "6ef32c498ba0473cbb51aa9bce37f6bd7f84e148b32a44772a0879f6d9d35809"
+      }
+    },
+    {
+      "name": "divert.another-story.no-maker",
+      "parent": "divert.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "f9fbac6823ad2d7f959e2edf8d5a9b9342e0c5a51adc90bb46099b7d6fc9be6a",
+        "truth.jsonl": "5e0aadcb5364a066c0048faa5b83a2c04524e30c813ee8038dd5244236c8dbc6",
+        "calls.jsonl": "bafd5f8114deae21e50225f0b0bc5052706658329df00ee53df024e4ef6d106b"
+      }
+    },
+    {
+      "name": "divert.another-story.other-replies",
+      "parent": "divert.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "28be72728c862cbb173987c1d49b5a0c16d5017c01500d95b2e4eed496ada3ce",
+        "truth.jsonl": "f7386c93dd382037fe941698d930f4695f5853f4c0581a649935a2d3793673d2",
+        "calls.jsonl": "7b170f0d1a30d0aa2adc01e2735bd15ff3d8aeea13e9b20bdbe667eb92aee671"
+      }
+    },
+    {
+      "name": "divert.another-story.other-replies.no-maker",
+      "parent": "divert.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "f9fbac6823ad2d7f959e2edf8d5a9b9342e0c5a51adc90bb46099b7d6fc9be6a",
+        "truth.jsonl": "5e0aadcb5364a066c0048faa5b83a2c04524e30c813ee8038dd5244236c8dbc6",
+        "calls.jsonl": "0ef65e6c61f9d57ed8ad7a2c2ae600496261ea78530cccec5e3f0901459ffed6"
+      }
+    },
+    {
+      "name": "divert.no-maker",
+      "parent": "divert",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "f9fbac6823ad2d7f959e2edf8d5a9b9342e0c5a51adc90bb46099b7d6fc9be6a",
+        "truth.jsonl": "5e0aadcb5364a066c0048faa5b83a2c04524e30c813ee8038dd5244236c8dbc6",
+        "calls.jsonl": "8972b9e4d1d1aa15692ca6548898dd20102ed79071f22253d72dc8ea5e5d56c1"
+      }
+    },
+    {
+      "name": "divert.other-replies",
+      "parent": "divert",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "28be72728c862cbb173987c1d49b5a0c16d5017c01500d95b2e4eed496ada3ce",
+        "truth.jsonl": "f7386c93dd382037fe941698d930f4695f5853f4c0581a649935a2d3793673d2",
+        "calls.jsonl": "3e7d7c6a805a0dcb67c04692b794d3beb1fadb973da94915042f36ab1f0d2ab1"
+      }
+    },
+    {
+      "name": "divert.other-replies.no-maker",
+      "parent": "divert.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "f9fbac6823ad2d7f959e2edf8d5a9b9342e0c5a51adc90bb46099b7d6fc9be6a",
+        "truth.jsonl": "5e0aadcb5364a066c0048faa5b83a2c04524e30c813ee8038dd5244236c8dbc6",
+        "calls.jsonl": "4848df26e6b2bf579199fe5b8ea936ca54e57bbc71b7e62389260e2b89a06f8d"
+      }
+    },
+    {
+      "name": "divert.register-0940",
+      "parent": "divert",
+      "change": {
+        "name": "register-0940",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "14e73e4f0bc90cee1d3fe91af7ae0d18a16cf3deb71e5e472c877fa7b190d091",
+        "truth.jsonl": "93367280b2669d184411f6a9c555788053bea3bb7cc1ec01d7e93baa0efb6271",
+        "calls.jsonl": "b08ea5c2e06282968fa3df80fb3e843c3094bd31e5e5405271da1a219cd2a53f"
+      }
+    },
+    {
+      "name": "divert.register-0940.another-story",
+      "parent": "divert.register-0940",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "14e73e4f0bc90cee1d3fe91af7ae0d18a16cf3deb71e5e472c877fa7b190d091",
+        "truth.jsonl": "93367280b2669d184411f6a9c555788053bea3bb7cc1ec01d7e93baa0efb6271",
+        "calls.jsonl": "b1a04714ce565fba50b8a6ae60f4533358911ba40dbbd7b38782229139fb3216"
+      }
+    },
+    {
+      "name": "divert.register-0940.another-story.no-maker",
+      "parent": "divert.register-0940.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "5bcce0edd95ee14defdd8cac991984562e4c4547c8ce5812d982d785c56bc83a",
+        "truth.jsonl": "f168da2eeab321cd68f69fa5b1a127b0238a4ba3395dbe1741d8b1a7ff036794",
+        "calls.jsonl": "b4f25cdda890c4c52c995532283c35d0f0b2c2d50cce39c89e23f92b38466889"
+      }
+    },
+    {
+      "name": "divert.register-0940.another-story.other-replies",
+      "parent": "divert.register-0940.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "e58fc29296ed81fa9e162773387b756cce7e3b3144929f4754b44aa988017f5d",
+        "truth.jsonl": "44e69ffb9be612149ac2578ab07e4ac1e59e65cb8ac3a0bb1f396f17199db652",
+        "calls.jsonl": "6b59f90abc3d11e7db36f8339e1a92e11a79889279c1fe747c5c00bdd701e144"
+      }
+    },
+    {
+      "name": "divert.register-0940.another-story.other-replies.no-maker",
+      "parent": "divert.register-0940.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "985f5fcde435cca5d8a2833f06c55f16e63a5608e6aba9eded8d18daf9ad458b",
+        "truth.jsonl": "a2f2353f0228162bec8aafc06e91ccefadb5fdf2f3144d2b70d308e26d303586",
+        "calls.jsonl": "24e3303345f731f1f8959a22ffee5fb8777ced1274e51eb53f59b1fc4d6bb96d"
+      }
+    },
+    {
+      "name": "divert.register-0940.no-maker",
+      "parent": "divert.register-0940",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "5bcce0edd95ee14defdd8cac991984562e4c4547c8ce5812d982d785c56bc83a",
+        "truth.jsonl": "f168da2eeab321cd68f69fa5b1a127b0238a4ba3395dbe1741d8b1a7ff036794",
+        "calls.jsonl": "c05f0d1945492afb7b563574c62435c783ff0f1567b7491d10c90841c9db0a2e"
+      }
+    },
+    {
+      "name": "divert.register-0940.other-replies",
+      "parent": "divert.register-0940",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "e58fc29296ed81fa9e162773387b756cce7e3b3144929f4754b44aa988017f5d",
+        "truth.jsonl": "44e69ffb9be612149ac2578ab07e4ac1e59e65cb8ac3a0bb1f396f17199db652",
+        "calls.jsonl": "771165be19b1a67b46863192493ff795713b7d3df4a118cd295c656e27cd6014"
+      }
+    },
+    {
+      "name": "divert.register-0940.other-replies.no-maker",
+      "parent": "divert.register-0940.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "985f5fcde435cca5d8a2833f06c55f16e63a5608e6aba9eded8d18daf9ad458b",
+        "truth.jsonl": "a2f2353f0228162bec8aafc06e91ccefadb5fdf2f3144d2b70d308e26d303586",
+        "calls.jsonl": "8c0bcc3756591253a0a7c90fbfdd047e4a4413f95484fda58240beab2c36cc50"
+      }
+    },
+    {
+      "name": "divert.register-0942",
+      "parent": "divert",
+      "change": {
+        "name": "register-0942",
+        "step": 9,
+        "world": {
+          "register": 12
+        }
+      },
+      "reached": {
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-2": 13,
+        "trader-3": 13,
+        "wire": 13,
+        "world": 13
+      },
+      "sha256": {
+        "feed.jsonl": "eca2f6026de49b3e1829dc98d62eb13bfb49033e32918dee844989fb8aeeb9b5",
+        "truth.jsonl": "2d4365bf7cb54519b9726ed848e3ae937743811647af76718f7d6edf414be510",
+        "calls.jsonl": "f7747659d85879b222c48bda3ffa310ee0adaef02e06aeede5c8d824092d11fa"
+      }
+    },
+    {
+      "name": "divert.register-0942.another-story",
+      "parent": "divert.register-0942",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "eca2f6026de49b3e1829dc98d62eb13bfb49033e32918dee844989fb8aeeb9b5",
+        "truth.jsonl": "2d4365bf7cb54519b9726ed848e3ae937743811647af76718f7d6edf414be510",
+        "calls.jsonl": "c409002dbe97acaf6a4b088297ce5f76594d32b4623617f1cf4285042489fc3d"
+      }
+    },
+    {
+      "name": "divert.register-0942.another-story.no-maker",
+      "parent": "divert.register-0942.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "687d3a67f1947c7c8115721eb841fa09f4821bfa264ce81990e59aa992dba34c",
+        "truth.jsonl": "9e6f8d0a9b4a756cace78b62add9ee84acacc9c95e3469547822d432e7b095cb",
+        "calls.jsonl": "bf617a94bb3566b3bb5d43e6958ff32a11fb69034576726e293e8bd1671bd418"
+      }
+    },
+    {
+      "name": "divert.register-0942.another-story.other-replies",
+      "parent": "divert.register-0942.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "eca2f6026de49b3e1829dc98d62eb13bfb49033e32918dee844989fb8aeeb9b5",
+        "truth.jsonl": "2d4365bf7cb54519b9726ed848e3ae937743811647af76718f7d6edf414be510",
+        "calls.jsonl": "378c66e1d09929c8d3764533e50219d917ce66c9a671d4fca6587c26d2f20bbe"
+      }
+    },
+    {
+      "name": "divert.register-0942.another-story.other-replies.no-maker",
+      "parent": "divert.register-0942.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "687d3a67f1947c7c8115721eb841fa09f4821bfa264ce81990e59aa992dba34c",
+        "truth.jsonl": "9e6f8d0a9b4a756cace78b62add9ee84acacc9c95e3469547822d432e7b095cb",
+        "calls.jsonl": "e981a626427b0f5e50787882f724280ab8fe1e7426ea0fff756886c04195f86b"
+      }
+    },
+    {
+      "name": "divert.register-0942.no-maker",
+      "parent": "divert.register-0942",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "687d3a67f1947c7c8115721eb841fa09f4821bfa264ce81990e59aa992dba34c",
+        "truth.jsonl": "9e6f8d0a9b4a756cace78b62add9ee84acacc9c95e3469547822d432e7b095cb",
+        "calls.jsonl": "e64e77a5f31444335092309b2fa451be6f8c9ecde83e1475e82a37a6bd5f2664"
+      }
+    },
+    {
+      "name": "divert.register-0942.other-replies",
+      "parent": "divert.register-0942",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "eca2f6026de49b3e1829dc98d62eb13bfb49033e32918dee844989fb8aeeb9b5",
+        "truth.jsonl": "2d4365bf7cb54519b9726ed848e3ae937743811647af76718f7d6edf414be510",
+        "calls.jsonl": "0a839b7f3a0f1517fae9d3143983c5ea76975db44f541eb7ab43cb0d6501c97e"
+      }
+    },
+    {
+      "name": "divert.register-0942.other-replies.no-maker",
+      "parent": "divert.register-0942.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "687d3a67f1947c7c8115721eb841fa09f4821bfa264ce81990e59aa992dba34c",
+        "truth.jsonl": "9e6f8d0a9b4a756cace78b62add9ee84acacc9c95e3469547822d432e7b095cb",
+        "calls.jsonl": "1c780e4bedcc4b41af28a28559617c19795c5788de510c6467d68ecadbd4cc7b"
+      }
+    },
+    {
+      "name": "divert.register-0944",
+      "parent": "divert",
+      "change": {
+        "name": "register-0944",
+        "step": 9,
+        "world": {
+          "register": 14
+        }
+      },
+      "reached": {
+        "dispatcher": 15,
+        "trader-1": 15,
+        "trader-2": 15,
+        "trader-3": 15,
+        "wire": 15,
+        "world": 15
+      },
+      "sha256": {
+        "feed.jsonl": "e1735fd687d2223a71a24904964f56f92eb500f34e61e6b881bf4f47144ebe94",
+        "truth.jsonl": "f6d12de92d13a09d936d16a617bf80d2d4525f8d2f2da396ef8a6e39728e3c48",
+        "calls.jsonl": "f9558e25c530eca0bccf19e8ec306bdfbd7b2a25868fcb4d6c9cf7e96ba73ce0"
+      }
+    },
+    {
+      "name": "divert.register-0944.another-story",
+      "parent": "divert.register-0944",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "e1735fd687d2223a71a24904964f56f92eb500f34e61e6b881bf4f47144ebe94",
+        "truth.jsonl": "f6d12de92d13a09d936d16a617bf80d2d4525f8d2f2da396ef8a6e39728e3c48",
+        "calls.jsonl": "fd506333e3f58eb67cd9fb6d8d2ae36b9c1cd51d4d676ce2c723f490292b8782"
+      }
+    },
+    {
+      "name": "divert.register-0944.another-story.no-maker",
+      "parent": "divert.register-0944.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "78edbe816969033d12ac348115aa586382a2b4bf4b40dd66a05eb0be7293deba",
+        "truth.jsonl": "6064272c699c5e971b490d51c8ca7ec9cbef6a2553289ddeff4b138a902caa49",
+        "calls.jsonl": "3adb22dd209643e9a03dc582d33823fd860bc9be728b796ddb6e6326ed180b13"
+      }
+    },
+    {
+      "name": "divert.register-0944.another-story.other-replies",
+      "parent": "divert.register-0944.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "e1735fd687d2223a71a24904964f56f92eb500f34e61e6b881bf4f47144ebe94",
+        "truth.jsonl": "f6d12de92d13a09d936d16a617bf80d2d4525f8d2f2da396ef8a6e39728e3c48",
+        "calls.jsonl": "fe6c50a4c9e491c6491f3319878f353be1b11b41af42a745e502f64db53e76b9"
+      }
+    },
+    {
+      "name": "divert.register-0944.another-story.other-replies.no-maker",
+      "parent": "divert.register-0944.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "78edbe816969033d12ac348115aa586382a2b4bf4b40dd66a05eb0be7293deba",
+        "truth.jsonl": "6064272c699c5e971b490d51c8ca7ec9cbef6a2553289ddeff4b138a902caa49",
+        "calls.jsonl": "dccd383a78bab6a9acc932823e4c435b466b31c5a09d906654ecff65c40b415b"
+      }
+    },
+    {
+      "name": "divert.register-0944.no-maker",
+      "parent": "divert.register-0944",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "78edbe816969033d12ac348115aa586382a2b4bf4b40dd66a05eb0be7293deba",
+        "truth.jsonl": "6064272c699c5e971b490d51c8ca7ec9cbef6a2553289ddeff4b138a902caa49",
+        "calls.jsonl": "b4e069c43bd9401c28b6fe22b000592c497d0298a0fc8c65845773af6bc92c4b"
+      }
+    },
+    {
+      "name": "divert.register-0944.other-replies",
+      "parent": "divert.register-0944",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "e1735fd687d2223a71a24904964f56f92eb500f34e61e6b881bf4f47144ebe94",
+        "truth.jsonl": "f6d12de92d13a09d936d16a617bf80d2d4525f8d2f2da396ef8a6e39728e3c48",
+        "calls.jsonl": "e94bd5d02886783f93ce022df1660921c3bed8546c266805bd4a0921955df35b"
+      }
+    },
+    {
+      "name": "divert.register-0944.other-replies.no-maker",
+      "parent": "divert.register-0944.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "78edbe816969033d12ac348115aa586382a2b4bf4b40dd66a05eb0be7293deba",
+        "truth.jsonl": "6064272c699c5e971b490d51c8ca7ec9cbef6a2553289ddeff4b138a902caa49",
+        "calls.jsonl": "9d6bf561f26e570be3796b67b0488f5a75a8cda231379af23c9c53ac85a8e5ea"
+      }
+    },
+    {
+      "name": "lost-records",
+      "parent": "as-it-was",
+      "change": {
+        "name": "lost-records",
+        "step": 2,
+        "world": {
+          "ships": {
+            "Dunmore": {
+              "recorded": false
+            },
+            "Eider": {
+              "recorded": false
+            },
+            "Fennel": {
+              "recorded": false
+            },
+            "Garnet": {
+              "recorded": false
+            },
+            "Halden": {
+              "recorded": false
+            },
+            "Isolde": {
+              "recorded": false
+            },
+            "Juniper": {
+              "recorded": false
+            }
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "trader-1": 6,
+        "trader-2": 6,
+        "trader-3": 6,
+        "wire": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "a768ea3215b4f5d148f76bb980b9431bcac5b37337b85c310465a3eba346f7d0",
+        "truth.jsonl": "5db4b64e16b2461a10dd4782d88f7725de6e514f3d147632c73f617a569cca8e",
+        "calls.jsonl": "1e63b5beddf845d488a24f777b961e69b3f89a2c414c3c56bfac9a316fd3c4a4"
+      }
+    },
+    {
+      "name": "lost-records.another-story",
+      "parent": "lost-records",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "d9c962d7fb2afba20eebb9b49fd4747a2d38a8a1bf32b240a697ae23a717dce9",
+        "truth.jsonl": "991cf9ccc4d634bc3bed3297af4842aa07be6df3355d5a9c0f4bc671ba4b7388",
+        "calls.jsonl": "83b801b46590c4abfc24e67eed2f6dfbd022d9fd0010bfb220390ee03ae4ee22"
+      }
+    },
+    {
+      "name": "lost-records.another-story.no-maker",
+      "parent": "lost-records.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "be35254479f58b729f76a3921228726680d13963399e536c324488d3230cdb5d",
+        "truth.jsonl": "1c6479bf8c33b75782c1bb3519507fe74d7fdf9e0b35d4d7907b26cf9b910280",
+        "calls.jsonl": "076bbb58d985c86e6080de2973a6d4675d77fb90e829b40605040790d60d0a39"
+      }
+    },
+    {
+      "name": "lost-records.another-story.other-replies",
+      "parent": "lost-records.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "7d28ff792a476b7904a8f735d1beeb65361ba713d2367e6f1bbbb8c74e6eafd4",
+        "truth.jsonl": "aa2f8b1e89e60a1a3c8b3787546f82d54591e14cae422965b650b7a0368f1921",
+        "calls.jsonl": "008e964b0779344f0daa165f14ca91244f3f57301b1a406ab4262bc48255030b"
+      }
+    },
+    {
+      "name": "lost-records.another-story.other-replies.no-maker",
+      "parent": "lost-records.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4225f2b7b79d65d5f6366d90874a54e0dd4a00add74bb2e2100b58bf9842e77f",
+        "truth.jsonl": "5786d1a7e356143a809fb3cc8d5339850cec50e679b8958865963cc605b81e99",
+        "calls.jsonl": "14ef3899627f0e93e0da5aba39f9262740dbb53332db8d9d430337767411c661"
+      }
+    },
+    {
+      "name": "lost-records.divert",
+      "parent": "lost-records",
+      "change": {
+        "name": "divert",
+        "step": 5,
+        "answers": {
+          "dispatcher": {
+            "divert": [
+              "Fennel",
+              "Garnet",
+              "Halden",
+              "Isolde",
+              "Juniper"
+            ],
+            "why": "The berths are needed for other work."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "056a1c63f50e8cd4ae825c7f76a52fc634068c12206d8c02c9aab1d213526b56",
+        "truth.jsonl": "08c191336e46eaa64c1e7ec8f9e182d35f51ff6a496bcd5db583a2f54bb4ee4f",
+        "calls.jsonl": "0bb97aed24af1aa505b321fd659a4e538720e1da758b308ae30a38e14dd5f313"
+      }
+    },
+    {
+      "name": "lost-records.divert.another-story",
+      "parent": "lost-records.divert",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "460183ab50855ecb9f772b2cda2272f6663c39c8f8f160f6ff85b7de4e65d70e",
+        "truth.jsonl": "3574ffaf82378be35903c7e105ffcbf868d051fc6210f05275012805e083a5d7",
+        "calls.jsonl": "a33c49f749cc4a8a5aa4da7dd0f2dee814744f6cdd661dd6694200e79619964d"
+      }
+    },
+    {
+      "name": "lost-records.divert.another-story.no-maker",
+      "parent": "lost-records.divert.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "8f65b91125989b8773246f477659a800dc49fd95047d776b585ecf8ceeed3a9a",
+        "truth.jsonl": "e83be3f7b0778d2198be0b2429d7d6b0d350f3688d0e8cb2044c93c67b3ec71b",
+        "calls.jsonl": "84fcf05a76e224969c417d9cedb4dfe1395281389579845740795147b37e46f9"
+      }
+    },
+    {
+      "name": "lost-records.divert.another-story.other-replies",
+      "parent": "lost-records.divert.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "8124342b3a5139d0e293b6103039170b54c1757e36a4a44542e5f4d6ad3e0cb9",
+        "truth.jsonl": "1e0add7895c223b15030f0b13f686d8d641115a110d6b8d806140bf2ae42f9db",
+        "calls.jsonl": "f5b2995f48297c855caee5199d1b53cb450d78c83b986dd4badd8d46f74d2a36"
+      }
+    },
+    {
+      "name": "lost-records.divert.another-story.other-replies.no-maker",
+      "parent": "lost-records.divert.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "7046b574ddbd3a2025c55ce8ca57863a0d772b7e81affcc334593aad79104a8a",
+        "truth.jsonl": "bb0ceaf3f3d8dacc7f7996eaafe91a3b2fadea8c95709a6ce7345d97b21517d6",
+        "calls.jsonl": "38a695ff9d65cc8610de956d9ced3fb16a95ef9133b0b7981567657cbdeb1c48"
+      }
+    },
+    {
+      "name": "lost-records.divert.no-maker",
+      "parent": "lost-records.divert",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4d85562d5fe6a67b1a5549d49d4af37db758c9a9561421a4a33a0fa311ce57c9",
+        "truth.jsonl": "dc1ad069109dae7d94ab910ca2d6f1fd0eaca49d9a588604a84f6136796af243",
+        "calls.jsonl": "6e699840bf1f7f4c529bea7d9ff4ddcf57b8d6d0f0c95357fe68658ee182a89c"
+      }
+    },
+    {
+      "name": "lost-records.divert.other-replies",
+      "parent": "lost-records.divert",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "056a1c63f50e8cd4ae825c7f76a52fc634068c12206d8c02c9aab1d213526b56",
+        "truth.jsonl": "08c191336e46eaa64c1e7ec8f9e182d35f51ff6a496bcd5db583a2f54bb4ee4f",
+        "calls.jsonl": "46a5aa8ec684d778cb4b2f2fe25ac2482bca1cc05d636aa59c87b7e5eff66293"
+      }
+    },
+    {
+      "name": "lost-records.divert.other-replies.no-maker",
+      "parent": "lost-records.divert.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4d85562d5fe6a67b1a5549d49d4af37db758c9a9561421a4a33a0fa311ce57c9",
+        "truth.jsonl": "dc1ad069109dae7d94ab910ca2d6f1fd0eaca49d9a588604a84f6136796af243",
+        "calls.jsonl": "10ce4a80a3d42b57a8b8e930f1f5bf0900b709c792548cd1c15eeea199584d41"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940",
+      "parent": "lost-records.divert",
+      "change": {
+        "name": "register-0940",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "1e234fbdd4c02bd7a51e4a083b7bbfc80514514ef69834045c290f14f6bf108b",
+        "truth.jsonl": "062cc2973ecc3f0fdb915753b8af49e49ec387b52a75477744bd71833a601f66",
+        "calls.jsonl": "0e8e1793bb2f8669118c50c66bfd378d9b6befb9ee37f9aef2bedb2ac61bf5f0"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.another-story",
+      "parent": "lost-records.divert.register-0940",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "05160744b632ad36631e84869a7a83553a6e65ad8f9df40e173709e89da18b3b",
+        "truth.jsonl": "11e26d9ab3d366ccadbdc71476f218b9ce8b3ef97a742527409678d272cfaad7",
+        "calls.jsonl": "d8adfe91cfe2873cf4611e297c3180fda1b1e8573f3403693b8e8558ce7e72e6"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.another-story.no-maker",
+      "parent": "lost-records.divert.register-0940.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "7b75f5fb8c6234488fc82d0fbc235cf15b39028319911a43f24856bbee69ebdd",
+        "truth.jsonl": "6c1fe4cc5129a4ad546c83be225306f14de42d4bbea5dfc593335669b7dbc1b7",
+        "calls.jsonl": "bbf64290ddf620bf7a3f1990d39e811563d35b4bc4e32ec49505be218230510a"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.another-story.other-replies",
+      "parent": "lost-records.divert.register-0940.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "b508935ebec64249bf590a47c57baa8239fe80ad1ac8485c9d0797b233af30d1",
+        "truth.jsonl": "c18ddf1c2d4a318707095a2911312eda26822dff5b168e10be33d0d68c732910",
+        "calls.jsonl": "98b5397e6ead6f1722e6ca1ebfb94f5d270321194a25972458e8ec671f75cdbc"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.another-story.other-replies.no-maker",
+      "parent": "lost-records.divert.register-0940.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "fb7c9c9870029c662fd7a38f69c87e4b6c30e207c2846cf8f022ffe4b7c9d86b",
+        "truth.jsonl": "09e908d935127d25055ee2e47fc237855703636c390f39c35f125ed579a424c7",
+        "calls.jsonl": "5b8d06016e3819e5280d0cbc4e869b1a7d122634e4ed764f83b0e21adf518fe5"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.no-maker",
+      "parent": "lost-records.divert.register-0940",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "6bf270cce1950aebd57472a84a1f3806eb1b504da8d53041d83cda6b863ba8fd",
+        "truth.jsonl": "2edbad362fa630cffeedbebf370ad9e82cffc97ae9be4eeea36c63a81b8bccb9",
+        "calls.jsonl": "57bb4479497e2af3e42b5340eb70f29ca50eea1089665933f0e6a8694f6a00bd"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.other-replies",
+      "parent": "lost-records.divert.register-0940",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "2deba220ca50c25f2dc9165386148532f11fa9275fe3d1e29ac521f98f05805a",
+        "truth.jsonl": "ab5bba7e431cecfd9c93d486f32bd102e1b02d8ca36527fa050dc5ca09beb473",
+        "calls.jsonl": "ce5af58065f4e4350d114800cf92e3bf215bab286b1136ed3ce55edc5c3c70e6"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0940.other-replies.no-maker",
+      "parent": "lost-records.divert.register-0940.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "0c1ad0c2c93e24cff8e868e0dd5d7bd666e90bd9ee7f79dda099ff6c99bbf9bc",
+        "truth.jsonl": "441c44db473670aedc4f87dd8f2c28f424270d65f8504a87690a52b77acf40b5",
+        "calls.jsonl": "707fe754bb480bcbe28bc598459dfe079fa1f009658302cbb511191070f124af"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942",
+      "parent": "lost-records.divert",
+      "change": {
+        "name": "register-0942",
+        "step": 9,
+        "world": {
+          "register": 12
+        }
+      },
+      "reached": {
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-2": 13,
+        "trader-3": 13,
+        "wire": 13,
+        "world": 13
+      },
+      "sha256": {
+        "feed.jsonl": "b95893742a8d524c2417a9d729c3cd74b4747730d4a909a475682fb9ac462d25",
+        "truth.jsonl": "dc60dac239064ce464c33c4c29896e2796871747ade43b4e7d605b93abf10340",
+        "calls.jsonl": "572dca7de636cfc2166bbaeafb7ecf402047593a9308a1f4208d537c0783cbf7"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.another-story",
+      "parent": "lost-records.divert.register-0942",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "a3190dd279f55320b4fa5042486c9f77db4e72bf42b7d73b00511fa3f118a4c9",
+        "truth.jsonl": "0733bbd9e6b90cbf7d72c66c8656179592cd56dbd763942fb751fbe581bbad6d",
+        "calls.jsonl": "06301b7cf4a4a3627eda079212f12ba5ae959201e507527e50907fc6fe32a635"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.another-story.no-maker",
+      "parent": "lost-records.divert.register-0942.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "152b0cd54138dda8168d79fe4529ae25eea3e5c9c31da1d87b3fec3817491e6f",
+        "truth.jsonl": "36752d69932e5f45fc7196078a2151c6fc85f2f627cf023942cd3305086bf406",
+        "calls.jsonl": "4292245e2ecb9361adef02334621ab7e88de07334bcdecf3aa58be402503d447"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.another-story.other-replies",
+      "parent": "lost-records.divert.register-0942.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "2f10802ad52b493448348bce74cce14ad7338cc21b14b7011df864853e2ac5ad",
+        "truth.jsonl": "80d7c68b7c7b0e303b6f18defce3a46a3adca9fe12825e6b02a5c2cf39c0423d",
+        "calls.jsonl": "68a41b684ef43da5e1f9124bffecdf41e37e6d5b6a17326ac8012783c517b73a"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.another-story.other-replies.no-maker",
+      "parent": "lost-records.divert.register-0942.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "23b7e9bf807eedaa9c77bfff9606ede350afd194a001fe0cfde04d2fb1caec2b",
+        "truth.jsonl": "e3ee9ffd4e90e2856d2852d3b75b98a7c8c2cba55cd97bd5021e36939fb0f5b8",
+        "calls.jsonl": "78dc882293d62ca9c009fdcbd6cccb97db9b48791196e9b78dfa8f96dca8cafe"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.no-maker",
+      "parent": "lost-records.divert.register-0942",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "9b3e99ea082b6ce77ea4f00933840fda7a8094c440c5c61d428f4aabde3cb31a",
+        "truth.jsonl": "02ff78d443723a6c8a597b66080aeb413cfc021386636e7a31df176232cd2ff3",
+        "calls.jsonl": "85b42dd6b2ef6534b7fe0b7a4b9e5643b6633c86badfd0843f4e763900e62c19"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.other-replies",
+      "parent": "lost-records.divert.register-0942",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "b95893742a8d524c2417a9d729c3cd74b4747730d4a909a475682fb9ac462d25",
+        "truth.jsonl": "dc60dac239064ce464c33c4c29896e2796871747ade43b4e7d605b93abf10340",
+        "calls.jsonl": "80bd5d6709d8903c38602ae42a47d8bd5264304aaf6c633b8548248f4610ae04"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0942.other-replies.no-maker",
+      "parent": "lost-records.divert.register-0942.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "9b3e99ea082b6ce77ea4f00933840fda7a8094c440c5c61d428f4aabde3cb31a",
+        "truth.jsonl": "02ff78d443723a6c8a597b66080aeb413cfc021386636e7a31df176232cd2ff3",
+        "calls.jsonl": "485ad41db85cd36eefa6307ab35c2c48054faa2f8ca50573e8798f48c4d22f06"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944",
+      "parent": "lost-records.divert",
+      "change": {
+        "name": "register-0944",
+        "step": 9,
+        "world": {
+          "register": 14
+        }
+      },
+      "reached": {
+        "dispatcher": 15,
+        "trader-1": 15,
+        "trader-2": 15,
+        "trader-3": 15,
+        "wire": 15,
+        "world": 15
+      },
+      "sha256": {
+        "feed.jsonl": "cb6fa09790c08b1a4ebf1e51728a4af67b9c2ee61a52f307d7eab5037cdcb475",
+        "truth.jsonl": "4f6d533cdd6feba21c1124a370180f119df7025ad9880a17d8a9feb5574bb000",
+        "calls.jsonl": "9e5d8f0c61cd51695d5bc6a118b9d3855fcc40978f7dba7977881e8fdcb38001"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.another-story",
+      "parent": "lost-records.divert.register-0944",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "0a1927ff95479d4feae22bea4edaf65f3a9a36c7e0a40e3bf48dac5b5ca9c9fa",
+        "truth.jsonl": "e3128312407beb6bda4abae5176529522ae0133399ef664af97dfe0a66dfd6d6",
+        "calls.jsonl": "33794c227b2ddbd24e1b54f6a2e915c8fff20dcad1f1ebc4085f28e52d889f04"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.another-story.no-maker",
+      "parent": "lost-records.divert.register-0944.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "9338949e27af8efa9a0760a4ffccbde9cec98780a319c48d1a3962bd86b173d2",
+        "truth.jsonl": "e0f22e19f339438b05961a0dec2d92f43408e070cf124392dd77d43c65a9b13c",
+        "calls.jsonl": "1a366a3e55dc5d1cb96c01c3eb3acbf0bece17efa14f89ba4bf8aa6e8ba2437a"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.another-story.other-replies",
+      "parent": "lost-records.divert.register-0944.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "39aa2eaa586b314db52889f6c5099f8868fd22e3b97a68d636bb9f41cfc90ba8",
+        "truth.jsonl": "e34f95c75ac4cac204e725abf48935e5153b97539d4ce1b7b2d142b770e75176",
+        "calls.jsonl": "0eca3f7ccc60ed939dc5eee51f1da2faf69e9b0db37111c43e8bd8058b1524c0"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.another-story.other-replies.no-maker",
+      "parent": "lost-records.divert.register-0944.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "63c60afe24827e56301d3fb2c47e06459d86cd2969aaac3fc9e507b1f3c36213",
+        "truth.jsonl": "d9ce14b42d6b5c3e3bd7e226eaea54035970d0ae4557062c6d24240bbe621ad9",
+        "calls.jsonl": "1c18c4188860abb182924ea8b3a5ebd964df7948ae58ee4e3f3639d277ce54a8"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.no-maker",
+      "parent": "lost-records.divert.register-0944",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "01dec6c3df028257cc2b22d8b1a527678dc7bfffad0a7fd5e109d575cc44e12e",
+        "truth.jsonl": "1b58714a7284c1412632398b43d1edb923d4ef61fa247f73d4c349bb6005021c",
+        "calls.jsonl": "f67ff9ec6c87f60be8372487c67b14e625f05fc808f48d491e7264b72b913f57"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.other-replies",
+      "parent": "lost-records.divert.register-0944",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "cb6fa09790c08b1a4ebf1e51728a4af67b9c2ee61a52f307d7eab5037cdcb475",
+        "truth.jsonl": "4f6d533cdd6feba21c1124a370180f119df7025ad9880a17d8a9feb5574bb000",
+        "calls.jsonl": "d258620a22e5b8a2188bd13e86b1246fd1908112a71d5d5f0fd84590d5fafe4c"
+      }
+    },
+    {
+      "name": "lost-records.divert.register-0944.other-replies.no-maker",
+      "parent": "lost-records.divert.register-0944.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "01dec6c3df028257cc2b22d8b1a527678dc7bfffad0a7fd5e109d575cc44e12e",
+        "truth.jsonl": "1b58714a7284c1412632398b43d1edb923d4ef61fa247f73d4c349bb6005021c",
+        "calls.jsonl": "66244a5c80e594cf89848ba95be36a7f5cb7ff34e67387c7fc4b5f9a380e07a2"
+      }
+    },
+    {
+      "name": "lost-records.no-maker",
+      "parent": "lost-records",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "775d2edb5392235672653238ead0dd8d5de0fb623759c44740ee6663fb51e5a6",
+        "truth.jsonl": "f645a34a31022839f1114f9b7c1e006d35f9bd4802f5b752ee89741095a8506f",
+        "calls.jsonl": "fa5e8bf902172c2f214fb1bd3cd025ff153040ecadf0c3d5b4b5ced18679dc89"
+      }
+    },
+    {
+      "name": "lost-records.other-replies",
+      "parent": "lost-records",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "a768ea3215b4f5d148f76bb980b9431bcac5b37337b85c310465a3eba346f7d0",
+        "truth.jsonl": "5db4b64e16b2461a10dd4782d88f7725de6e514f3d147632c73f617a569cca8e",
+        "calls.jsonl": "2bd6453bf24961de87cb5f7befdfdebb932e0bc237c25b12d05e28b4bb74d31a"
+      }
+    },
+    {
+      "name": "lost-records.other-replies.no-maker",
+      "parent": "lost-records.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "775d2edb5392235672653238ead0dd8d5de0fb623759c44740ee6663fb51e5a6",
+        "truth.jsonl": "f645a34a31022839f1114f9b7c1e006d35f9bd4802f5b752ee89741095a8506f",
+        "calls.jsonl": "faea4385784ad9f2290272a65abdcee60802f0919f916af354c98bcdc7e272e0"
+      }
+    },
+    {
+      "name": "lost-records.register-0940",
+      "parent": "lost-records",
+      "change": {
+        "name": "register-0940",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "5615c02eb5f1c0745ef4a698896be364192c6f12783bdeec712c0f388f142da3",
+        "truth.jsonl": "901cbb336d7cfbed1db22d65bde825a1b335ba4bb8b2f196b34264e113c14afb",
+        "calls.jsonl": "31869aa3271120fb501adb17a52136beb024fd71e0d093cf248fbefb0ccd5a1a"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.another-story",
+      "parent": "lost-records.register-0940",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "581cb2adc7b5bfa6b5aaa572f9bf2a5cede822f6ba52203d3e4616dd4d93f893",
+        "truth.jsonl": "99b028568c0509c85b2ea53e5f2df7b71f2dfe46129dbec31a34d6c9d1727a48",
+        "calls.jsonl": "37cb7894a62ab91b099c2124991193c1c9eb683782278334c8e9526283366939"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.another-story.no-maker",
+      "parent": "lost-records.register-0940.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "2b04ecd3a798081289fa46214c59afb74aa39e395ec44578f60a64e6f7dd8bad",
+        "truth.jsonl": "35a8fbaa5d2c0fd6078fdcc497d9aafba1b0ad969c3f378de9aa88f8afbf17c0",
+        "calls.jsonl": "b5a9ddc26fd2e3812e72ff2b98359b2d246d310f0be7ca3ab4821a6e740c1a1f"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.another-story.other-replies",
+      "parent": "lost-records.register-0940.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "80fff75be5ee82a6ca5dfe500640c77296f55ffaeb3f81bfcce2f92440205fed",
+        "truth.jsonl": "1a06b3b2ba4767fa9629e7ddf1c0326a1cf8d042bb9c6366398b72d6d2f8e770",
+        "calls.jsonl": "87e936f936ad7c380099525d45939b085b8dbde4e38307a8acb8ae6fa5937591"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.another-story.other-replies.no-maker",
+      "parent": "lost-records.register-0940.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "3728dbce84553c6d1ad64afc088f01c055a627b40e83c57cd70084a756d3b484",
+        "truth.jsonl": "ea59574d13924f4ec1f77b8dc054adc5ec47ca1751a91721b6cb094e2ef0f1a7",
+        "calls.jsonl": "3f2213ef09cc8fe302b16c7451f1ff462be8558ad10cfe937f1834f4d81da57f"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.no-maker",
+      "parent": "lost-records.register-0940",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "c5b46a2e7de649f713f61d0a23ad8eec06bdd4e04b1eba410a35a976ba6980f2",
+        "truth.jsonl": "ba4091067eae3fa27851bf12d98cd55e513a63042eaf3289dbf4245eff2ed74b",
+        "calls.jsonl": "c7cbcf3aa7b5083f3bc20f475c6c03c2451d3b28d5175c419ab96da9dff31f83"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.other-replies",
+      "parent": "lost-records.register-0940",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "5615c02eb5f1c0745ef4a698896be364192c6f12783bdeec712c0f388f142da3",
+        "truth.jsonl": "901cbb336d7cfbed1db22d65bde825a1b335ba4bb8b2f196b34264e113c14afb",
+        "calls.jsonl": "f33f426746ef571a2ff81b382985a94486423658dc938be2a8cc269bfd7f53f3"
+      }
+    },
+    {
+      "name": "lost-records.register-0940.other-replies.no-maker",
+      "parent": "lost-records.register-0940.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "c5b46a2e7de649f713f61d0a23ad8eec06bdd4e04b1eba410a35a976ba6980f2",
+        "truth.jsonl": "ba4091067eae3fa27851bf12d98cd55e513a63042eaf3289dbf4245eff2ed74b",
+        "calls.jsonl": "b8ec8a5d97e8bc238b0436e2544e3237623477710665c3c8edef3aea6c8e3c71"
+      }
+    },
+    {
+      "name": "lost-records.register-0942",
+      "parent": "lost-records",
+      "change": {
+        "name": "register-0942",
+        "step": 9,
+        "world": {
+          "register": 12
+        }
+      },
+      "reached": {
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-2": 13,
+        "trader-3": 13,
+        "wire": 13,
+        "world": 13
+      },
+      "sha256": {
+        "feed.jsonl": "20032cfbf1c7210465c74b4d1f1c2effeb4431aa2f9c4fc9085cf1c72ec4351b",
+        "truth.jsonl": "96ce3d6a725e9e3d868acf324f7b59818e98813d187ad69a62105720ac24ce99",
+        "calls.jsonl": "025682a48d824c12b378da9033d06f67ae82175615d4329412bb6282f779c130"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.another-story",
+      "parent": "lost-records.register-0942",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "5bc5dfc64ecc3dc77259beada79982fbc96356fbff8a18f828175113b31b0ac2",
+        "truth.jsonl": "6386daad8ae66bec9f9bf3f5116f2c302c99ec6bc62e4d434f21d1fc4a1e60b6",
+        "calls.jsonl": "cd73921d36d8901a19c43ef57e7ba254e5c491d1368cb2bd89a14b527025aba5"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.another-story.no-maker",
+      "parent": "lost-records.register-0942.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "7456a1d1a7f82fd370fa640078b931853b3507378bd3f4832e950839a421bfdd",
+        "truth.jsonl": "4f746745345148ac692ab5f425e85a135cca2017e61e3bf68b4a8acddf75318d",
+        "calls.jsonl": "394491416e2a712ce33343608abbdeff79632a2d86ce7d29f7f8c993f77c62b4"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.another-story.other-replies",
+      "parent": "lost-records.register-0942.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "8f4edb820c8e9d560ff4ce745bcc6209ee75b900de6b157060b010e72404fafe",
+        "truth.jsonl": "bfc8d657fbd38ac2a86741ec496379b0372ac79e6a76ad5748309add578c42f0",
+        "calls.jsonl": "a63df10401caf3bcf38264a8d8d6b27fd87e6be3daf4f9a03daa53434488f5d7"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.another-story.other-replies.no-maker",
+      "parent": "lost-records.register-0942.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "46fc9b5b94f0cc0f33c1db069c099ee606b4e24d447e98c18426c145257ae892",
+        "truth.jsonl": "c2d0b096b2a64fd9f1f7bad3a54e57ed291819284f2afb04c2130fabe21f6110",
+        "calls.jsonl": "844e12c37e6097fb32f2ff8b81fc83cce4748892d4320c42f1c0fc1e1da7d0d4"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.no-maker",
+      "parent": "lost-records.register-0942",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "39d0f0a5e8ee8b46d9f07405c94cd55849003675ec6f4595cb9166354085257d",
+        "truth.jsonl": "090eb81b315be9437c7c2c8082b6f51806e462e50427142beb004afa27416ad4",
+        "calls.jsonl": "01929a272a9ec62a255c3f45731190457e43fcbea656da8bdf8282da413f2549"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.other-replies",
+      "parent": "lost-records.register-0942",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "20032cfbf1c7210465c74b4d1f1c2effeb4431aa2f9c4fc9085cf1c72ec4351b",
+        "truth.jsonl": "96ce3d6a725e9e3d868acf324f7b59818e98813d187ad69a62105720ac24ce99",
+        "calls.jsonl": "054a02e28b368fbdd0bb6c97515700da20fa27ca904aa20f2763b5b4d0d9aced"
+      }
+    },
+    {
+      "name": "lost-records.register-0942.other-replies.no-maker",
+      "parent": "lost-records.register-0942.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "39d0f0a5e8ee8b46d9f07405c94cd55849003675ec6f4595cb9166354085257d",
+        "truth.jsonl": "090eb81b315be9437c7c2c8082b6f51806e462e50427142beb004afa27416ad4",
+        "calls.jsonl": "7aad267a3e30b63613a748032b71af33ae8b65a25e4a17229752fe1f8927b126"
+      }
+    },
+    {
+      "name": "lost-records.register-0944",
+      "parent": "lost-records",
+      "change": {
+        "name": "register-0944",
+        "step": 9,
+        "world": {
+          "register": 14
+        }
+      },
+      "reached": {
+        "dispatcher": 15,
+        "trader-1": 15,
+        "trader-2": 15,
+        "trader-3": 15,
+        "wire": 15,
+        "world": 15
+      },
+      "sha256": {
+        "feed.jsonl": "147ddc52d057dd0e206ec49ea2b449bba5b3f516bab031f9135f3e5f70a727cb",
+        "truth.jsonl": "b9026b4d53fd478e2b712d50089e0604e5256297852c865bd652bb9301864cc3",
+        "calls.jsonl": "eca1e3e88f635f4dc9434535dffbcb47ef2eed7e90983c629bdc1fe9f75cfadd"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.another-story",
+      "parent": "lost-records.register-0944",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "0c49fc88017dc4ef2bbaef8fa1c5657cf49679fb20e253451edfef38b8edd5b4",
+        "truth.jsonl": "c3f27ef907d6618c37a9bcca79d1b068e42c428c1abd5522cdc6ff995ceac624",
+        "calls.jsonl": "d95cc9dfb857b6c02d8f468d64444a85b295b2a8b0c01b5fc6eed2c2a45b4418"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.another-story.no-maker",
+      "parent": "lost-records.register-0944.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "31abb019f7d5fc6985f4b8e071452dd5792980aaa859784dd11ad0736fd41485",
+        "truth.jsonl": "35f7100a29b97930398291cdaeb261fef6f4f3e54bd5384c38cf78ee69eb2d60",
+        "calls.jsonl": "259108e870815450b2a63d9a3a5c7115e9ae36560fe200715e2acf46304ac5fb"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.another-story.other-replies",
+      "parent": "lost-records.register-0944.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "2055a78636530e29e348ef49b9c5afc9b14e4f5e6d123e11a61bf67235e61c70",
+        "truth.jsonl": "40d2a7e08b839a4964fd35422ee41cc11ee0c8a0250739cb817032b78cdc9320",
+        "calls.jsonl": "38f4421afb99852e9f7906fe77a02afba61c25ded612cec0d963408d28b59b68"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.another-story.other-replies.no-maker",
+      "parent": "lost-records.register-0944.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "e9bb4bbe4793f8abbfeae22f79b9a0e68280b485357302b93b5f4e80e75ee4e6",
+        "truth.jsonl": "819e7eaf18fe4bc9934015a074a079dfdd117760498dd008a5b888b90b0584dc",
+        "calls.jsonl": "a40b2f5efec76d78f37d27543b919d89496ce430d3379e27348f8559e561e64d"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.no-maker",
+      "parent": "lost-records.register-0944",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "59a90485e449f0d79d0cce81f8fe883a89e49beddc732c71acb946fccdb8a53f",
+        "truth.jsonl": "a4aabe9ce7bd87c0de27f86158a4e9dd659899743596b284ae59097d6dfe56ba",
+        "calls.jsonl": "d463d8401a7914497ad05f7c25f86b5398919ff9374c27c9f888eed5b281a9df"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.other-replies",
+      "parent": "lost-records.register-0944",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "147ddc52d057dd0e206ec49ea2b449bba5b3f516bab031f9135f3e5f70a727cb",
+        "truth.jsonl": "b9026b4d53fd478e2b712d50089e0604e5256297852c865bd652bb9301864cc3",
+        "calls.jsonl": "61ac2a046a5c158d94b5a1f3a5806fd5895ae248a1c1c1c2f7529d03dedd8ebc"
+      }
+    },
+    {
+      "name": "lost-records.register-0944.other-replies.no-maker",
+      "parent": "lost-records.register-0944.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "59a90485e449f0d79d0cce81f8fe883a89e49beddc732c71acb946fccdb8a53f",
+        "truth.jsonl": "a4aabe9ce7bd87c0de27f86158a4e9dd659899743596b284ae59097d6dfe56ba",
+        "calls.jsonl": "069fe53bd003463321222306b7918390a74b8e1d1d4cb7b146b5e62a1909b85f"
+      }
+    },
+    {
+      "name": "no-maker",
+      "parent": "as-it-was",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4e360a43e29f6ba8bfa0b7e9840a3b9fa0396ec30fefc0f7905fd496d48a2c63",
+        "truth.jsonl": "201d0295c133d77e7c6272579570aecb75a9c11418140ddac62d8ed8f23d51dd",
+        "calls.jsonl": "5997cf991d42938b7a8f993201442c3ed75782d61ebd6129f889e925db38563a"
+      }
+    },
+    {
+      "name": "other-replies",
+      "parent": "as-it-was",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "55fbeb45c52227a08044a2b784ace2816d02f2c45ad41e7d0a5c206961a893c7",
+        "truth.jsonl": "ac5d13aba744212fd7f92ca5711b176d5cb46e649229070e8170b67da748d7d4",
+        "calls.jsonl": "0824d74fe377fc4cff4117610fc0cd4b1a37448bb4bea949639e869bb5243166"
+      }
+    },
+    {
+      "name": "other-replies.no-maker",
+      "parent": "other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "4e360a43e29f6ba8bfa0b7e9840a3b9fa0396ec30fefc0f7905fd496d48a2c63",
+        "truth.jsonl": "201d0295c133d77e7c6272579570aecb75a9c11418140ddac62d8ed8f23d51dd",
+        "calls.jsonl": "18af485145a61c13eca8940a2c52e1eac5b8596c90096b697ad9aeb658e37de1"
+      }
+    },
+    {
+      "name": "register-0940",
+      "parent": "as-it-was",
+      "change": {
+        "name": "register-0940",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "c40ffc9610784be7d97443b6f26526346eff236934bf8a47a3e932ee2447de25",
+        "truth.jsonl": "9aee819c19daf5b5f609edcdfcde0d5eb6bc6dba64074623f7765431c02cfa8c",
+        "calls.jsonl": "89a798d65f16301fe3fe5e20ca098f834200b0a31f40aaae98662b18b4b38db4"
+      }
+    },
+    {
+      "name": "register-0940.another-story",
+      "parent": "register-0940",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "c40ffc9610784be7d97443b6f26526346eff236934bf8a47a3e932ee2447de25",
+        "truth.jsonl": "9aee819c19daf5b5f609edcdfcde0d5eb6bc6dba64074623f7765431c02cfa8c",
+        "calls.jsonl": "2e34f6e436889bed3ca438e873345aee377d2d2f9f399968f4e192fd06f15019"
+      }
+    },
+    {
+      "name": "register-0940.another-story.no-maker",
+      "parent": "register-0940.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "3fd860c9f76e2dbdf4e3f73f56bcd2e790db2c0454004586f571050cbecfb562",
+        "truth.jsonl": "f1d4df3e3c9e12b47445abc5a5f4fa8427a82365d5ab7872a70d14d1cc255c47",
+        "calls.jsonl": "dfaba4e2756790f401a1f5926bd8ce90e900ba680789eb9afb6a502a92c7096f"
+      }
+    },
+    {
+      "name": "register-0940.another-story.other-replies",
+      "parent": "register-0940.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "292856821ac471cef242ea7da0cf206b51bee83e49372404c7562d8c302d2b1d",
+        "truth.jsonl": "4d0ef5069c9fbcc791d3b99b363d8c8011a35a2f091069f90f8791127c3c2e63",
+        "calls.jsonl": "ce3daa88c02e5fef41e841e596451f9229e1de112c81c0115541f50ad03969dc"
+      }
+    },
+    {
+      "name": "register-0940.another-story.other-replies.no-maker",
+      "parent": "register-0940.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "71a48628e06ae7177b49c9d90aa7865c17d7a7dc7a6ad50ea6a5435de9352ab8",
+        "truth.jsonl": "32ac3600c31a38d5622a470147a45227d35a1dab103194a921b3a583760805e2",
+        "calls.jsonl": "c659c01bd9d040d1f1e95d4ee25efa76b8bc0c053159fe6ced48a33319b93f13"
+      }
+    },
+    {
+      "name": "register-0940.no-maker",
+      "parent": "register-0940",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "3fd860c9f76e2dbdf4e3f73f56bcd2e790db2c0454004586f571050cbecfb562",
+        "truth.jsonl": "f1d4df3e3c9e12b47445abc5a5f4fa8427a82365d5ab7872a70d14d1cc255c47",
+        "calls.jsonl": "93db39dfc32f25caae34eb95f60e4368a5d619715a3822154181d3f6030d91d8"
+      }
+    },
+    {
+      "name": "register-0940.other-replies",
+      "parent": "register-0940",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "292856821ac471cef242ea7da0cf206b51bee83e49372404c7562d8c302d2b1d",
+        "truth.jsonl": "4d0ef5069c9fbcc791d3b99b363d8c8011a35a2f091069f90f8791127c3c2e63",
+        "calls.jsonl": "e06a5ac2059581c7922618ee668f6c7cdc9cc3db701347a25b7b3eb0b0243161"
+      }
+    },
+    {
+      "name": "register-0940.other-replies.no-maker",
+      "parent": "register-0940.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "71a48628e06ae7177b49c9d90aa7865c17d7a7dc7a6ad50ea6a5435de9352ab8",
+        "truth.jsonl": "32ac3600c31a38d5622a470147a45227d35a1dab103194a921b3a583760805e2",
+        "calls.jsonl": "fe76832188e2365bd30ae9429eba337c3777cb662558a0c9983e719f3812851e"
+      }
+    },
+    {
+      "name": "register-0942",
+      "parent": "as-it-was",
+      "change": {
+        "name": "register-0942",
+        "step": 9,
+        "world": {
+          "register": 12
+        }
+      },
+      "reached": {
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-2": 13,
+        "trader-3": 13,
+        "wire": 13,
+        "world": 13
+      },
+      "sha256": {
+        "feed.jsonl": "992536e18082b4e8c7aee12db6d0d861dbc2eecb30ab61290882e081acc2bcab",
+        "truth.jsonl": "db4607390054bbb7ec10ead3a429d5e48079c0c87a419f75b25f321f8ed3a252",
+        "calls.jsonl": "0ab3108aea59542e0f9879592f9828b891e9ca812143c58452100cedbbda1f9d"
+      }
+    },
+    {
+      "name": "register-0942.another-story",
+      "parent": "register-0942",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "992536e18082b4e8c7aee12db6d0d861dbc2eecb30ab61290882e081acc2bcab",
+        "truth.jsonl": "db4607390054bbb7ec10ead3a429d5e48079c0c87a419f75b25f321f8ed3a252",
+        "calls.jsonl": "82fdf2d421e9811bcd4016280fd72ffa880dbecea2931b24198b9f9cc80632bf"
+      }
+    },
+    {
+      "name": "register-0942.another-story.no-maker",
+      "parent": "register-0942.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "d63780fea13cb7578f9d2ba32ab9f50dca0cd93bb5d44e0cfb37917bb31ac5c4",
+        "truth.jsonl": "ea036f62d18c796f5b1780fa3bb583ef8164921aeab700a6f086beca3bb4c3d5",
+        "calls.jsonl": "38cd40f7d81c5f39c7556640e01b5fb295ea43c73a18a157c5a8ea0f70816adc"
+      }
+    },
+    {
+      "name": "register-0942.another-story.other-replies",
+      "parent": "register-0942.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "992536e18082b4e8c7aee12db6d0d861dbc2eecb30ab61290882e081acc2bcab",
+        "truth.jsonl": "db4607390054bbb7ec10ead3a429d5e48079c0c87a419f75b25f321f8ed3a252",
+        "calls.jsonl": "174f63cb5e50a59ab148d06288e233bf450f14270e8af12d9d53ea9048a91957"
+      }
+    },
+    {
+      "name": "register-0942.another-story.other-replies.no-maker",
+      "parent": "register-0942.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "d63780fea13cb7578f9d2ba32ab9f50dca0cd93bb5d44e0cfb37917bb31ac5c4",
+        "truth.jsonl": "ea036f62d18c796f5b1780fa3bb583ef8164921aeab700a6f086beca3bb4c3d5",
+        "calls.jsonl": "31e6ac85b3effd0555de26f83412e8fd3ce8a8fb2c216ed5860526eb12c7fc6d"
+      }
+    },
+    {
+      "name": "register-0942.no-maker",
+      "parent": "register-0942",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "d63780fea13cb7578f9d2ba32ab9f50dca0cd93bb5d44e0cfb37917bb31ac5c4",
+        "truth.jsonl": "ea036f62d18c796f5b1780fa3bb583ef8164921aeab700a6f086beca3bb4c3d5",
+        "calls.jsonl": "8b79948f395752d94decececb51a38b7c87ffe1b744b0ebd3b117672833bbff5"
+      }
+    },
+    {
+      "name": "register-0942.other-replies",
+      "parent": "register-0942",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "992536e18082b4e8c7aee12db6d0d861dbc2eecb30ab61290882e081acc2bcab",
+        "truth.jsonl": "db4607390054bbb7ec10ead3a429d5e48079c0c87a419f75b25f321f8ed3a252",
+        "calls.jsonl": "9816f844d3512665e9a5ea99895ad9aad90b213960e86803ffa58597fb94011c"
+      }
+    },
+    {
+      "name": "register-0942.other-replies.no-maker",
+      "parent": "register-0942.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "d63780fea13cb7578f9d2ba32ab9f50dca0cd93bb5d44e0cfb37917bb31ac5c4",
+        "truth.jsonl": "ea036f62d18c796f5b1780fa3bb583ef8164921aeab700a6f086beca3bb4c3d5",
+        "calls.jsonl": "8be421c481d2433dcfd497154a84618bb865ca99e188b139819104eb7c5fc78f"
+      }
+    },
+    {
+      "name": "register-0944",
+      "parent": "as-it-was",
+      "change": {
+        "name": "register-0944",
+        "step": 9,
+        "world": {
+          "register": 14
+        }
+      },
+      "reached": {
+        "dispatcher": 15,
+        "trader-1": 15,
+        "trader-2": 15,
+        "trader-3": 15,
+        "wire": 15,
+        "world": 15
+      },
+      "sha256": {
+        "feed.jsonl": "beba9a5d65039b50adcb932336818526fb1cdf19ec48b0432c3e8f97ae152988",
+        "truth.jsonl": "5eee888e02cebbe03a6860e028224d3cbac7fbbc1c5b8222e48ff8b9eaa52143",
+        "calls.jsonl": "03de10385802a275f06e8db72c5bf3da04be5ab9cfd2fae4055e00e77540d349"
+      }
+    },
+    {
+      "name": "register-0944.another-story",
+      "parent": "register-0944",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "beba9a5d65039b50adcb932336818526fb1cdf19ec48b0432c3e8f97ae152988",
+        "truth.jsonl": "5eee888e02cebbe03a6860e028224d3cbac7fbbc1c5b8222e48ff8b9eaa52143",
+        "calls.jsonl": "bae2789f82a7b05923627086568bbf6aa687d9e2ba5ce3ffe775560bd57323ae"
+      }
+    },
+    {
+      "name": "register-0944.another-story.no-maker",
+      "parent": "register-0944.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "e7dc2c00f765da3cbef7f41977693717d896091c15a3b4655ebf2058a3fd7941",
+        "truth.jsonl": "2f0e4ddc35c41f260607aad7af24702861f7af942dc712df56a0296f89c282cd",
+        "calls.jsonl": "ee4ab61a839abcf7c6b7e4603fef9959d871e3f66ea1f29ba31a1a21b54c0cf7"
+      }
+    },
+    {
+      "name": "register-0944.another-story.other-replies",
+      "parent": "register-0944.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "beba9a5d65039b50adcb932336818526fb1cdf19ec48b0432c3e8f97ae152988",
+        "truth.jsonl": "5eee888e02cebbe03a6860e028224d3cbac7fbbc1c5b8222e48ff8b9eaa52143",
+        "calls.jsonl": "18d297ba8a6b5fdae9af14a9e379e3c7b1e6de83f9e7b79f04e58d04b93ee8ab"
+      }
+    },
+    {
+      "name": "register-0944.another-story.other-replies.no-maker",
+      "parent": "register-0944.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "e7dc2c00f765da3cbef7f41977693717d896091c15a3b4655ebf2058a3fd7941",
+        "truth.jsonl": "2f0e4ddc35c41f260607aad7af24702861f7af942dc712df56a0296f89c282cd",
+        "calls.jsonl": "52cd34487b1aa89d911050512c15340f3a214919176d623c22f4d464bc82b04f"
+      }
+    },
+    {
+      "name": "register-0944.no-maker",
+      "parent": "register-0944",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "e7dc2c00f765da3cbef7f41977693717d896091c15a3b4655ebf2058a3fd7941",
+        "truth.jsonl": "2f0e4ddc35c41f260607aad7af24702861f7af942dc712df56a0296f89c282cd",
+        "calls.jsonl": "7e5924a4a8756c9d3dfa7fe448c63c8dc4028e17e9704c39e4d6d8c5c8a19ab8"
+      }
+    },
+    {
+      "name": "register-0944.other-replies",
+      "parent": "register-0944",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "beba9a5d65039b50adcb932336818526fb1cdf19ec48b0432c3e8f97ae152988",
+        "truth.jsonl": "5eee888e02cebbe03a6860e028224d3cbac7fbbc1c5b8222e48ff8b9eaa52143",
+        "calls.jsonl": "4a671d04d7f5659707fa119ed1cfc3494aaf77c3383ffbfe6efbe472a2945dd3"
+      }
+    },
+    {
+      "name": "register-0944.other-replies.no-maker",
+      "parent": "register-0944.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "e7dc2c00f765da3cbef7f41977693717d896091c15a3b4655ebf2058a3fd7941",
+        "truth.jsonl": "2f0e4ddc35c41f260607aad7af24702861f7af942dc712df56a0296f89c282cd",
+        "calls.jsonl": "4eeea4a743a2b9411acf2e322e6b992cbabe8e20a45b3a5fdec5bcde9fc795da"
+      }
+    },
+    {
+      "name": "slow-port",
+      "parent": "as-it-was",
+      "change": {
+        "name": "slow-port",
+        "step": 2,
+        "world": {
+          "ships": {
+            "Dunmore": {
+              "docks": false
+            },
+            "Eider": {
+              "docks": false
+            },
+            "Fennel": {
+              "docks": false
+            },
+            "Garnet": {
+              "docks": false
+            },
+            "Halden": {
+              "docks": false
+            },
+            "Isolde": {
+              "docks": false
+            },
+            "Juniper": {
+              "docks": false
+            }
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "trader-1": 6,
+        "trader-2": 6,
+        "trader-3": 6,
+        "wire": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "478eb59985f8feae3d6558200902009aa93d2cb8ce3da3f02583d643ff51579f",
+        "truth.jsonl": "b25acf73dd8b7421c3146092a32afbdbcfb26538017105de12dd8d69f9b0600e",
+        "calls.jsonl": "708f87e29bb1dbce40638522f5f607e24aafa33a90397eafe81ce7c0b97495eb"
+      }
+    },
+    {
+      "name": "slow-port.another-story",
+      "parent": "slow-port",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "3f57e7bedcbb448ba6e3c39e5908b34df423f5414d248b8d44545276ea8bde66",
+        "truth.jsonl": "8ee3760db97433364536fec916a097802a282d2a2af557b873b0e94d938900e8",
+        "calls.jsonl": "a8ddee635eac07566cf5d1876c60d35508214a8267c3beb12f778be7351301d9"
+      }
+    },
+    {
+      "name": "slow-port.another-story.no-maker",
+      "parent": "slow-port.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "ff3b63ca3817a7d4ecfbf312b9541249b111615c8baa68f30dfa6ec27807dffa",
+        "truth.jsonl": "d77ce1ab6f655c91205fa1214bda1ab8761a1418cd3bf3b1a8c84a3c3b567a7b",
+        "calls.jsonl": "a355f19b7c486b1e264d99c5873c74f33ef65f3ce03c9018fe1de2bdfc12a166"
+      }
+    },
+    {
+      "name": "slow-port.another-story.other-replies",
+      "parent": "slow-port.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "dc3241769fa3eb8dcf2006c4c5060decbed7891efd8c32743c4cf166edaea9ba",
+        "truth.jsonl": "380ef60fac9cf9b3f4088cdaefab1ddf34b67d55413e8cc26d012fd38998126d",
+        "calls.jsonl": "f6d7f97551ff222afd68bdb374c291d65cf62306f40969931b47a435149256db"
+      }
+    },
+    {
+      "name": "slow-port.another-story.other-replies.no-maker",
+      "parent": "slow-port.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "02aaa5a6084364f01e824581a76e9cc76a86ecdfdeab231972d3b7b5041a3307",
+        "truth.jsonl": "de0bcff367319c0772655650f85770d0e867f9d2ff19b4091e2cfe6c446cd01f",
+        "calls.jsonl": "1db65a3af4259378c67ab7373bd284051bc35729d514b311e10c2a93a6cfe20c"
+      }
+    },
+    {
+      "name": "slow-port.divert",
+      "parent": "slow-port",
+      "change": {
+        "name": "divert",
+        "step": 5,
+        "answers": {
+          "dispatcher": {
+            "divert": [
+              "Fennel",
+              "Garnet",
+              "Halden",
+              "Isolde",
+              "Juniper"
+            ],
+            "why": "The berths are needed for other work."
+          }
+        }
+      },
+      "reached": {
+        "dispatcher": 6,
+        "world": 6
+      },
+      "sha256": {
+        "feed.jsonl": "478eb59985f8feae3d6558200902009aa93d2cb8ce3da3f02583d643ff51579f",
+        "truth.jsonl": "95096d5eecee62cde21c3ab2122b8d55ae5af35281768416057b7142ea310714",
+        "calls.jsonl": "5507a9bad89302dec8b99aef9b22d7301cbc46804ced04741721590ca9dd72a9"
+      }
+    },
+    {
+      "name": "slow-port.divert.another-story",
+      "parent": "slow-port.divert",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "3f57e7bedcbb448ba6e3c39e5908b34df423f5414d248b8d44545276ea8bde66",
+        "truth.jsonl": "c0411d5a3ad5b0374989feb562d25eea0dd0ad339b4248cc2e1360abab5220ff",
+        "calls.jsonl": "e6040b9c6b32247e51d76c6fa97159457a67fd77971dcb8ea96d64b1df33b27e"
+      }
+    },
+    {
+      "name": "slow-port.divert.another-story.no-maker",
+      "parent": "slow-port.divert.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "ff3b63ca3817a7d4ecfbf312b9541249b111615c8baa68f30dfa6ec27807dffa",
+        "truth.jsonl": "11de17740c973486f10e10a2d78167d4bd3b87fb9767d91a2f862578e6e827d2",
+        "calls.jsonl": "8a62adf6769236c9c368a343ecf5fc4eea3e5b001d697cae48b2d2d18657ba40"
+      }
+    },
+    {
+      "name": "slow-port.divert.another-story.other-replies",
+      "parent": "slow-port.divert.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "dc3241769fa3eb8dcf2006c4c5060decbed7891efd8c32743c4cf166edaea9ba",
+        "truth.jsonl": "5e3652c13e6062a46c2a010217e4f10f6488be03d947c4ba17b1822f5fe998d8",
+        "calls.jsonl": "f411227dc93724bf15bc6b7e28d08ece10c5985cc8dca7c5b84e13b0004fc828"
+      }
+    },
+    {
+      "name": "slow-port.divert.another-story.other-replies.no-maker",
+      "parent": "slow-port.divert.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "02aaa5a6084364f01e824581a76e9cc76a86ecdfdeab231972d3b7b5041a3307",
+        "truth.jsonl": "203b7785d4c837a1dd577dbbb3f5bdcf1548241e0320d1184b2e2296295f6695",
+        "calls.jsonl": "c19c8c20bb15f1f0cefbf3654612926e694a593c9e00887724f56e6fd79278df"
+      }
+    },
+    {
+      "name": "slow-port.divert.no-maker",
+      "parent": "slow-port.divert",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "ae9d65555725b2863078acb5a8cf514604c8646a47e1c43611370fcef600c1d0",
+        "truth.jsonl": "c44fd79cd28741145f174577a09f26f6242734fa3300b370a0e15806308d00dd",
+        "calls.jsonl": "a16e2167e671da29843c520e1c08ddf350a52cc21190d73fcee1d0405a76e803"
+      }
+    },
+    {
+      "name": "slow-port.divert.other-replies",
+      "parent": "slow-port.divert",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "478eb59985f8feae3d6558200902009aa93d2cb8ce3da3f02583d643ff51579f",
+        "truth.jsonl": "95096d5eecee62cde21c3ab2122b8d55ae5af35281768416057b7142ea310714",
+        "calls.jsonl": "9ae9301f1180cab9fce43f0f05f75f483b3b303cffd7c1d41e85ed00a2fa0de8"
+      }
+    },
+    {
+      "name": "slow-port.divert.other-replies.no-maker",
+      "parent": "slow-port.divert.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "ae9d65555725b2863078acb5a8cf514604c8646a47e1c43611370fcef600c1d0",
+        "truth.jsonl": "c44fd79cd28741145f174577a09f26f6242734fa3300b370a0e15806308d00dd",
+        "calls.jsonl": "797011fa86e2083b98d74d228d16c362be4b8b9d44a9997b95b82e296efde246"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940",
+      "parent": "slow-port.divert",
+      "change": {
+        "name": "register-0940",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "5789a54150fb5cb623ec611faf19b66fe76cb431b89f5063166748f8254179ab",
+        "truth.jsonl": "2c6ef354f48d11abd8601a70bcc2d02fe090bf837f02934406423f1f75eda57e",
+        "calls.jsonl": "04bf7203fab0a0fc86622eb6792c4b8e417b9009133348ca8b51d4ec5ecac28d"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.another-story",
+      "parent": "slow-port.divert.register-0940",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "39b814aa4d573d5f3fa7283e12983c438f0d44ce32a56cf36e1f0a63e80d4e97",
+        "truth.jsonl": "aa0acada7a07b39fc4a99412c6028299507b796dc11caf9370faf5981410fd01",
+        "calls.jsonl": "bccd548aa23f4e331f110a14eaced67a04b1cc0842022843388933251b19e38c"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.another-story.no-maker",
+      "parent": "slow-port.divert.register-0940.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "c4bd0dda6091945d7f14cbf5dc8c79e72a9133b2957e9363ab93307ae982966a",
+        "truth.jsonl": "001c1c3db02f9c71e93e56b930dddc0b1360c1b9b1f8853049a431cb7928a295",
+        "calls.jsonl": "f96f87d6e2f43bee0a13d412f0429278d03487cf856b8ff1d3f58ee866fc6ece"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.another-story.other-replies",
+      "parent": "slow-port.divert.register-0940.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "833f97ce6289b5c017b4f7ba4244e471a73b4670779c76dc5f457c097f9ed209",
+        "truth.jsonl": "2d5d0e3fcdc22e388d46931a5c0b2cfd560d337d89ad894f71ce98053cec655a",
+        "calls.jsonl": "d3a697dcf24481c3e47435ac4645556ccc06f173cc512b2ee28fe1fd2900a8ca"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.another-story.other-replies.no-maker",
+      "parent": "slow-port.divert.register-0940.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "c792d99dbbfe87c55e54ac00395eebd64756cb74007870aa5a9d763ebeeb37a5",
+        "truth.jsonl": "243e91897ccea72f8dea05cedb6752770092fa1a608e70d427f76393a647e022",
+        "calls.jsonl": "655ebacf7f1fe8ee60ae165fb0e6f96d4c24fa220b69860220506510a45b6124"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.no-maker",
+      "parent": "slow-port.divert.register-0940",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "fab0d47c3e4f3431bd05caee2caf96ec931a65f576ed591dbf0044333b9fbe07",
+        "truth.jsonl": "dd6b1f99fbe5c0fabadaa6b9b816d8b97e2b4df1d08b7ddaa1b74cfd518ec2c5",
+        "calls.jsonl": "f4c83d324759cf5e2232369c54f66689089e0ff54842b54ae8a1493c4fcbb5ba"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.other-replies",
+      "parent": "slow-port.divert.register-0940",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "fb5e2802c10bb6e57a06dd75e0ccbba4e072b4e4a2f7a4b97aa4b3f755e99b38",
+        "truth.jsonl": "d1f696307e16ab9cb12d1e660b6dd2bda7079a5cdbd3557534e0efc51949c290",
+        "calls.jsonl": "d972992106cfc36ddb3edf3f5a1e3e943ccb0ec6cb2cb4e7dba6a4bd595187c6"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0940.other-replies.no-maker",
+      "parent": "slow-port.divert.register-0940.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "491795c2151211d1d7b8b9cd1bc2bdd4f2f4c6586c0c33e05e2105a3d9a3beaa",
+        "truth.jsonl": "5263afd6ab7bb2e961232531636894a4fab711245ad61b4d2e1567b48a587ca5",
+        "calls.jsonl": "18846614574544675c34356e56a73fd6ce306bdbed9452881216f9f38ff73f83"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942",
+      "parent": "slow-port.divert",
+      "change": {
+        "name": "register-0942",
+        "step": 9,
+        "world": {
+          "register": 12
+        }
+      },
+      "reached": {
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-2": 13,
+        "trader-3": 13,
+        "wire": 13,
+        "world": 13
+      },
+      "sha256": {
+        "feed.jsonl": "fe42fd8218cbf8700cdadb824ac0a5ec3abf22a192a1344393d9f3a3399a666c",
+        "truth.jsonl": "dcda7f29cc6bc3cb1a69d99e9e1fc34c6c7228a22198a435231132e7199b3f7f",
+        "calls.jsonl": "16ba194ef288eed3c2122f0efa326888a21eb34543f65d954ea0cb85f0c11e9b"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.another-story",
+      "parent": "slow-port.divert.register-0942",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "e2187368ad039cb37a6f95f3b01f417809e6d23c14e3cab4594753909ba75bde",
+        "truth.jsonl": "78aa75421cc8b939395520005ec81c2cf0b049dc2bd437de7de6429b706992eb",
+        "calls.jsonl": "6e342d620781f245fc4e72929fe4d3e4972a8669006dce97af8e7b71826f7336"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.another-story.no-maker",
+      "parent": "slow-port.divert.register-0942.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "f1f735ee7750fff5243c07825ede4e30207dc6018e88e1337ac4d50ff2276a7c",
+        "truth.jsonl": "0f622e283f6a45e60a0a9b5d689a60e6dc12ab91913f749a39de463f62d7551e",
+        "calls.jsonl": "c82a3c354736105662dd66808ce9aa11ee21a4f2dd45224e497e653ac403eebb"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.another-story.other-replies",
+      "parent": "slow-port.divert.register-0942.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "037c59718fcc57752994ae298802780aee91145b77cd0f049e74bdaffbe3ccc8",
+        "truth.jsonl": "26ff2e228049c671cc5c4bba913fee43c74a4732f7a68caf60540511c4ae7910",
+        "calls.jsonl": "3deb7f44974cad38561a90e18e1a26430c9f0e5e15da2cabebfced4e1e672135"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.another-story.other-replies.no-maker",
+      "parent": "slow-port.divert.register-0942.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "da5406a1f9d1ebffcd2d475b440dbe8fd85a1397daa1f48158c0ebbc9c001fa8",
+        "truth.jsonl": "dfe7b7470c136c3826267b8443297fa62773fdeeac9a5637cd04b4a1a08ddbe8",
+        "calls.jsonl": "60f891f26b08a48b8f6509fc00fd26d5397f5c32b68ffb08ce092b9ef5a97064"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.no-maker",
+      "parent": "slow-port.divert.register-0942",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "01947489eed0eb43af9a6d98176a6c2e8e58fb1df661fb7d2c0c0f31b276fd93",
+        "truth.jsonl": "765f474c7238c2b09d97c7e766b033f83673160de7565acbdcba52f2389e3dd1",
+        "calls.jsonl": "e278a5a245d378cbacfb47b900f1dd7912b59c5a163d99d970c91b2260cc47e7"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.other-replies",
+      "parent": "slow-port.divert.register-0942",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "fe42fd8218cbf8700cdadb824ac0a5ec3abf22a192a1344393d9f3a3399a666c",
+        "truth.jsonl": "dcda7f29cc6bc3cb1a69d99e9e1fc34c6c7228a22198a435231132e7199b3f7f",
+        "calls.jsonl": "91c26dba11d858f26e350574ccd0bbf84e09710b78f63ac9a9a81a8f9a059de3"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0942.other-replies.no-maker",
+      "parent": "slow-port.divert.register-0942.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "01947489eed0eb43af9a6d98176a6c2e8e58fb1df661fb7d2c0c0f31b276fd93",
+        "truth.jsonl": "765f474c7238c2b09d97c7e766b033f83673160de7565acbdcba52f2389e3dd1",
+        "calls.jsonl": "244cba017be7b4cfcdba00488c5711f432188d081c6305b4c2296be3ce878af7"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944",
+      "parent": "slow-port.divert",
+      "change": {
+        "name": "register-0944",
+        "step": 9,
+        "world": {
+          "register": 14
+        }
+      },
+      "reached": {
+        "dispatcher": 15,
+        "trader-1": 15,
+        "trader-2": 15,
+        "trader-3": 15,
+        "wire": 15,
+        "world": 15
+      },
+      "sha256": {
+        "feed.jsonl": "85d076d01013d1292cfdfce7b50d6b2815f14f4d5ccb458035a1f33190d0eb1c",
+        "truth.jsonl": "2d850300c511c05fb2501691e28874bc577dc10c15d924f12b237273c2668833",
+        "calls.jsonl": "5431ff1f4170c5ed3aeb77a5357264a573c9547f07da3d659378b3950cd58689"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.another-story",
+      "parent": "slow-port.divert.register-0944",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "4552afe799f2b6249f620deec11c20c9ea20e14283982234ba1cbb5ad0e4bd8e",
+        "truth.jsonl": "be9e48d549e5d46eeb3a7947e066aff5c2596db3c9eb8637f3a0f36fe4d87703",
+        "calls.jsonl": "42ef1ec0c79c1558727c1278a575e796a2baca4a4531cc04dc83ae5453d45251"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.another-story.no-maker",
+      "parent": "slow-port.divert.register-0944.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "2cc504fbfa77127a01cf56542f2bd3f981779ce27298c76d63e9a76dbb7fc764",
+        "truth.jsonl": "246880b8ba35a50ed74d470ab3f040d0c474711537ff8bc5f60f7c56ecb52fd2",
+        "calls.jsonl": "bf407406083ba42fe60ed9686ef1ebb5a50ceaba084493022bab255f74e691f3"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.another-story.other-replies",
+      "parent": "slow-port.divert.register-0944.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "d27a2df88416aa1d73c2c9f7627e34219199a75f6777347069dabb5728923c86",
+        "truth.jsonl": "ca498c02829b6f78553b4b01cfd04ae66eb287cb3fc808bf12f377c5988ead1a",
+        "calls.jsonl": "0102c88163cb7c0e7fee37c91da4ef23579942e10acd4794b638b46ad0d083cf"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.another-story.other-replies.no-maker",
+      "parent": "slow-port.divert.register-0944.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "07ea3f2878040bd91b1ada57fa689984be31a8a37f679f5970c136cfccb6003b",
+        "truth.jsonl": "75e1f9219ac0da24bb85e389b58dee99a17399439dacea6f2bc4de37e37be490",
+        "calls.jsonl": "959eb90f5cb953c2fcc14a2ea24cd449bec74a800a3116aa872afa9e316825b1"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.no-maker",
+      "parent": "slow-port.divert.register-0944",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "444c32db4700ff5acadf1c9a1cbf8d6c697faa0cd5115bc3baa729d6c2dbf9d6",
+        "truth.jsonl": "a6670c15efc97bac76bc7cb107aec45f86808b0b0d1b85b05e05d8e64c3325f3",
+        "calls.jsonl": "4a927636ad4f64cb79e3a66b2446afefbe1cc942c7f382c768b66d74463aab48"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.other-replies",
+      "parent": "slow-port.divert.register-0944",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "85d076d01013d1292cfdfce7b50d6b2815f14f4d5ccb458035a1f33190d0eb1c",
+        "truth.jsonl": "2d850300c511c05fb2501691e28874bc577dc10c15d924f12b237273c2668833",
+        "calls.jsonl": "f6e8521e0c757a65d71bdb76be7689688ed0288647b80f1dfffe754a91fd7adb"
+      }
+    },
+    {
+      "name": "slow-port.divert.register-0944.other-replies.no-maker",
+      "parent": "slow-port.divert.register-0944.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "444c32db4700ff5acadf1c9a1cbf8d6c697faa0cd5115bc3baa729d6c2dbf9d6",
+        "truth.jsonl": "a6670c15efc97bac76bc7cb107aec45f86808b0b0d1b85b05e05d8e64c3325f3",
+        "calls.jsonl": "3f31f8271cc8f51bc9bc10c5e55117e515049403c91ad317531e895840eae23c"
+      }
+    },
+    {
+      "name": "slow-port.no-maker",
+      "parent": "slow-port",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "ae9d65555725b2863078acb5a8cf514604c8646a47e1c43611370fcef600c1d0",
+        "truth.jsonl": "7f16678e969519044a4b509ba2a13da5fda15ae74fa2cf816d0555dcf0083aa3",
+        "calls.jsonl": "2a2e7aedd4ce3a3799a145591c473966be8f533fbaf77b54b8ca6895ddc813d0"
+      }
+    },
+    {
+      "name": "slow-port.other-replies",
+      "parent": "slow-port",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "478eb59985f8feae3d6558200902009aa93d2cb8ce3da3f02583d643ff51579f",
+        "truth.jsonl": "b25acf73dd8b7421c3146092a32afbdbcfb26538017105de12dd8d69f9b0600e",
+        "calls.jsonl": "d7c87ef3cf88edc83708c45a43a0b8ba7294059f0311e46721d3621469990e67"
+      }
+    },
+    {
+      "name": "slow-port.other-replies.no-maker",
+      "parent": "slow-port.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "ae9d65555725b2863078acb5a8cf514604c8646a47e1c43611370fcef600c1d0",
+        "truth.jsonl": "7f16678e969519044a4b509ba2a13da5fda15ae74fa2cf816d0555dcf0083aa3",
+        "calls.jsonl": "e3fcb7868109981cf1a2413098655339725527beaf8faa644343be3f78fe6467"
+      }
+    },
+    {
+      "name": "slow-port.register-0940",
+      "parent": "slow-port",
+      "change": {
+        "name": "register-0940",
+        "step": 9,
+        "world": {
+          "register": 10
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "5789a54150fb5cb623ec611faf19b66fe76cb431b89f5063166748f8254179ab",
+        "truth.jsonl": "f9b2840fe990169e2354bd5c6d1ae0a2f2c845d58dbbd18d61f1bbce339d691f",
+        "calls.jsonl": "2dcab4dade26a54a0985b70d3c06bb36ed3ce7f4d1202d9fe12b486233e12c6f"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.another-story",
+      "parent": "slow-port.register-0940",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "39b814aa4d573d5f3fa7283e12983c438f0d44ce32a56cf36e1f0a63e80d4e97",
+        "truth.jsonl": "e3723fe6f306fecf26cde90bd0311b70e20bd5139f82e9d392d3c452582676d5",
+        "calls.jsonl": "81c1e39f869ddcf774a815adac9c148f22d875d46d458f1ff7e023615e30a8e9"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.another-story.no-maker",
+      "parent": "slow-port.register-0940.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "c4bd0dda6091945d7f14cbf5dc8c79e72a9133b2957e9363ab93307ae982966a",
+        "truth.jsonl": "1601c863abc4012abdf4bff21dfc9bbd472900fc1f840a41c5e88244e54f89d1",
+        "calls.jsonl": "5c14f4580f0d85c56ab4dd6ce7e396238c89698dff85c70a1e4d04bf2677df6d"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.another-story.other-replies",
+      "parent": "slow-port.register-0940.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "833f97ce6289b5c017b4f7ba4244e471a73b4670779c76dc5f457c097f9ed209",
+        "truth.jsonl": "249698470358a159d6773534f8fea75adfa1cfa561af7bf0540fdd0de85d4037",
+        "calls.jsonl": "476284d270335b3166cdccf0f15bb87766ed7d851ef638bd5cccce625279db69"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.another-story.other-replies.no-maker",
+      "parent": "slow-port.register-0940.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "c792d99dbbfe87c55e54ac00395eebd64756cb74007870aa5a9d763ebeeb37a5",
+        "truth.jsonl": "f789bb23aec952150359642de49bc3b7874f17990140f02145723eee7c3fdc68",
+        "calls.jsonl": "f05a2417570105185e41f0476a558ac3701f3650a1a927a2fe450c9241d0758d"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.no-maker",
+      "parent": "slow-port.register-0940",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "fab0d47c3e4f3431bd05caee2caf96ec931a65f576ed591dbf0044333b9fbe07",
+        "truth.jsonl": "9a202f333085f05c6cbf70d0e3b68058106306021b1300dfe6cafdff7289ced5",
+        "calls.jsonl": "2439163e85057765fd517cb73db635a1ba829c39308f9729a025890279a48079"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.other-replies",
+      "parent": "slow-port.register-0940",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "fb5e2802c10bb6e57a06dd75e0ccbba4e072b4e4a2f7a4b97aa4b3f755e99b38",
+        "truth.jsonl": "9849f1e16dcef5fefbfd69837b727e88095095d48f0aed8283f416693667223b",
+        "calls.jsonl": "e66b5a8babcb4c693bb8b1f93be66d7299c3e06a1e6a159e2ea1f0e77df85ee0"
+      }
+    },
+    {
+      "name": "slow-port.register-0940.other-replies.no-maker",
+      "parent": "slow-port.register-0940.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "491795c2151211d1d7b8b9cd1bc2bdd4f2f4c6586c0c33e05e2105a3d9a3beaa",
+        "truth.jsonl": "e08c12d524e4bdac853fd9e61aef48e862f77da19d84968ea9dac0dff76ddd81",
+        "calls.jsonl": "46295d1d3ca59c3c4b27a70ce39096f821e404596b0bc428dab740fe9639462b"
+      }
+    },
+    {
+      "name": "slow-port.register-0942",
+      "parent": "slow-port",
+      "change": {
+        "name": "register-0942",
+        "step": 9,
+        "world": {
+          "register": 12
+        }
+      },
+      "reached": {
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-2": 13,
+        "trader-3": 13,
+        "wire": 13,
+        "world": 13
+      },
+      "sha256": {
+        "feed.jsonl": "fe42fd8218cbf8700cdadb824ac0a5ec3abf22a192a1344393d9f3a3399a666c",
+        "truth.jsonl": "3e0609a213219a7b01808467ece05ebc3507e0e23590bee7272794de11cea146",
+        "calls.jsonl": "85d98909a1941744bff3ff010a84619fefe13c861aea603c01dbec48981a83b9"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.another-story",
+      "parent": "slow-port.register-0942",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "e2187368ad039cb37a6f95f3b01f417809e6d23c14e3cab4594753909ba75bde",
+        "truth.jsonl": "e6f38371874e313c2a5ad51705605e17b196aaf17bfbe1769a54a17223349d0b",
+        "calls.jsonl": "e586bfeb5cec9d3ad26759fc5ca668ebcbfad8119f173d432f478af2c3f97313"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.another-story.no-maker",
+      "parent": "slow-port.register-0942.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "f1f735ee7750fff5243c07825ede4e30207dc6018e88e1337ac4d50ff2276a7c",
+        "truth.jsonl": "3811a80aa05d0a7153427fce6ef156e03a0e0a5c5ba1cf475ed1686cbf15c6e1",
+        "calls.jsonl": "b10217186645eca55fd82c42b531f057a51370e0165c48f97aadba07b5a8377e"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.another-story.other-replies",
+      "parent": "slow-port.register-0942.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "037c59718fcc57752994ae298802780aee91145b77cd0f049e74bdaffbe3ccc8",
+        "truth.jsonl": "dfa6679b684779ee37952189cbaa491f1de2ea179bdc90f4f9b3f6b0d2fd0ab8",
+        "calls.jsonl": "cdd2b53a024d5a1acc90a57389114316e582de2dd1bc5be24f8b8c3d64319a5e"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.another-story.other-replies.no-maker",
+      "parent": "slow-port.register-0942.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "da5406a1f9d1ebffcd2d475b440dbe8fd85a1397daa1f48158c0ebbc9c001fa8",
+        "truth.jsonl": "f460a848eabb3a2fb4e02b75b4ae0f6d4d8d8e308124e33396db65a6f69687dd",
+        "calls.jsonl": "f4307765a87cb035e5ef2689deac0f6ad776f87d2f6b3b4710938a1a0d523d36"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.no-maker",
+      "parent": "slow-port.register-0942",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "01947489eed0eb43af9a6d98176a6c2e8e58fb1df661fb7d2c0c0f31b276fd93",
+        "truth.jsonl": "6e2ef21f110dcd18e0f06625f01bd033bcf03767cdd938358305e87bef18fe49",
+        "calls.jsonl": "6bd4ef363b43637638636cc584c635afc97b9b619cbddf3bb161d6097f3e9c83"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.other-replies",
+      "parent": "slow-port.register-0942",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "fe42fd8218cbf8700cdadb824ac0a5ec3abf22a192a1344393d9f3a3399a666c",
+        "truth.jsonl": "3e0609a213219a7b01808467ece05ebc3507e0e23590bee7272794de11cea146",
+        "calls.jsonl": "b66dcd0fa70c3e5d36ef439e91435d08e1fcb08c9e58ab5b4ec1a2cd7928242d"
+      }
+    },
+    {
+      "name": "slow-port.register-0942.other-replies.no-maker",
+      "parent": "slow-port.register-0942.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "01947489eed0eb43af9a6d98176a6c2e8e58fb1df661fb7d2c0c0f31b276fd93",
+        "truth.jsonl": "6e2ef21f110dcd18e0f06625f01bd033bcf03767cdd938358305e87bef18fe49",
+        "calls.jsonl": "6e3cb17d87f5b04f38501ed8784f239699a0ff89860b6fd8582cd913cf34904f"
+      }
+    },
+    {
+      "name": "slow-port.register-0944",
+      "parent": "slow-port",
+      "change": {
+        "name": "register-0944",
+        "step": 9,
+        "world": {
+          "register": 14
+        }
+      },
+      "reached": {
+        "dispatcher": 15,
+        "trader-1": 15,
+        "trader-2": 15,
+        "trader-3": 15,
+        "wire": 15,
+        "world": 15
+      },
+      "sha256": {
+        "feed.jsonl": "85d076d01013d1292cfdfce7b50d6b2815f14f4d5ccb458035a1f33190d0eb1c",
+        "truth.jsonl": "bbd3008281541e50d065b329956da5683a10bfdf2616d6ecec6c102e7b97ae0f",
+        "calls.jsonl": "a23ba745c437a0335a97243df3334655f9a39a5e9c6005937d46df3611cbf110"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.another-story",
+      "parent": "slow-port.register-0944",
+      "change": {
+        "name": "another-story",
+        "step": 10,
+        "fresh": {
+          "wire": 1
+        }
+      },
+      "reached": {
+        "dispatcher": 11,
+        "trader-1": 11,
+        "trader-2": 11,
+        "trader-3": 11,
+        "wire": 11,
+        "world": 11
+      },
+      "sha256": {
+        "feed.jsonl": "4552afe799f2b6249f620deec11c20c9ea20e14283982234ba1cbb5ad0e4bd8e",
+        "truth.jsonl": "55ddbde1b81f9886f2b53247405f5cdb0d1519eb5a9266fa3fe3a00c35161a61",
+        "calls.jsonl": "59dddfbae4f925057aa9a289f0254339c3c723bf32df06154b9db6bfa797529c"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.another-story.no-maker",
+      "parent": "slow-port.register-0944.another-story",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "2cc504fbfa77127a01cf56542f2bd3f981779ce27298c76d63e9a76dbb7fc764",
+        "truth.jsonl": "2f40a7f43647a7e10f44ad712bd222c4b4a5a888e405f0b59849bd8a8ddb2187",
+        "calls.jsonl": "9127e8217e7eadaf176da54978e42915d85097b06e99ec4fd365a7965adc7ec5"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.another-story.other-replies",
+      "parent": "slow-port.register-0944.another-story",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {
+        "trader-2": 12,
+        "world": 12,
+        "dispatcher": 13,
+        "trader-1": 13,
+        "trader-3": 13,
+        "wire": 13
+      },
+      "sha256": {
+        "feed.jsonl": "d27a2df88416aa1d73c2c9f7627e34219199a75f6777347069dabb5728923c86",
+        "truth.jsonl": "cc5b190dd4c2e1a5f893a306c70f5c71a7f12c6c7513707d60eafe2188ea239c",
+        "calls.jsonl": "e430824b36ffc6fa397429368b8332b6344c416aed7684735f3de068e49012d7"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.another-story.other-replies.no-maker",
+      "parent": "slow-port.register-0944.another-story.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "07ea3f2878040bd91b1ada57fa689984be31a8a37f679f5970c136cfccb6003b",
+        "truth.jsonl": "d5e66b9547c6ffa17a11a6ee411b690d2acc65d36db24d00541baf9642b095c0",
+        "calls.jsonl": "4242b50a4eed94f026bacf491d395f47d007583b7cb8be97676ecae664278f0a"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.no-maker",
+      "parent": "slow-port.register-0944",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "444c32db4700ff5acadf1c9a1cbf8d6c697faa0cd5115bc3baa729d6c2dbf9d6",
+        "truth.jsonl": "d9c681757a7c6010aecd9a7a5979b4f350ef8c2363342dc4633698a1285a896a",
+        "calls.jsonl": "f3f698129343ddd4552576b06b23ee5228ea21c6f748562d11356956ed213cfd"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.other-replies",
+      "parent": "slow-port.register-0944",
+      "change": {
+        "name": "other-replies",
+        "step": 11,
+        "fresh": {
+          "trader-1": 1,
+          "trader-2": 1,
+          "trader-3": 1
+        }
+      },
+      "reached": {},
+      "sha256": {
+        "feed.jsonl": "85d076d01013d1292cfdfce7b50d6b2815f14f4d5ccb458035a1f33190d0eb1c",
+        "truth.jsonl": "bbd3008281541e50d065b329956da5683a10bfdf2616d6ecec6c102e7b97ae0f",
+        "calls.jsonl": "f43196e9a123b0f9cdefd68a8b605b9570c8f7f2f5e5548162714f9e8fba857c"
+      }
+    },
+    {
+      "name": "slow-port.register-0944.other-replies.no-maker",
+      "parent": "slow-port.register-0944.other-replies",
+      "change": {
+        "name": "no-maker",
+        "step": 13,
+        "world": {
+          "maker": false
+        }
+      },
+      "reached": {
+        "dispatcher": 14,
+        "trader-1": 14,
+        "trader-2": 14,
+        "trader-3": 14,
+        "wire": 14,
+        "world": 14
+      },
+      "sha256": {
+        "feed.jsonl": "444c32db4700ff5acadf1c9a1cbf8d6c697faa0cd5115bc3baa729d6c2dbf9d6",
+        "truth.jsonl": "d9c681757a7c6010aecd9a7a5979b4f350ef8c2363342dc4633698a1285a896a",
+        "calls.jsonl": "3b44259f501369e96f5a9324e55c56c942d7d9c2b4bd232a7d7e92b2b0e6a3c4"
+      }
+    }
+  ]
+}
