@@ -2,7 +2,7 @@
 
 What SimData's runs wrote on the server on 29 December 2026: 30 runs, 2.8 GB. Tries that were stopped and left no files are not in it. The code, the documents and the two recorded families are on [`main`](https://github.com/arkdong/simdata), which needs nothing from here.
 
-`runs/NAME/` is what `simdata grow` wrote ([what each file is](https://github.com/arkdong/simdata/blob/main/docs/families.md#the-files)), and `runs/NAME.log` is what it printed, where that was kept. Two things are stored in another way, to keep the download small:
+`runs/NAME/` is what `simdata grow` wrote ([what each file is](https://github.com/arkdong/simdata/blob/main/docs/families.md#the-files)), and `runs/NAME.log` is what it printed (for `film` it is `film.out`). The logs of seven early runs (`small`, `again`, `story`, `large`, `live-again`, `haiku-again` and `trade-again`) lay in another folder on the server. Two things are stored in another way, to keep the download small:
 
 - **`calls.tar.xz`** holds the `calls.jsonl` of all histories of a run: every question that was asked in a world, word for word, with its answer.
 - **A repeat** has only its own `report.json`, and its own `events.jsonl` if it kept a journal. All its other files are the same as in an earlier run, byte for byte, and the table says in which.

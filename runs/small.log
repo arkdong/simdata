@@ -1,0 +1,21 @@
+5286c8124907  another-story
+5286c8124907  as-it-was
+77484f8c0f13  divert
+93c01d4a86af  lost-records
+1d0aafb5116e  lost-records.another-story
+93c01d4a86af  lost-records.divert
+98d9f3700236  lost-records.register
+9837b3f4ae89  register
+c672bfa84512  slow-port
+f7ad35ae916c  slow-port.another-story
+c672bfa84512  slow-port.divert
+2709de527f4c  slow-port.register
+16 worlds have run to their end. Now each is run from its beginning.
+  4 of 4  an unchanged copy goes on exactly like the machine it was copied from
+16 of 16  a history made by copying equals the same history run from its beginning
+15 of 15  nothing differs before a change, or without one
+   0.428 s  a freeze, median of 4
+   0.410 s  a copy, until everyone in it waits again, median of 15
+  33.180 s  the family by copying
+  28.431 s  a history from the beginning, median of 16
+ 119.240 s  the family from the beginning
